@@ -315,15 +315,50 @@ async function ViewPointWithoutCamera()
 
 //
 //
+async function TopicWithoutTypeAndStatus()
+{
+    console.log("BCF 2.1 allows topic without TopicType and TopicStatus, but BCF 3.0 does not allow it.");
+
+    const Module = await LoadBCFModule();
+    const bcf = new BCFModuleWrapper(Module);
+
+    const bcfData = bcf.bcfProjectCreate("MyProject");
+    ASSERT(bcfData !== 0, "Failed to create BCF project");
+
+    bcf.bcfSetOptions(bcfData, "user@company.org", true);
+
+    const topic = bcf.bcfTopicAdd(bcfData, null as any, "Title", null as any);
+    ASSERT(topic !== 0, "Failed to add topic");
+
+    const filePath = "TestTopicWithoutTypeStatus.bcf";
+
+    let ok = bcf.bcfFileWrite(bcfData, filePath, 21);
+    ASSERT(ok, "BCF 2.1 should accept topic without TopicType and TopicStatus: " + bcf.bcfGetErrors(bcfData, true));
+
+    ok = bcf.bcfFileWrite(bcfData, filePath, 30);
+    ASSERT(!ok);
+
+    const err = bcf.bcfGetErrors(bcfData, true);
+    ASSERT(err.includes("Missed property"));
+    ASSERT(err.includes("TopicType"));
+    ASSERT(err.includes("TopicStatus"));
+
+    bcf.bcfProjectDelete(bcfData);
+}
+
+//
+//
 async function main() {
 
     await ExampleRawBCF();
 
-    await ReadTestCases("W:\\buildingSMART\\BCF-XML\\Test Cases");
-
     await TopicWithSnapshot();
 
     await ViewPointWithoutCamera();
+
+    await TopicWithoutTypeAndStatus();
+
+    await ReadTestCases("W:\\buildingSMART\\BCF-XML\\Test Cases");
 }
 
 main().catch(console.error);

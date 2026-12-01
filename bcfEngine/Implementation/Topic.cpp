@@ -57,8 +57,6 @@ void Topic::AfterRead(const std::string& folder)
 /// </summary>
 bool Topic::Validate(bool fix)
 {
-    const bool requireTypeStatus = Project_().GetVersion() >= BCFVer_3_0;
-
     if (fix) {
         auto NOT_SET = "Not set";
 
@@ -67,12 +65,12 @@ bool Topic::Validate(bool fix)
         }
 
         // optional in BCF 2.x, required in BCF 3.0
-        if (m_TopicType.empty() && requireTypeStatus) {
+        if (m_TopicType.empty()) {
             GetProject().GetExtensions().AddElement(BCFTopicTypes, NOT_SET);
             m_TopicType.assign(NOT_SET);
         }
 
-        if (m_TopicStatus.empty() && requireTypeStatus) {
+        if (m_TopicStatus.empty()) {
             GetProject().GetExtensions().AddElement(BCFTopicStatuses, NOT_SET);
             m_TopicStatus.assign(NOT_SET);
         }
@@ -94,6 +92,7 @@ bool Topic::Validate(bool fix)
     //
     bool valid = true;
 
+    const bool requireTypeStatus = Project_().GetVersion() >= BCFVer_3_0;
     if (requireTypeStatus) {
         REQUIRED_PROP(TopicType);
         REQUIRED_PROP(TopicStatus);

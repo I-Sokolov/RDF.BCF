@@ -1006,12 +1006,20 @@ namespace CSExample
 
                 ASSERT(bcf.GetErrors().Length == 0);
                 var ok = bcf.FileWrite("Validation.bcf", _version);
-                ASSERT(!ok);
-                var err = bcf.GetErrors();
-                ASSERT(err.Contains("Missed property"));
-                ASSERT(err.Contains("TopicType"));
+                if (_version == Interop.Version._3_0)
+                {
+                    ASSERT(!ok);
+                    var error = bcf.GetErrors();
+                    ASSERT(error.Contains("Missed property"));
+                    ASSERT(error.Contains("TopicType"));
+                }
+                else
+                {
+                    ASSERT(ok);
+                }
 
-                topic.TopicType = "Type";
+
+                    topic.TopicType = "Type";
                 ok = bcf.FileWrite("Validation.bcf", _version);
                 ASSERT(ok);
 
@@ -1038,7 +1046,7 @@ namespace CSExample
 
                 ok = bcf.FileWrite("Validation.bcf", _version);
                 ASSERT(!ok);
-                err = bcf.GetErrors();
+                var err = bcf.GetErrors();
                 ASSERT(err.Contains("Missed property"));
                 ASSERT(err.Contains("Comment"));
 
