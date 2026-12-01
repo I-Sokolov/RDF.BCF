@@ -207,7 +207,7 @@ namespace RDF
 		__COUNT_EXCEED				= 4						//	validation was finished because of reach of issue's numbers limit
 	};
 
-	class CIS2Engine
+	public class CIS2Engine
 	{
 		public const int sdaiTYPE			 = 0;			//	C++ API generator specific
 
@@ -243,13 +243,13 @@ namespace RDF
 		public const Int64 engiGLOBALID		 = sdaiEXPRESSSTRING + 1;
 
 #if ANDROID
-		public const string cis2enginedll = @"libcis2engine.so";
+		public const string libcis2engine = @"libcis2engine.so";
 #elif IOS
-		public const string cis2enginedll = @"__Internal";
+		public const string libcis2engine = @"__Internal";
 #elif WINDOWS || NET6_0_WINDOWS || NETCOREAPP || NET
-		public const string cis2enginedll = @"Resources\lib\Windows\cis2engine.dll";
+		public const string libcis2engine = @"Resources\lib\Windows\cis2engine.dll";
 #else
-		public const string cis2enginedll = 
+		public const string libcis2engine = 
 			DeviceInfo.Platform == DevicePlatform.Android ? @"libcis2engine.so" :
 			DeviceInfo.Platform == DevicePlatform.iOS ? @"__Internal" :
 			@"Resources\lib\Windows\cis2engine.dll";
@@ -260,14 +260,14 @@ namespace RDF
 		//
 
 		/// <summary>
-		///		SetSPFFHeader                                           (https://rdf.bg/cis2doc/CS64/SetSPFFHeader.html)
+		///		SetSPFFHeader                                           (https://rdf.bg/cis2doc/index.html?topic=SetSPFFHeader&lang=CS64)
 		///
 		///	This call is an aggregate of several SetSPFFHeaderItem calls. In several cases the header can be set easily with this call. In case an argument is zero, this argument will not be updated, i.e. it will not be filled with 0.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "SetSPFFHeader")]
+		[DllImport(libcis2engine, EntryPoint = "SetSPFFHeader")]
 		public static extern void x86_SetSPFFHeader(Int32 model, string description, string implementationLevel, string name, string timeStamp, string author, string organization, string preprocessorVersion, string originatingSystem, string authorization, string fileSchema);
 
-		[DllImport(cis2enginedll, EntryPoint = "SetSPFFHeader")]
+		[DllImport(libcis2engine, EntryPoint = "SetSPFFHeader")]
 		public static extern void x64_SetSPFFHeader(Int64 model, string description, string implementationLevel, string name, string timeStamp, string author, string organization, string preprocessorVersion, string originatingSystem, string authorization, string fileSchema);
 
 		public static void SetSPFFHeader(Int64 model, string description, string implementationLevel, string name, string timeStamp, string author, string organization, string preprocessorVersion, string originatingSystem, string authorization, string fileSchema)
@@ -282,10 +282,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "SetSPFFHeader")]
+		[DllImport(libcis2engine, EntryPoint = "SetSPFFHeader")]
 		public static extern void x86_SetSPFFHeader(Int32 model, byte[] description, byte[] implementationLevel, byte[] name, byte[] timeStamp, byte[] author, byte[] organization, byte[] preprocessorVersion, byte[] originatingSystem, byte[] authorization, byte[] fileSchema);
 
-		[DllImport(cis2enginedll, EntryPoint = "SetSPFFHeader")]
+		[DllImport(libcis2engine, EntryPoint = "SetSPFFHeader")]
 		public static extern void x64_SetSPFFHeader(Int64 model, byte[] description, byte[] implementationLevel, byte[] name, byte[] timeStamp, byte[] author, byte[] organization, byte[] preprocessorVersion, byte[] originatingSystem, byte[] authorization, byte[] fileSchema);
 
 		public static void SetSPFFHeader(Int64 model, byte[] description, byte[] implementationLevel, byte[] name, byte[] timeStamp, byte[] author, byte[] organization, byte[] preprocessorVersion, byte[] originatingSystem, byte[] authorization, byte[] fileSchema)
@@ -301,14 +301,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetSPFFHeaderItem                                       (https://rdf.bg/cis2doc/CS64/SetSPFFHeaderItem.html)
+		///		SetSPFFHeaderItem                                       (https://rdf.bg/cis2doc/index.html?topic=SetSPFFHeaderItem&lang=CS64)
 		///
 		///	This call can be used to write a specific header item, the source code example is larger to show and explain how this call can be used.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "SetSPFFHeaderItem")]
+		[DllImport(libcis2engine, EntryPoint = "SetSPFFHeaderItem")]
 		public static extern Int32 x86_SetSPFFHeaderItem(Int32 model, Int32 itemIndex, Int32 itemSubIndex, Int32 valueType, string value);
 
-		[DllImport(cis2enginedll, EntryPoint = "SetSPFFHeaderItem")]
+		[DllImport(libcis2engine, EntryPoint = "SetSPFFHeaderItem")]
 		public static extern Int64 x64_SetSPFFHeaderItem(Int64 model, Int64 itemIndex, Int64 itemSubIndex, Int64 valueType, string value);
 
 		public static Int64 SetSPFFHeaderItem(Int64 model, Int64 itemIndex, Int64 itemSubIndex, Int64 valueType, string value)
@@ -324,10 +324,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "SetSPFFHeaderItem")]
+		[DllImport(libcis2engine, EntryPoint = "SetSPFFHeaderItem")]
 		public static extern Int32 x86_SetSPFFHeaderItem(Int32 model, Int32 itemIndex, Int32 itemSubIndex, Int32 valueType, byte[] value);
 
-		[DllImport(cis2enginedll, EntryPoint = "SetSPFFHeaderItem")]
+		[DllImport(libcis2engine, EntryPoint = "SetSPFFHeaderItem")]
 		public static extern Int64 x64_SetSPFFHeaderItem(Int64 model, Int64 itemIndex, Int64 itemSubIndex, Int64 valueType, byte[] value);
 
 		public static Int64 SetSPFFHeaderItem(Int64 model, Int64 itemIndex, Int64 itemSubIndex, Int64 valueType, byte[] value)
@@ -344,14 +344,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetSPFFHeaderItem                                       (https://rdf.bg/cis2doc/CS64/GetSPFFHeaderItem.html)
+		///		GetSPFFHeaderItem                                       (https://rdf.bg/cis2doc/index.html?topic=GetSPFFHeaderItem&lang=CS64)
 		///
 		///	This call can be used to read a specific header item, the source code example is larger to show and explain how this call can be used.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "GetSPFFHeaderItem")]
+		[DllImport(libcis2engine, EntryPoint = "GetSPFFHeaderItem")]
 		public static extern Int32 x86_GetSPFFHeaderItem(Int32 model, Int32 itemIndex, Int32 itemSubIndex, Int32 valueType, out IntPtr value);
 
-		[DllImport(cis2enginedll, EntryPoint = "GetSPFFHeaderItem")]
+		[DllImport(libcis2engine, EntryPoint = "GetSPFFHeaderItem")]
 		public static extern Int64 x64_GetSPFFHeaderItem(Int64 model, Int64 itemIndex, Int64 itemSubIndex, Int64 valueType, out IntPtr value);
 
 		public static Int64 GetSPFFHeaderItem(Int64 model, Int64 itemIndex, Int64 itemSubIndex, Int64 valueType, out IntPtr value)
@@ -369,14 +369,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetDateTime                                             (https://rdf.bg/cis2doc/CS64/GetDateTime.html)
+		///		GetDateTime                                             (https://rdf.bg/cis2doc/index.html?topic=GetDateTime&lang=CS64)
 		///
 		///	Returns an current date and time according to ISO 8601 without time zone, i.e. formatted as '2099-12-31T23:59:59'.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "GetDateTime")]
+		[DllImport(libcis2engine, EntryPoint = "GetDateTime")]
 		public static extern IntPtr x86_GetDateTime(Int32 model, out IntPtr dateTimeStamp);
 
-		[DllImport(cis2enginedll, EntryPoint = "GetDateTime")]
+		[DllImport(libcis2engine, EntryPoint = "GetDateTime")]
 		public static extern IntPtr x64_GetDateTime(Int64 model, out IntPtr dateTimeStamp);
 
 		public static IntPtr GetDateTime(Int64 model, out IntPtr dateTimeStamp)
@@ -401,14 +401,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetDateTimeW                                            (https://rdf.bg/cis2doc/CS64/GetDateTimeW.html)
+		///		GetDateTimeW                                            (https://rdf.bg/cis2doc/index.html?topic=GetDateTimeW&lang=CS64)
 		///
 		///	Returns an current date and time according to ISO 8601 without time zone, i.e. formatted as '2099-12-31T23:59:59'.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "GetDateTimeW")]
+		[DllImport(libcis2engine, EntryPoint = "GetDateTimeW")]
 		public static extern IntPtr x86_GetDateTimeW(Int32 model, out IntPtr dateTimeStamp);
 
-		[DllImport(cis2enginedll, EntryPoint = "GetDateTimeW")]
+		[DllImport(libcis2engine, EntryPoint = "GetDateTimeW")]
 		public static extern IntPtr x64_GetDateTimeW(Int64 model, out IntPtr dateTimeStamp);
 
 		public static IntPtr GetDateTimeW(Int64 model, out IntPtr dateTimeStamp)
@@ -433,14 +433,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetLibraryIdentifier                                    (https://rdf.bg/cis2doc/CS64/GetLibraryIdentifier.html)
+		///		GetLibraryIdentifier                                    (https://rdf.bg/cis2doc/index.html?topic=GetLibraryIdentifier&lang=CS64)
 		///
 		///	Returns an identifier for the current instance of this library including date stamp and revision number.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "GetLibraryIdentifier")]
+		[DllImport(libcis2engine, EntryPoint = "GetLibraryIdentifier")]
 		public static extern IntPtr x86_GetLibraryIdentifier(out IntPtr libraryIdentifier);
 
-		[DllImport(cis2enginedll, EntryPoint = "GetLibraryIdentifier")]
+		[DllImport(libcis2engine, EntryPoint = "GetLibraryIdentifier")]
 		public static extern IntPtr x64_GetLibraryIdentifier(out IntPtr libraryIdentifier);
 
 		public static IntPtr GetLibraryIdentifier(out IntPtr libraryIdentifier)
@@ -465,14 +465,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetLibraryIdentifierW                                   (https://rdf.bg/cis2doc/CS64/GetLibraryIdentifierW.html)
+		///		GetLibraryIdentifierW                                   (https://rdf.bg/cis2doc/index.html?topic=GetLibraryIdentifierW&lang=CS64)
 		///
 		///	Returns an identifier for the current instance of this library including date stamp and revision number.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "GetLibraryIdentifierW")]
+		[DllImport(libcis2engine, EntryPoint = "GetLibraryIdentifierW")]
 		public static extern IntPtr x86_GetLibraryIdentifierW(out IntPtr libraryIdentifier);
 
-		[DllImport(cis2enginedll, EntryPoint = "GetLibraryIdentifierW")]
+		[DllImport(libcis2engine, EntryPoint = "GetLibraryIdentifierW")]
 		public static extern IntPtr x64_GetLibraryIdentifierW(out IntPtr libraryIdentifier);
 
 		public static IntPtr GetLibraryIdentifierW(out IntPtr libraryIdentifier)
@@ -497,14 +497,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetSchemaName                                           (https://rdf.bg/cis2doc/CS64/GetSchemaName.html)
+		///		GetSchemaName                                           (https://rdf.bg/cis2doc/index.html?topic=GetSchemaName&lang=CS64)
 		///
 		///	Returns the value as defined by SCHEMA in the loaded EXPRESS schema.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "GetSchemaName")]
+		[DllImport(libcis2engine, EntryPoint = "GetSchemaName")]
 		public static extern IntPtr x86_GetSchemaName(Int32 model, out IntPtr schemaName);
 
-		[DllImport(cis2enginedll, EntryPoint = "GetSchemaName")]
+		[DllImport(libcis2engine, EntryPoint = "GetSchemaName")]
 		public static extern IntPtr x64_GetSchemaName(Int64 model, out IntPtr schemaName);
 
 		public static IntPtr GetSchemaName(Int64 model, out IntPtr schemaName)
@@ -529,14 +529,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetSchemaNameW                                          (https://rdf.bg/cis2doc/CS64/GetSchemaNameW.html)
+		///		GetSchemaNameW                                          (https://rdf.bg/cis2doc/index.html?topic=GetSchemaNameW&lang=CS64)
 		///
 		///	Returns the value as defined by SCHEMA in the loaded EXPRESS schema.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "GetSchemaNameW")]
+		[DllImport(libcis2engine, EntryPoint = "GetSchemaNameW")]
 		public static extern IntPtr x86_GetSchemaNameW(Int32 model, out IntPtr schemaName);
 
-		[DllImport(cis2enginedll, EntryPoint = "GetSchemaNameW")]
+		[DllImport(libcis2engine, EntryPoint = "GetSchemaNameW")]
 		public static extern IntPtr x64_GetSchemaNameW(Int64 model, out IntPtr schemaName);
 
 		public static IntPtr GetSchemaNameW(Int64 model, out IntPtr schemaName)
@@ -561,15 +561,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiSetMappingSupport                                   (https://rdf.bg/cis2doc/CS64/engiSetMappingSupport.html)
+		///		engiSetMappingSupport                                   (https://rdf.bg/cis2doc/index.html?topic=engiSetMappingSupport&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiSetMappingSupport")]
+		[DllImport(libcis2engine, EntryPoint = "engiSetMappingSupport")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_engiSetMappingSupport(Int32 entity, [param: MarshalAs(UnmanagedType.U1)] bool enable);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiSetMappingSupport")]
+		[DllImport(libcis2engine, EntryPoint = "engiSetMappingSupport")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_engiSetMappingSupport(Int64 entity, [param: MarshalAs(UnmanagedType.U1)] bool enable);
 
@@ -588,15 +588,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetMappingSupport                                   (https://rdf.bg/cis2doc/CS64/engiGetMappingSupport.html)
+		///		engiGetMappingSupport                                   (https://rdf.bg/cis2doc/index.html?topic=engiGetMappingSupport&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetMappingSupport")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetMappingSupport")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_engiGetMappingSupport(Int32 entity);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetMappingSupport")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetMappingSupport")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_engiGetMappingSupport(Int64 entity);
 
@@ -625,16 +625,16 @@ namespace RDF
 		public delegate void WriteCallBackFunction(IntPtr value, Int64 size);
 
 		/// <summary>
-		///		sdaiCreateModelBN                                       (https://rdf.bg/cis2doc/CS64/sdaiCreateModelBN.html)
+		///		sdaiCreateModelBN                                       (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateModelBN&lang=CS64)
 		///
 		///	This function creates and empty model (we expect with a schema file given).
 		///	Attributes repository and fileName will be ignored, they are their because of backward compatibility.
 		///	A handle to the model will be returned, or 0 in case something went wrong.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateModelBN")]
 		public static extern Int32 x86_sdaiCreateModelBN(Int32 repository, string fileName, string schemaName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateModelBN")]
 		public static extern Int64 x64_sdaiCreateModelBN(Int64 repository, string fileName, string schemaName);
 
 		public static Int64 sdaiCreateModelBN(Int64 repository, string fileName, string schemaName)
@@ -650,10 +650,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateModelBN")]
 		public static extern Int32 x86_sdaiCreateModelBN(Int32 repository, string fileName, byte[] schemaName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateModelBN")]
 		public static extern Int64 x64_sdaiCreateModelBN(Int64 repository, string fileName, byte[] schemaName);
 
 		public static Int64 sdaiCreateModelBN(Int64 repository, string fileName, byte[] schemaName)
@@ -669,10 +669,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateModelBN")]
 		public static extern Int32 x86_sdaiCreateModelBN(Int32 repository, byte[] fileName, string schemaName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateModelBN")]
 		public static extern Int64 x64_sdaiCreateModelBN(Int64 repository, byte[] fileName, string schemaName);
 
 		public static Int64 sdaiCreateModelBN(Int64 repository, byte[] fileName, string schemaName)
@@ -688,10 +688,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateModelBN")]
 		public static extern Int32 x86_sdaiCreateModelBN(Int32 repository, byte[] fileName, byte[] schemaName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateModelBN")]
 		public static extern Int64 x64_sdaiCreateModelBN(Int64 repository, byte[] fileName, byte[] schemaName);
 
 		public static Int64 sdaiCreateModelBN(Int64 repository, byte[] fileName, byte[] schemaName)
@@ -880,16 +880,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiCreateModelBNUnicode                                (https://rdf.bg/cis2doc/CS64/sdaiCreateModelBNUnicode.html)
+		///		sdaiCreateModelBNUnicode                                (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateModelBNUnicode&lang=CS64)
 		///
 		///	This function creates and empty model (we expect with a schema file given).
 		///	Attributes repository and fileName will be ignored, they are their because of backward compatibility.
 		///	A handle to the model will be returned, or 0 in case something went wrong.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateModelBNUnicode")]
 		public static extern Int32 x86_sdaiCreateModelBNUnicode(Int32 repository, string fileName, string schemaName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateModelBNUnicode")]
 		public static extern Int64 x64_sdaiCreateModelBNUnicode(Int64 repository, string fileName, string schemaName);
 
 		public static Int64 sdaiCreateModelBNUnicode(Int64 repository, string fileName, string schemaName)
@@ -905,10 +905,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateModelBNUnicode")]
 		public static extern Int32 x86_sdaiCreateModelBNUnicode(Int32 repository, string fileName, byte[] schemaName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateModelBNUnicode")]
 		public static extern Int64 x64_sdaiCreateModelBNUnicode(Int64 repository, string fileName, byte[] schemaName);
 
 		public static Int64 sdaiCreateModelBNUnicode(Int64 repository, string fileName, byte[] schemaName)
@@ -924,10 +924,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateModelBNUnicode")]
 		public static extern Int32 x86_sdaiCreateModelBNUnicode(Int32 repository, byte[] fileName, string schemaName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateModelBNUnicode")]
 		public static extern Int64 x64_sdaiCreateModelBNUnicode(Int64 repository, byte[] fileName, string schemaName);
 
 		public static Int64 sdaiCreateModelBNUnicode(Int64 repository, byte[] fileName, string schemaName)
@@ -943,10 +943,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateModelBNUnicode")]
 		public static extern Int32 x86_sdaiCreateModelBNUnicode(Int32 repository, byte[] fileName, byte[] schemaName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateModelBNUnicode")]
 		public static extern Int64 x64_sdaiCreateModelBNUnicode(Int64 repository, byte[] fileName, byte[] schemaName);
 
 		public static Int64 sdaiCreateModelBNUnicode(Int64 repository, byte[] fileName, byte[] schemaName)
@@ -1135,16 +1135,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiOpenModelBN                                         (https://rdf.bg/cis2doc/CS64/sdaiOpenModelBN.html)
+		///		sdaiOpenModelBN                                         (https://rdf.bg/cis2doc/index.html?topic=sdaiOpenModelBN&lang=CS64)
 		///
 		///	This function opens the model on location fileName.
 		///	Attribute repository will be ignored, they are their because of backward compatibility.
 		///	A handle to the model will be returned, or 0 in case something went wrong.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiOpenModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiOpenModelBN")]
 		public static extern Int32 x86_sdaiOpenModelBN(Int32 repository, string fileName, string schemaName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiOpenModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiOpenModelBN")]
 		public static extern Int64 x64_sdaiOpenModelBN(Int64 repository, string fileName, string schemaName);
 
 		public static Int64 sdaiOpenModelBN(Int64 repository, string fileName, string schemaName)
@@ -1160,10 +1160,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiOpenModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiOpenModelBN")]
 		public static extern Int32 x86_sdaiOpenModelBN(Int32 repository, string fileName, byte[] schemaName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiOpenModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiOpenModelBN")]
 		public static extern Int64 x64_sdaiOpenModelBN(Int64 repository, string fileName, byte[] schemaName);
 
 		public static Int64 sdaiOpenModelBN(Int64 repository, string fileName, byte[] schemaName)
@@ -1179,10 +1179,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiOpenModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiOpenModelBN")]
 		public static extern Int32 x86_sdaiOpenModelBN(Int32 repository, byte[] fileName, string schemaName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiOpenModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiOpenModelBN")]
 		public static extern Int64 x64_sdaiOpenModelBN(Int64 repository, byte[] fileName, string schemaName);
 
 		public static Int64 sdaiOpenModelBN(Int64 repository, byte[] fileName, string schemaName)
@@ -1198,10 +1198,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiOpenModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiOpenModelBN")]
 		public static extern Int32 x86_sdaiOpenModelBN(Int32 repository, byte[] fileName, byte[] schemaName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiOpenModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiOpenModelBN")]
 		public static extern Int64 x64_sdaiOpenModelBN(Int64 repository, byte[] fileName, byte[] schemaName);
 
 		public static Int64 sdaiOpenModelBN(Int64 repository, byte[] fileName, byte[] schemaName)
@@ -1218,16 +1218,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiOpenModelBNUnicode                                  (https://rdf.bg/cis2doc/CS64/sdaiOpenModelBNUnicode.html)
+		///		sdaiOpenModelBNUnicode                                  (https://rdf.bg/cis2doc/index.html?topic=sdaiOpenModelBNUnicode&lang=CS64)
 		///
 		///	This function opens the model on location fileName.
 		///	Attribute repository will be ignored, they are their because of backward compatibility.
 		///	A handle to the model will be returned, or 0 in case something went wrong.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiOpenModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiOpenModelBNUnicode")]
 		public static extern Int32 x86_sdaiOpenModelBNUnicode(Int32 repository, string fileName, string schemaName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiOpenModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiOpenModelBNUnicode")]
 		public static extern Int64 x64_sdaiOpenModelBNUnicode(Int64 repository, string fileName, string schemaName);
 
 		public static Int64 sdaiOpenModelBNUnicode(Int64 repository, string fileName, string schemaName)
@@ -1243,10 +1243,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiOpenModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiOpenModelBNUnicode")]
 		public static extern Int32 x86_sdaiOpenModelBNUnicode(Int32 repository, string fileName, byte[] schemaName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiOpenModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiOpenModelBNUnicode")]
 		public static extern Int64 x64_sdaiOpenModelBNUnicode(Int64 repository, string fileName, byte[] schemaName);
 
 		public static Int64 sdaiOpenModelBNUnicode(Int64 repository, string fileName, byte[] schemaName)
@@ -1262,10 +1262,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiOpenModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiOpenModelBNUnicode")]
 		public static extern Int32 x86_sdaiOpenModelBNUnicode(Int32 repository, byte[] fileName, string schemaName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiOpenModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiOpenModelBNUnicode")]
 		public static extern Int64 x64_sdaiOpenModelBNUnicode(Int64 repository, byte[] fileName, string schemaName);
 
 		public static Int64 sdaiOpenModelBNUnicode(Int64 repository, byte[] fileName, string schemaName)
@@ -1281,10 +1281,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiOpenModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiOpenModelBNUnicode")]
 		public static extern Int32 x86_sdaiOpenModelBNUnicode(Int32 repository, byte[] fileName, byte[] schemaName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiOpenModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiOpenModelBNUnicode")]
 		public static extern Int64 x64_sdaiOpenModelBNUnicode(Int64 repository, byte[] fileName, byte[] schemaName);
 
 		public static Int64 sdaiOpenModelBNUnicode(Int64 repository, byte[] fileName, byte[] schemaName)
@@ -1301,16 +1301,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiOpenModelByStream                                   (https://rdf.bg/cis2doc/CS64/engiOpenModelByStream.html)
+		///		engiOpenModelByStream                                   (https://rdf.bg/cis2doc/index.html?topic=engiOpenModelByStream&lang=CS64)
 		///
 		///	This function opens the model via a stream.
 		///	Attribute repository will be ignored, they are their because of backward compatibility.
 		///	A handle to the model will be returned, or 0 in case something went wrong.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiOpenModelByStream")]
+		[DllImport(libcis2engine, EntryPoint = "engiOpenModelByStream")]
 		public static extern Int32 x86_engiOpenModelByStream(Int32 repository, [MarshalAs(UnmanagedType.FunctionPtr)] ReadCallBackFunction callback, string schemaName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiOpenModelByStream")]
+		[DllImport(libcis2engine, EntryPoint = "engiOpenModelByStream")]
 		public static extern Int64 x64_engiOpenModelByStream(Int64 repository, [MarshalAs(UnmanagedType.FunctionPtr)] ReadCallBackFunction callback, string schemaName);
 
 		public static Int64 engiOpenModelByStream(Int64 repository, [MarshalAs(UnmanagedType.FunctionPtr)] ReadCallBackFunction callback, string schemaName)
@@ -1326,10 +1326,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiOpenModelByStream")]
+		[DllImport(libcis2engine, EntryPoint = "engiOpenModelByStream")]
 		public static extern Int32 x86_engiOpenModelByStream(Int32 repository, [MarshalAs(UnmanagedType.FunctionPtr)] ReadCallBackFunction callback, byte[] schemaName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiOpenModelByStream")]
+		[DllImport(libcis2engine, EntryPoint = "engiOpenModelByStream")]
 		public static extern Int64 x64_engiOpenModelByStream(Int64 repository, [MarshalAs(UnmanagedType.FunctionPtr)] ReadCallBackFunction callback, byte[] schemaName);
 
 		public static Int64 engiOpenModelByStream(Int64 repository, [MarshalAs(UnmanagedType.FunctionPtr)] ReadCallBackFunction callback, byte[] schemaName)
@@ -1346,16 +1346,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiOpenModelByArray                                    (https://rdf.bg/cis2doc/CS64/engiOpenModelByArray.html)
+		///		engiOpenModelByArray                                    (https://rdf.bg/cis2doc/index.html?topic=engiOpenModelByArray&lang=CS64)
 		///
 		///	This function opens the model via an array.
 		///	Attribute repository will be ignored, they are their because of backward compatibility.
 		///	A handle to the model will be returned, or 0 in case something went wrong.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiOpenModelByArray")]
+		[DllImport(libcis2engine, EntryPoint = "engiOpenModelByArray")]
 		public static extern Int32 x86_engiOpenModelByArray(Int32 repository, byte[] content, Int32 size, string schemaName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiOpenModelByArray")]
+		[DllImport(libcis2engine, EntryPoint = "engiOpenModelByArray")]
 		public static extern Int64 x64_engiOpenModelByArray(Int64 repository, byte[] content, Int64 size, string schemaName);
 
 		public static Int64 engiOpenModelByArray(Int64 repository, byte[] content, Int64 size, string schemaName)
@@ -1371,10 +1371,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiOpenModelByArray")]
+		[DllImport(libcis2engine, EntryPoint = "engiOpenModelByArray")]
 		public static extern Int32 x86_engiOpenModelByArray(Int32 repository, byte[] content, Int32 size, byte[] schemaName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiOpenModelByArray")]
+		[DllImport(libcis2engine, EntryPoint = "engiOpenModelByArray")]
 		public static extern Int64 x64_engiOpenModelByArray(Int64 repository, byte[] content, Int64 size, byte[] schemaName);
 
 		public static Int64 engiOpenModelByArray(Int64 repository, byte[] content, Int64 size, byte[] schemaName)
@@ -1391,7 +1391,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiSaveModelBN                                         (https://rdf.bg/cis2doc/CS64/sdaiSaveModelBN.html)
+		///		sdaiSaveModelBN                                         (https://rdf.bg/cis2doc/index.html?topic=sdaiSaveModelBN&lang=CS64)
 		///
 		///	This function saves the model (char file name).
 		///
@@ -1399,10 +1399,10 @@ namespace RDF
 		///		1 - model is NULL or not recognized as a model handle
 		///		2 - file at path location cannot be created/overwritten
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelBN")]
 		public static extern Int32 x86_sdaiSaveModelBN(Int32 model, string fileName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelBN")]
 		public static extern Int64 x64_sdaiSaveModelBN(Int64 model, string fileName);
 
 		public static Int64 sdaiSaveModelBN(Int64 model, string fileName)
@@ -1418,10 +1418,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelBN")]
 		public static extern Int32 x86_sdaiSaveModelBN(Int32 model, byte[] fileName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelBN")]
 		public static extern Int64 x64_sdaiSaveModelBN(Int64 model, byte[] fileName);
 
 		public static Int64 sdaiSaveModelBN(Int64 model, byte[] fileName)
@@ -1438,7 +1438,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiSaveModelBNUnicode                                  (https://rdf.bg/cis2doc/CS64/sdaiSaveModelBNUnicode.html)
+		///		sdaiSaveModelBNUnicode                                  (https://rdf.bg/cis2doc/index.html?topic=sdaiSaveModelBNUnicode&lang=CS64)
 		///
 		///	This function saves the model (wchar, i.e. Unicode file name).
 		///
@@ -1446,10 +1446,10 @@ namespace RDF
 		///		1 - model is NULL or not recognized as a model handle
 		///		2 - file at path location cannot be created/overwritten
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelBNUnicode")]
 		public static extern Int32 x86_sdaiSaveModelBNUnicode(Int32 model, string fileName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelBNUnicode")]
 		public static extern Int64 x64_sdaiSaveModelBNUnicode(Int64 model, string fileName);
 
 		public static Int64 sdaiSaveModelBNUnicode(Int64 model, string fileName)
@@ -1465,10 +1465,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelBNUnicode")]
 		public static extern Int32 x86_sdaiSaveModelBNUnicode(Int32 model, byte[] fileName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelBNUnicode")]
 		public static extern Int64 x64_sdaiSaveModelBNUnicode(Int64 model, byte[] fileName);
 
 		public static Int64 sdaiSaveModelBNUnicode(Int64 model, byte[] fileName)
@@ -1485,7 +1485,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiSaveModelByStream                                   (https://rdf.bg/cis2doc/CS64/engiSaveModelByStream.html)
+		///		engiSaveModelByStream                                   (https://rdf.bg/cis2doc/index.html?topic=engiSaveModelByStream&lang=CS64)
 		///
 		///	This function saves the model as a stream.
 		///
@@ -1493,10 +1493,10 @@ namespace RDF
 		///		1 - model is NULL or not recognized as a model handle
 		///		2 - callback function not recognized
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiSaveModelByStream")]
+		[DllImport(libcis2engine, EntryPoint = "engiSaveModelByStream")]
 		public static extern Int32 x86_engiSaveModelByStream(Int32 model, [MarshalAs(UnmanagedType.FunctionPtr)] WriteCallBackFunction callback, Int32 size);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiSaveModelByStream")]
+		[DllImport(libcis2engine, EntryPoint = "engiSaveModelByStream")]
 		public static extern Int64 x64_engiSaveModelByStream(Int64 model, [MarshalAs(UnmanagedType.FunctionPtr)] WriteCallBackFunction callback, Int64 size);
 
 		public static Int64 engiSaveModelByStream(Int64 model, [MarshalAs(UnmanagedType.FunctionPtr)] WriteCallBackFunction callback, Int64 size)
@@ -1513,7 +1513,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiSaveModelByArray                                    (https://rdf.bg/cis2doc/CS64/engiSaveModelByArray.html)
+		///		engiSaveModelByArray                                    (https://rdf.bg/cis2doc/index.html?topic=engiSaveModelByArray&lang=CS64)
 		///
 		///	This function saves the model as an array.
 		///
@@ -1521,10 +1521,10 @@ namespace RDF
 		///		1 - model is NULL or not recognized as a model handle
 		///		2 - content or size could not be set
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiSaveModelByArray")]
+		[DllImport(libcis2engine, EntryPoint = "engiSaveModelByArray")]
 		public static extern Int32 x86_engiSaveModelByArray(Int32 model, byte[] content, out Int32 size);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiSaveModelByArray")]
+		[DllImport(libcis2engine, EntryPoint = "engiSaveModelByArray")]
 		public static extern Int64 x64_engiSaveModelByArray(Int64 model, byte[] content, out Int64 size);
 
 		public static Int64 engiSaveModelByArray(Int64 model, byte[] content, out Int64 size)
@@ -1542,7 +1542,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiSaveModelAsXmlBN                                    (https://rdf.bg/cis2doc/CS64/sdaiSaveModelAsXmlBN.html)
+		///		sdaiSaveModelAsXmlBN                                    (https://rdf.bg/cis2doc/index.html?topic=sdaiSaveModelAsXmlBN&lang=CS64)
 		///
 		///	This function saves the model as XML according to IFC2x3's way of XML serialization (char file name).
 		///
@@ -1550,10 +1550,10 @@ namespace RDF
 		///		1 - model is NULL or not recognized as a model handle
 		///		2 - file at path location cannot be created/overwritten
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelAsXmlBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsXmlBN")]
 		public static extern Int32 x86_sdaiSaveModelAsXmlBN(Int32 model, string fileName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelAsXmlBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsXmlBN")]
 		public static extern Int64 x64_sdaiSaveModelAsXmlBN(Int64 model, string fileName);
 
 		public static Int64 sdaiSaveModelAsXmlBN(Int64 model, string fileName)
@@ -1569,10 +1569,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelAsXmlBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsXmlBN")]
 		public static extern Int32 x86_sdaiSaveModelAsXmlBN(Int32 model, byte[] fileName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelAsXmlBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsXmlBN")]
 		public static extern Int64 x64_sdaiSaveModelAsXmlBN(Int64 model, byte[] fileName);
 
 		public static Int64 sdaiSaveModelAsXmlBN(Int64 model, byte[] fileName)
@@ -1589,7 +1589,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiSaveModelAsXmlBNUnicode                             (https://rdf.bg/cis2doc/CS64/sdaiSaveModelAsXmlBNUnicode.html)
+		///		sdaiSaveModelAsXmlBNUnicode                             (https://rdf.bg/cis2doc/index.html?topic=sdaiSaveModelAsXmlBNUnicode&lang=CS64)
 		///
 		///	This function saves the model as XML according to IFC2x3's way of XML serialization (wchar, i.e. Unicode file name).
 		///
@@ -1597,10 +1597,10 @@ namespace RDF
 		///		1 - model is NULL or not recognized as a model handle
 		///		2 - file at path location cannot be created/overwritten
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelAsXmlBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsXmlBNUnicode")]
 		public static extern Int32 x86_sdaiSaveModelAsXmlBNUnicode(Int32 model, string fileName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelAsXmlBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsXmlBNUnicode")]
 		public static extern Int64 x64_sdaiSaveModelAsXmlBNUnicode(Int64 model, string fileName);
 
 		public static Int64 sdaiSaveModelAsXmlBNUnicode(Int64 model, string fileName)
@@ -1616,10 +1616,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelAsXmlBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsXmlBNUnicode")]
 		public static extern Int32 x86_sdaiSaveModelAsXmlBNUnicode(Int32 model, byte[] fileName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelAsXmlBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsXmlBNUnicode")]
 		public static extern Int64 x64_sdaiSaveModelAsXmlBNUnicode(Int64 model, byte[] fileName);
 
 		public static Int64 sdaiSaveModelAsXmlBNUnicode(Int64 model, byte[] fileName)
@@ -1636,7 +1636,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiSaveModelAsSimpleXmlBN                              (https://rdf.bg/cis2doc/CS64/sdaiSaveModelAsSimpleXmlBN.html)
+		///		sdaiSaveModelAsSimpleXmlBN                              (https://rdf.bg/cis2doc/index.html?topic=sdaiSaveModelAsSimpleXmlBN&lang=CS64)
 		///
 		///	This function saves the model as XML according to IFC4's way of XML serialization (char file name).
 		///
@@ -1644,10 +1644,10 @@ namespace RDF
 		///		1 - model is NULL or not recognized as a model handle
 		///		2 - file at path location cannot be created/overwritten
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelAsSimpleXmlBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsSimpleXmlBN")]
 		public static extern Int32 x86_sdaiSaveModelAsSimpleXmlBN(Int32 model, string fileName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelAsSimpleXmlBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsSimpleXmlBN")]
 		public static extern Int64 x64_sdaiSaveModelAsSimpleXmlBN(Int64 model, string fileName);
 
 		public static Int64 sdaiSaveModelAsSimpleXmlBN(Int64 model, string fileName)
@@ -1663,10 +1663,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelAsSimpleXmlBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsSimpleXmlBN")]
 		public static extern Int32 x86_sdaiSaveModelAsSimpleXmlBN(Int32 model, byte[] fileName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelAsSimpleXmlBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsSimpleXmlBN")]
 		public static extern Int64 x64_sdaiSaveModelAsSimpleXmlBN(Int64 model, byte[] fileName);
 
 		public static Int64 sdaiSaveModelAsSimpleXmlBN(Int64 model, byte[] fileName)
@@ -1683,7 +1683,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiSaveModelAsSimpleXmlBNUnicode                       (https://rdf.bg/cis2doc/CS64/sdaiSaveModelAsSimpleXmlBNUnicode.html)
+		///		sdaiSaveModelAsSimpleXmlBNUnicode                       (https://rdf.bg/cis2doc/index.html?topic=sdaiSaveModelAsSimpleXmlBNUnicode&lang=CS64)
 		///
 		///	This function saves the model as XML according to IFC4's way of XML serialization (wchar, i.e. Unicode file name).
 		///
@@ -1691,10 +1691,10 @@ namespace RDF
 		///		1 - model is NULL or not recognized as a model handle
 		///		2 - file at path location cannot be created/overwritten
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelAsSimpleXmlBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsSimpleXmlBNUnicode")]
 		public static extern Int32 x86_sdaiSaveModelAsSimpleXmlBNUnicode(Int32 model, string fileName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelAsSimpleXmlBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsSimpleXmlBNUnicode")]
 		public static extern Int64 x64_sdaiSaveModelAsSimpleXmlBNUnicode(Int64 model, string fileName);
 
 		public static Int64 sdaiSaveModelAsSimpleXmlBNUnicode(Int64 model, string fileName)
@@ -1710,10 +1710,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelAsSimpleXmlBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsSimpleXmlBNUnicode")]
 		public static extern Int32 x86_sdaiSaveModelAsSimpleXmlBNUnicode(Int32 model, byte[] fileName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelAsSimpleXmlBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsSimpleXmlBNUnicode")]
 		public static extern Int64 x64_sdaiSaveModelAsSimpleXmlBNUnicode(Int64 model, byte[] fileName);
 
 		public static Int64 sdaiSaveModelAsSimpleXmlBNUnicode(Int64 model, byte[] fileName)
@@ -1730,7 +1730,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiSaveModelAsJsonBN                                   (https://rdf.bg/cis2doc/CS64/sdaiSaveModelAsJsonBN.html)
+		///		sdaiSaveModelAsJsonBN                                   (https://rdf.bg/cis2doc/index.html?topic=sdaiSaveModelAsJsonBN&lang=CS64)
 		///
 		///	This function saves the model as JSON according to IFC4's way of JSON serialization (char file name).
 		///
@@ -1738,10 +1738,10 @@ namespace RDF
 		///		1 - model is NULL or not recognized as a model handle
 		///		2 - file at path location cannot be created/overwritten
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelAsJsonBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsJsonBN")]
 		public static extern Int32 x86_sdaiSaveModelAsJsonBN(Int32 model, string fileName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelAsJsonBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsJsonBN")]
 		public static extern Int64 x64_sdaiSaveModelAsJsonBN(Int64 model, string fileName);
 
 		public static Int64 sdaiSaveModelAsJsonBN(Int64 model, string fileName)
@@ -1757,10 +1757,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelAsJsonBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsJsonBN")]
 		public static extern Int32 x86_sdaiSaveModelAsJsonBN(Int32 model, byte[] fileName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelAsJsonBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsJsonBN")]
 		public static extern Int64 x64_sdaiSaveModelAsJsonBN(Int64 model, byte[] fileName);
 
 		public static Int64 sdaiSaveModelAsJsonBN(Int64 model, byte[] fileName)
@@ -1777,7 +1777,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiSaveModelAsJsonBNUnicode                            (https://rdf.bg/cis2doc/CS64/sdaiSaveModelAsJsonBNUnicode.html)
+		///		sdaiSaveModelAsJsonBNUnicode                            (https://rdf.bg/cis2doc/index.html?topic=sdaiSaveModelAsJsonBNUnicode&lang=CS64)
 		///
 		///	This function saves the model as JSON according to IFC4's way of JSON serialization (wchar, i.e. Unicode file name).
 		///
@@ -1785,10 +1785,10 @@ namespace RDF
 		///		1 - model is NULL or not recognized as a model handle
 		///		2 - file at path location cannot be created/overwritten
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelAsJsonBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsJsonBNUnicode")]
 		public static extern Int32 x86_sdaiSaveModelAsJsonBNUnicode(Int32 model, string fileName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelAsJsonBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsJsonBNUnicode")]
 		public static extern Int64 x64_sdaiSaveModelAsJsonBNUnicode(Int64 model, string fileName);
 
 		public static Int64 sdaiSaveModelAsJsonBNUnicode(Int64 model, string fileName)
@@ -1804,10 +1804,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelAsJsonBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsJsonBNUnicode")]
 		public static extern Int32 x86_sdaiSaveModelAsJsonBNUnicode(Int32 model, byte[] fileName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiSaveModelAsJsonBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsJsonBNUnicode")]
 		public static extern Int64 x64_sdaiSaveModelAsJsonBNUnicode(Int64 model, byte[] fileName);
 
 		public static Int64 sdaiSaveModelAsJsonBNUnicode(Int64 model, byte[] fileName)
@@ -1824,7 +1824,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiSaveSchemaBN                                        (https://rdf.bg/cis2doc/CS64/engiSaveSchemaBN.html)
+		///		engiSaveSchemaBN                                        (https://rdf.bg/cis2doc/index.html?topic=engiSaveSchemaBN&lang=CS64)
 		///
 		///	This function saves the schema.
 		///
@@ -1832,10 +1832,10 @@ namespace RDF
 		///		1 - model is NULL or not recognized as a model handle
 		///		2 - file at path location cannot be created/overwritten
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiSaveSchemaBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiSaveSchemaBN")]
 		public static extern Int32 x86_engiSaveSchemaBN(Int32 model, string filePath);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiSaveSchemaBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiSaveSchemaBN")]
 		public static extern Int64 x64_engiSaveSchemaBN(Int64 model, string filePath);
 
 		public static Int64 engiSaveSchemaBN(Int64 model, string filePath)
@@ -1851,10 +1851,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiSaveSchemaBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiSaveSchemaBN")]
 		public static extern Int32 x86_engiSaveSchemaBN(Int32 model, byte[] filePath);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiSaveSchemaBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiSaveSchemaBN")]
 		public static extern Int64 x64_engiSaveSchemaBN(Int64 model, byte[] filePath);
 
 		public static Int64 engiSaveSchemaBN(Int64 model, byte[] filePath)
@@ -1871,7 +1871,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiSaveSchemaBNUnicode                                 (https://rdf.bg/cis2doc/CS64/engiSaveSchemaBNUnicode.html)
+		///		engiSaveSchemaBNUnicode                                 (https://rdf.bg/cis2doc/index.html?topic=engiSaveSchemaBNUnicode&lang=CS64)
 		///
 		///	This function saves the schema (wchar, i.e. Unicode file name).
 		///
@@ -1879,10 +1879,10 @@ namespace RDF
 		///		1 - model is NULL or not recognized as a model handle
 		///		2 - file at path location cannot be created/overwritten
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiSaveSchemaBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "engiSaveSchemaBNUnicode")]
 		public static extern Int32 x86_engiSaveSchemaBNUnicode(Int32 model, string filePath);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiSaveSchemaBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "engiSaveSchemaBNUnicode")]
 		public static extern Int64 x64_engiSaveSchemaBNUnicode(Int64 model, string filePath);
 
 		public static Int64 engiSaveSchemaBNUnicode(Int64 model, string filePath)
@@ -1898,10 +1898,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiSaveSchemaBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "engiSaveSchemaBNUnicode")]
 		public static extern Int32 x86_engiSaveSchemaBNUnicode(Int32 model, byte[] filePath);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiSaveSchemaBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "engiSaveSchemaBNUnicode")]
 		public static extern Int64 x64_engiSaveSchemaBNUnicode(Int64 model, byte[] filePath);
 
 		public static Int64 engiSaveSchemaBNUnicode(Int64 model, byte[] filePath)
@@ -1918,7 +1918,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiCloseModel                                          (https://rdf.bg/cis2doc/CS64/sdaiCloseModel.html)
+		///		sdaiCloseModel                                          (https://rdf.bg/cis2doc/index.html?topic=sdaiCloseModel&lang=CS64)
 		///
 		///	This function closes the model. After this call no instance handles will be available including all
 		///	handles referencing the geometry of this specific file, in default compilation the model itself will
@@ -1928,10 +1928,10 @@ namespace RDF
 		///	If the model is closed successfully the return value will be 0, in case of non-zero value:
 		///		1 - model is NULL or not recognized as a model handle
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCloseModel")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCloseModel")]
 		public static extern Int32 x86_sdaiCloseModel(Int32 model);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCloseModel")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCloseModel")]
 		public static extern Int64 x64_sdaiCloseModel(Int64 model);
 
 		public static Int64 sdaiCloseModel(Int64 model)
@@ -1948,14 +1948,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		setPrecisionDoubleExport                                (https://rdf.bg/cis2doc/CS64/setPrecisionDoubleExport.html)
+		///		setPrecisionDoubleExport                                (https://rdf.bg/cis2doc/index.html?topic=setPrecisionDoubleExport&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "setPrecisionDoubleExport")]
+		[DllImport(libcis2engine, EntryPoint = "setPrecisionDoubleExport")]
 		public static extern void x86_setPrecisionDoubleExport(Int32 model, Int32 precisionCap, Int32 precisionRound, [param: MarshalAs(UnmanagedType.U1)] bool clean);
 
-		[DllImport(cis2enginedll, EntryPoint = "setPrecisionDoubleExport")]
+		[DllImport(libcis2engine, EntryPoint = "setPrecisionDoubleExport")]
 		public static extern void x64_setPrecisionDoubleExport(Int64 model, Int64 precisionCap, Int64 precisionRound, [param: MarshalAs(UnmanagedType.U1)] bool clean);
 
 		public static void setPrecisionDoubleExport(Int64 model, Int64 precisionCap, Int64 precisionRound, [param: MarshalAs(UnmanagedType.U1)] bool clean)
@@ -1975,7 +1975,7 @@ namespace RDF
 		//
 
 		/// <summary>
-		///		engiGetNextTypeDeclarationIterator                      (https://rdf.bg/cis2doc/CS64/engiGetNextTypeDeclarationIterator.html)
+		///		engiGetNextTypeDeclarationIterator                      (https://rdf.bg/cis2doc/index.html?topic=engiGetNextTypeDeclarationIterator&lang=CS64)
 		///
 		///	This call returns next iterator of EXPRESS schema declarations for entities and types.
 		///	If the input iterator is NULL it returns first iterator.
@@ -1983,10 +1983,10 @@ namespace RDF
 		///	The declaration can be ENTITY, TYPE ENUM, TYPE SELECT, or defined TYPE.
 		///	Use engiGetDeclarationFromIterator to access the further information.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetNextTypeDeclarationIterator")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetNextTypeDeclarationIterator")]
 		public static extern Int32 x86_engiGetNextTypeDeclarationIterator(Int32 model, Int32 iterator);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetNextTypeDeclarationIterator")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetNextTypeDeclarationIterator")]
 		public static extern Int64 x64_engiGetNextTypeDeclarationIterator(Int64 model, Int64 iterator);
 
 		public static Int64 engiGetNextTypeDeclarationIterator(Int64 model, Int64 iterator)
@@ -2003,17 +2003,17 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetTypeDeclarationFromIterator                      (https://rdf.bg/cis2doc/CS64/engiGetTypeDeclarationFromIterator.html)
+		///		engiGetTypeDeclarationFromIterator                      (https://rdf.bg/cis2doc/index.html?topic=engiGetTypeDeclarationFromIterator&lang=CS64)
 		///
 		///	This call returns handle to the EXPRESS schema declaration from iterator.
 		///	The declaration can be ENTITY, TYPE ENUM, TYPE SELECT, or defined TYPE.
 		///	Use engiGetDeclarationType to access the further information.
 		///	Use engiGetNextTypeDeclarationIterator to iterate declarations.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetTypeDeclarationFromIterator")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetTypeDeclarationFromIterator")]
 		public static extern Int32 x86_engiGetTypeDeclarationFromIterator(Int32 model, Int32 iterator);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetTypeDeclarationFromIterator")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetTypeDeclarationFromIterator")]
 		public static extern Int64 x64_engiGetTypeDeclarationFromIterator(Int64 model, Int64 iterator);
 
 		public static Int64 engiGetTypeDeclarationFromIterator(Int64 model, Int64 iterator)
@@ -2030,17 +2030,17 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetSchemaScriptDeclarationByIterator                (https://rdf.bg/cis2doc/CS64/engiGetSchemaScriptDeclarationByIterator.html)
+		///		engiGetSchemaScriptDeclarationByIterator                (https://rdf.bg/cis2doc/index.html?topic=engiGetSchemaScriptDeclarationByIterator&lang=CS64)
 		///
 		///	This call iterates EXPRESS schema declarations of FUNCTION, PROCEDURE or RULE.
 		///	If prev is NULL it returns first declaration of above kinds.
 		///	If prev is the last declaration it returns NULL.
 		///	Use engiGetDeclarationType to access the further information.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetSchemaScriptDeclarationByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetSchemaScriptDeclarationByIterator")]
 		public static extern Int32 x86_engiGetSchemaScriptDeclarationByIterator(Int32 model, Int32 prev);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetSchemaScriptDeclarationByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetSchemaScriptDeclarationByIterator")]
 		public static extern Int64 x64_engiGetSchemaScriptDeclarationByIterator(Int64 model, Int64 prev);
 
 		public static Int64 engiGetSchemaScriptDeclarationByIterator(Int64 model, Int64 prev)
@@ -2057,7 +2057,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetDeclarationType                                  (https://rdf.bg/cis2doc/CS64/engiGetDeclarationType.html)
+		///		engiGetDeclarationType                                  (https://rdf.bg/cis2doc/index.html?topic=engiGetDeclarationType&lang=CS64)
 		///
 		///	This call returns a type of the EXPRESS schema declarations from its handle.
 		///
@@ -2070,10 +2070,10 @@ namespace RDF
 		///
 		///	Use engiGetTypeDeclarationFromIterator or engiGetSchemaScriptDeclarationByIterator to obtain declaration handle.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetDeclarationType")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetDeclarationType")]
 		public static extern enum_express_declaration x86_engiGetDeclarationType(Int32 declaration);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetDeclarationType")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetDeclarationType")]
 		public static extern enum_express_declaration x64_engiGetDeclarationType(Int64 declaration);
 
 		public static enum_express_declaration engiGetDeclarationType(Int64 declaration)
@@ -2090,15 +2090,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEnumerationElement                               (https://rdf.bg/cis2doc/CS64/engiGetEnumerationElement.html)
+		///		engiGetEnumerationElement                               (https://rdf.bg/cis2doc/index.html?topic=engiGetEnumerationElement&lang=CS64)
 		///
 		///	This call returns a name of the enumeration element with the given index (zero based).
 		///	It returns NULL if the index out of range.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEnumerationElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEnumerationElement")]
 		public static extern IntPtr x86_engiGetEnumerationElement(Int32 enumeration, Int32 index);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEnumerationElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEnumerationElement")]
 		public static extern IntPtr x64_engiGetEnumerationElement(Int64 enumeration, Int64 index);
 
 		public static IntPtr engiGetEnumerationElement(Int64 enumeration, Int64 index)
@@ -2115,15 +2115,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetSelectElement                                    (https://rdf.bg/cis2doc/CS64/engiGetSelectElement.html)
+		///		engiGetSelectElement                                    (https://rdf.bg/cis2doc/index.html?topic=engiGetSelectElement&lang=CS64)
 		///
 		///	This call returns a declaration handle of the select element with the given index (zero based).
 		///	It returns 0 if the index out of range.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetSelectElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetSelectElement")]
 		public static extern Int32 x86_engiGetSelectElement(Int32 select, Int32 index);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetSelectElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetSelectElement")]
 		public static extern Int64 x64_engiGetSelectElement(Int64 select, Int64 index);
 
 		public static Int64 engiGetSelectElement(Int64 select, Int64 index)
@@ -2140,14 +2140,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetDefinedType                                      (https://rdf.bg/cis2doc/CS64/engiGetDefinedType.html)
+		///		engiGetDefinedType                                      (https://rdf.bg/cis2doc/index.html?topic=engiGetDefinedType&lang=CS64)
 		///
 		///	This call returns a simple type for defined type handle and can inquire referenced type, if any.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetDefinedType")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetDefinedType")]
 		public static extern enum_express_data_type x86_engiGetDefinedType(Int32 definedType, out Int32 referencedDeclaration, out Int32 aggregationDefinition);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetDefinedType")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetDefinedType")]
 		public static extern enum_express_data_type x64_engiGetDefinedType(Int64 definedType, out Int64 referencedDeclaration, out Int64 aggregationDefinition);
 
 		public static enum_express_data_type engiGetDefinedType(Int64 definedType, out Int64 referencedDeclaration, out Int64 aggregationDefinition)
@@ -2166,14 +2166,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetScriptText                                       (https://rdf.bg/cis2doc/CS64/engiGetScriptText.html)
+		///		engiGetScriptText                                       (https://rdf.bg/cis2doc/index.html?topic=engiGetScriptText&lang=CS64)
 		///
 		///	This call returns name and body text for entity local (where) rule, schema rule, function or procedure.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetScriptText")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetScriptText")]
 		public static extern void x86_engiGetScriptText(Int32 declaration, out IntPtr label, out IntPtr text);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetScriptText")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetScriptText")]
 		public static extern void x64_engiGetScriptText(Int64 declaration, out IntPtr label, out IntPtr text);
 
 		public static void engiGetScriptText(Int64 declaration, out IntPtr label, out IntPtr text)
@@ -2202,15 +2202,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiEvaluateScriptExpression                            (https://rdf.bg/cis2doc/CS64/engiEvaluateScriptExpression.html)
+		///		engiEvaluateScriptExpression                            (https://rdf.bg/cis2doc/index.html?topic=engiEvaluateScriptExpression&lang=CS64)
 		///
 		///	This function can evaluate EXPRESS expression for entity where rule or derived attribute,
 		///	valueType, value and return type work similary to sdaiGetAttr.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiEvaluateScriptExpression")]
+		[DllImport(libcis2engine, EntryPoint = "engiEvaluateScriptExpression")]
 		public static extern Int32 x86_engiEvaluateScriptExpression(Int32 model, Int32 instance, Int32 expression, Int32 valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiEvaluateScriptExpression")]
+		[DllImport(libcis2engine, EntryPoint = "engiEvaluateScriptExpression")]
 		public static extern Int64 x64_engiEvaluateScriptExpression(Int64 model, Int64 instance, Int64 expression, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value);
 
 		public static Int64 engiEvaluateScriptExpression(Int64 model, Int64 instance, Int64 expression, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value)
@@ -2227,10 +2227,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiEvaluateScriptExpression")]
+		[DllImport(libcis2engine, EntryPoint = "engiEvaluateScriptExpression")]
 		public static extern Int32 x86_engiEvaluateScriptExpression(Int32 model, Int32 instance, Int32 expression, Int32 valueType, out Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiEvaluateScriptExpression")]
+		[DllImport(libcis2engine, EntryPoint = "engiEvaluateScriptExpression")]
 		public static extern Int64 x64_engiEvaluateScriptExpression(Int64 model, Int64 instance, Int64 expression, Int64 valueType, out Int64 value);
 
 		public static Int64 engiEvaluateScriptExpression(Int64 model, Int64 instance, Int64 expression, Int64 valueType, out Int64 value)
@@ -2247,10 +2247,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiEvaluateScriptExpression")]
+		[DllImport(libcis2engine, EntryPoint = "engiEvaluateScriptExpression")]
 		public static extern Int32 x86_engiEvaluateScriptExpression(Int32 model, Int32 instance, Int32 expression, Int32 valueType, out double value);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiEvaluateScriptExpression")]
+		[DllImport(libcis2engine, EntryPoint = "engiEvaluateScriptExpression")]
 		public static extern Int64 x64_engiEvaluateScriptExpression(Int64 model, Int64 instance, Int64 expression, Int64 valueType, out double value);
 
 		public static Int64 engiEvaluateScriptExpression(Int64 model, Int64 instance, Int64 expression, Int64 valueType, out double value)
@@ -2267,10 +2267,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiEvaluateScriptExpression")]
+		[DllImport(libcis2engine, EntryPoint = "engiEvaluateScriptExpression")]
 		public static extern Int32 x86_engiEvaluateScriptExpression(Int32 model, Int32 instance, Int32 expression, Int32 valueType, out IntPtr value);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiEvaluateScriptExpression")]
+		[DllImport(libcis2engine, EntryPoint = "engiEvaluateScriptExpression")]
 		public static extern Int64 x64_engiEvaluateScriptExpression(Int64 model, Int64 instance, Int64 expression, Int64 valueType, out IntPtr value);
 
 		public static Int64 engiEvaluateScriptExpression(Int64 model, Int64 instance, Int64 expression, Int64 valueType, out IntPtr value)
@@ -2305,14 +2305,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetEntity                                           (https://rdf.bg/cis2doc/CS64/sdaiGetEntity.html)
+		///		sdaiGetEntity                                           (https://rdf.bg/cis2doc/index.html?topic=sdaiGetEntity&lang=CS64)
 		///
 		///	This call retrieves a handle to an entity based on a given entity name.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetEntity")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetEntity")]
 		public static extern Int32 x86_sdaiGetEntity(Int32 model, string entityName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetEntity")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetEntity")]
 		public static extern Int64 x64_sdaiGetEntity(Int64 model, string entityName);
 
 		public static Int64 sdaiGetEntity(Int64 model, string entityName)
@@ -2328,10 +2328,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetEntity")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetEntity")]
 		public static extern Int32 x86_sdaiGetEntity(Int32 model, byte[] entityName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetEntity")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetEntity")]
 		public static extern Int64 x64_sdaiGetEntity(Int64 model, byte[] entityName);
 
 		public static Int64 sdaiGetEntity(Int64 model, byte[] entityName)
@@ -2348,14 +2348,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetComplexEntity                                    (https://rdf.bg/cis2doc/CS64/sdaiGetComplexEntity.html)
+		///		sdaiGetComplexEntity                                    (https://rdf.bg/cis2doc/index.html?topic=sdaiGetComplexEntity&lang=CS64)
 		///
 		///	This call retrieves a handle to an entity composed of the supplied simple entity types.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetComplexEntity")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetComplexEntity")]
 		public static extern Int32 x86_sdaiGetComplexEntity(Int32 model, Int32 entityList);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetComplexEntity")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetComplexEntity")]
 		public static extern Int64 x64_sdaiGetComplexEntity(Int64 model, Int64 entityList);
 
 		public static Int64 sdaiGetComplexEntity(Int64 model, Int64 entityList)
@@ -2372,14 +2372,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetComplexEntityBN                                  (https://rdf.bg/cis2doc/CS64/sdaiGetComplexEntityBN.html)
+		///		sdaiGetComplexEntityBN                                  (https://rdf.bg/cis2doc/index.html?topic=sdaiGetComplexEntityBN&lang=CS64)
 		///
 		///	This call retrieves a handle to an entity composed of the supplied simple entity types.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetComplexEntityBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetComplexEntityBN")]
 		public static extern Int32 x86_sdaiGetComplexEntityBN(Int32 model, Int32 nameNumber, out IntPtr nameVector);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetComplexEntityBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetComplexEntityBN")]
 		public static extern Int64 x64_sdaiGetComplexEntityBN(Int64 model, Int64 nameNumber, out IntPtr nameVector);
 
 		public static Int64 sdaiGetComplexEntityBN(Int64 model, Int64 nameNumber, out IntPtr nameVector)
@@ -2397,14 +2397,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityModel                                      (https://rdf.bg/cis2doc/CS64/engiGetEntityModel.html)
+		///		engiGetEntityModel                                      (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityModel&lang=CS64)
 		///
 		///	This call retrieves a model based on a given entity handle.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityModel")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityModel")]
 		public static extern Int32 x86_engiGetEntityModel(Int32 entity);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityModel")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityModel")]
 		public static extern Int64 x64_engiGetEntityModel(Int64 entity);
 
 		public static Int64 engiGetEntityModel(Int64 entity)
@@ -2421,17 +2421,17 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityAttributePosition                          (https://rdf.bg/cis2doc/CS64/engiGetEntityAttributePosition.html)
+		///		engiGetEntityAttributePosition                          (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityAttributePosition&lang=CS64)
 		///
 		///	Get a position in a step file record where the value of the attribute is stored for simple instance or for component of complex instance.
 		///	In case of complex entities 'entity' is a component of the complex entity.
 		///	The position is 0-based.
 		///	Returns -1 if the attribute has no slot to store value (inverse, pure derived or irrelevant attribute) or when 'entity' is a complex entity.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityAttributePosition")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityAttributePosition")]
 		public static extern Int32 x86_engiGetEntityAttributePosition(Int32 entity, Int32 attribute, [param: MarshalAs(UnmanagedType.U1)] bool forSimpleInstance);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityAttributePosition")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityAttributePosition")]
 		public static extern Int64 x64_engiGetEntityAttributePosition(Int64 entity, Int64 attribute, [param: MarshalAs(UnmanagedType.U1)] bool forSimpleInstance);
 
 		public static Int64 engiGetEntityAttributePosition(Int64 entity, Int64 attribute, [param: MarshalAs(UnmanagedType.U1)] bool forSimpleInstance)
@@ -2448,14 +2448,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityCount                                      (https://rdf.bg/cis2doc/CS64/engiGetEntityCount.html)
+		///		engiGetEntityCount                                      (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityCount&lang=CS64)
 		///
 		///	Returns the total number of entities within the loaded schema.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityCount")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityCount")]
 		public static extern Int32 x86_engiGetEntityCount(Int32 model);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityCount")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityCount")]
 		public static extern Int64 x64_engiGetEntityCount(Int64 model);
 
 		public static Int64 engiGetEntityCount(Int64 model)
@@ -2472,14 +2472,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityElement                                    (https://rdf.bg/cis2doc/CS64/engiGetEntityElement.html)
+		///		engiGetEntityElement                                    (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityElement&lang=CS64)
 		///
 		///	This call returns a specific entity based on an index, the index needs to be 0 or higher but lower then the number of entities in the loaded schema.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityElement")]
 		public static extern Int32 x86_engiGetEntityElement(Int32 model, Int32 index);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityElement")]
 		public static extern Int64 x64_engiGetEntityElement(Int64 model, Int64 index);
 
 		public static Int64 engiGetEntityElement(Int64 model, Int64 index)
@@ -2496,14 +2496,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetEntityExtent                                     (https://rdf.bg/cis2doc/CS64/sdaiGetEntityExtent.html)
+		///		sdaiGetEntityExtent                                     (https://rdf.bg/cis2doc/index.html?topic=sdaiGetEntityExtent&lang=CS64)
 		///
 		///	This call retrieves an aggregation that contains all instances of the entity given.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetEntityExtent")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetEntityExtent")]
 		public static extern Int32 x86_sdaiGetEntityExtent(Int32 model, Int32 entity);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetEntityExtent")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetEntityExtent")]
 		public static extern Int64 x64_sdaiGetEntityExtent(Int64 model, Int64 entity);
 
 		public static Int64 sdaiGetEntityExtent(Int64 model, Int64 entity)
@@ -2520,7 +2520,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetEntityExtentBN                                   (https://rdf.bg/cis2doc/CS64/sdaiGetEntityExtentBN.html)
+		///		sdaiGetEntityExtentBN                                   (https://rdf.bg/cis2doc/index.html?topic=sdaiGetEntityExtentBN&lang=CS64)
 		///
 		///	This call retrieves an aggregation that contains all instances of the entity given.
 		///
@@ -2533,10 +2533,10 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetEntityExtentBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetEntityExtentBN")]
 		public static extern Int32 x86_sdaiGetEntityExtentBN(Int32 model, string entityName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetEntityExtentBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetEntityExtentBN")]
 		public static extern Int64 x64_sdaiGetEntityExtentBN(Int64 model, string entityName);
 
 		public static Int64 sdaiGetEntityExtentBN(Int64 model, string entityName)
@@ -2552,10 +2552,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetEntityExtentBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetEntityExtentBN")]
 		public static extern Int32 x86_sdaiGetEntityExtentBN(Int32 model, byte[] entityName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetEntityExtentBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetEntityExtentBN")]
 		public static extern Int64 x64_sdaiGetEntityExtentBN(Int64 model, byte[] entityName);
 
 		public static Int64 sdaiGetEntityExtentBN(Int64 model, byte[] entityName)
@@ -2572,14 +2572,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityNameEx                                     (https://rdf.bg/cis2doc/CS64/engiGetEntityNameEx.html)
+		///		engiGetEntityNameEx                                     (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityNameEx&lang=CS64)
 		///
 		///	This call can be used to get the name of the given entity.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityNameEx")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityNameEx")]
 		public static extern IntPtr x86_engiGetEntityNameEx(Int32 entity, Int32 valueType, out IntPtr entityName, [param: MarshalAs(UnmanagedType.U1)] bool displayName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityNameEx")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityNameEx")]
 		public static extern IntPtr x64_engiGetEntityNameEx(Int64 entity, Int64 valueType, out IntPtr entityName, [param: MarshalAs(UnmanagedType.U1)] bool displayName);
 
 		public static IntPtr engiGetEntityNameEx(Int64 entity, Int64 valueType, out IntPtr entityName, [param: MarshalAs(UnmanagedType.U1)] bool displayName)
@@ -2597,14 +2597,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityName                                       (https://rdf.bg/cis2doc/CS64/engiGetEntityName.html)
+		///		engiGetEntityName                                       (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityName&lang=CS64)
 		///
 		///	This call can be used to get the name of the given entity.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityName")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityName")]
 		public static extern IntPtr x86_engiGetEntityName(Int32 entity, Int32 valueType, out IntPtr entityName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityName")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityName")]
 		public static extern IntPtr x64_engiGetEntityName(Int64 entity, Int64 valueType, out IntPtr entityName);
 
 		public static IntPtr engiGetEntityName(Int64 entity, Int64 valueType, out IntPtr entityName)
@@ -2629,14 +2629,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityNoAttributes                               (https://rdf.bg/cis2doc/CS64/engiGetEntityNoAttributes.html)
+		///		engiGetEntityNoAttributes                               (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityNoAttributes&lang=CS64)
 		///
 		///	This call returns the number of arguments, this includes the arguments of its (nested) parents and inverse arguments.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityNoAttributes")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityNoAttributes")]
 		public static extern Int32 x86_engiGetEntityNoAttributes(Int32 entity);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityNoAttributes")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityNoAttributes")]
 		public static extern Int64 x64_engiGetEntityNoAttributes(Int64 entity);
 
 		public static Int64 engiGetEntityNoAttributes(Int64 entity)
@@ -2653,14 +2653,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityNoAttributesEx                             (https://rdf.bg/cis2doc/CS64/engiGetEntityNoAttributesEx.html)
+		///		engiGetEntityNoAttributesEx                             (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityNoAttributesEx&lang=CS64)
 		///
 		///	This call returns the number of attributes, inclusion of parents and inverse depends on includeParent and includeInverse values.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityNoAttributesEx")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityNoAttributesEx")]
 		public static extern Int32 x86_engiGetEntityNoAttributesEx(Int32 entity, [param: MarshalAs(UnmanagedType.U1)] bool includeParent, [param: MarshalAs(UnmanagedType.U1)] bool includeInverse);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityNoAttributesEx")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityNoAttributesEx")]
 		public static extern Int64 x64_engiGetEntityNoAttributesEx(Int64 entity, [param: MarshalAs(UnmanagedType.U1)] bool includeParent, [param: MarshalAs(UnmanagedType.U1)] bool includeInverse);
 
 		public static Int64 engiGetEntityNoAttributesEx(Int64 entity, [param: MarshalAs(UnmanagedType.U1)] bool includeParent, [param: MarshalAs(UnmanagedType.U1)] bool includeInverse)
@@ -2677,14 +2677,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityParent                                     (https://rdf.bg/cis2doc/CS64/engiGetEntityParent.html)
+		///		engiGetEntityParent                                     (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityParent&lang=CS64)
 		///
 		///	Returns the first parent entity, for example the parent of IfcObject is IfcObjectDefinition, of IfcObjectDefinition is IfcRoot and of IfcRoot is 0.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityParent")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityParent")]
 		public static extern Int32 x86_engiGetEntityParent(Int32 entity);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityParent")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityParent")]
 		public static extern Int64 x64_engiGetEntityParent(Int64 entity);
 
 		public static Int64 engiGetEntityParent(Int64 entity)
@@ -2701,14 +2701,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityNoParents                                  (https://rdf.bg/cis2doc/CS64/engiGetEntityNoParents.html)
+		///		engiGetEntityNoParents                                  (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityNoParents&lang=CS64)
 		///
 		///	Returns number of parent entities.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityNoParents")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityNoParents")]
 		public static extern Int32 x86_engiGetEntityNoParents(Int32 entity);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityNoParents")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityNoParents")]
 		public static extern Int64 x64_engiGetEntityNoParents(Int64 entity);
 
 		public static Int64 engiGetEntityNoParents(Int64 entity)
@@ -2725,14 +2725,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityParentEx                                   (https://rdf.bg/cis2doc/CS64/engiGetEntityParentEx.html)
+		///		engiGetEntityParentEx                                   (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityParentEx&lang=CS64)
 		///
 		///	Returns the N-th parent of entity or NULL if index exceeds number of parents.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityParentEx")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityParentEx")]
 		public static extern Int32 x86_engiGetEntityParentEx(Int32 entity, Int32 index);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityParentEx")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityParentEx")]
 		public static extern Int64 x64_engiGetEntityParentEx(Int64 entity, Int64 index);
 
 		public static Int64 engiGetEntityParentEx(Int64 entity, Int64 index)
@@ -2749,16 +2749,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiIsParentOf                                          (https://rdf.bg/cis2doc/CS64/engiIsParentOf.html)
+		///		engiIsParentOf                                          (https://rdf.bg/cis2doc/index.html?topic=engiIsParentOf&lang=CS64)
 		///
 		///	Checks if the entity is a supertype of another entity.
 		///	An entity is supertype of itself.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiIsParentOf")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsParentOf")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_engiIsParentOf(Int32 superType, Int32 subType);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiIsParentOf")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsParentOf")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_engiIsParentOf(Int64 superType, Int64 subType);
 
@@ -2777,16 +2777,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAttrDerived                                      (https://rdf.bg/cis2doc/CS64/engiGetAttrDerived.html)
+		///		engiGetAttrDerived                                      (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrDerived&lang=CS64)
 		///
 		///	This function checks if the attribute is derived and returns a script to be used to calculate the value of the attribute.
 		///	If entity is NULL it checks declaration in defining entity (the most common supertype where the attribute is first declared), 
 		///	otherwise it also checks the actual redeclaration for specified entity. 
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrDerived")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDerived")]
 		public static extern Int32 x86_engiGetAttrDerived(Int32 entity, Int32 attribute);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrDerived")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDerived")]
 		public static extern Int64 x64_engiGetAttrDerived(Int64 entity, Int64 attribute);
 
 		public static Int64 engiGetAttrDerived(Int64 entity, Int64 attribute)
@@ -2803,7 +2803,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAttrDerivedBN                                    (https://rdf.bg/cis2doc/CS64/engiGetAttrDerivedBN.html)
+		///		engiGetAttrDerivedBN                                    (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrDerivedBN&lang=CS64)
 		///
 		///	This call can be used to check if an attribute is defined schema wise in the context of a certain entity.
 		///
@@ -2816,10 +2816,10 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrDerivedBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDerivedBN")]
 		public static extern Int32 x86_engiGetAttrDerivedBN(Int32 entity, string attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrDerivedBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDerivedBN")]
 		public static extern Int64 x64_engiGetAttrDerivedBN(Int64 entity, string attributeName);
 
 		public static Int64 engiGetAttrDerivedBN(Int64 entity, string attributeName)
@@ -2835,10 +2835,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrDerivedBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDerivedBN")]
 		public static extern Int32 x86_engiGetAttrDerivedBN(Int32 entity, byte[] attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrDerivedBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDerivedBN")]
 		public static extern Int64 x64_engiGetAttrDerivedBN(Int64 entity, byte[] attributeName);
 
 		public static Int64 engiGetAttrDerivedBN(Int64 entity, byte[] attributeName)
@@ -2855,15 +2855,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiIsAttrInverse                                       (https://rdf.bg/cis2doc/CS64/engiIsAttrInverse.html)
+		///		engiIsAttrInverse                                       (https://rdf.bg/cis2doc/index.html?topic=engiIsAttrInverse&lang=CS64)
 		///
 		///	This call can be used to check if an attribute is an inverse relation
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiIsAttrInverse")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsAttrInverse")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_engiIsAttrInverse(Int32 attribute);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiIsAttrInverse")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsAttrInverse")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_engiIsAttrInverse(Int64 attribute);
 
@@ -2882,7 +2882,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiIsAttrInverseBN                                     (https://rdf.bg/cis2doc/CS64/engiIsAttrInverseBN.html)
+		///		engiIsAttrInverseBN                                     (https://rdf.bg/cis2doc/index.html?topic=engiIsAttrInverseBN&lang=CS64)
 		///
 		///	This call can be used to check if an attribute is an inverse relation.
 		///
@@ -2894,11 +2894,11 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiIsAttrInverseBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsAttrInverseBN")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_engiIsAttrInverseBN(Int32 entity, string attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiIsAttrInverseBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsAttrInverseBN")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_engiIsAttrInverseBN(Int64 entity, string attributeName);
 
@@ -2916,11 +2916,11 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiIsAttrInverseBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsAttrInverseBN")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_engiIsAttrInverseBN(Int32 entity, byte[] attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiIsAttrInverseBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsAttrInverseBN")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_engiIsAttrInverseBN(Int64 entity, byte[] attributeName);
 
@@ -2939,15 +2939,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiIsAttrOptional                                      (https://rdf.bg/cis2doc/CS64/engiIsAttrOptional.html)
+		///		engiIsAttrOptional                                      (https://rdf.bg/cis2doc/index.html?topic=engiIsAttrOptional&lang=CS64)
 		///
 		///	This call can be used to check if an attribute is optional.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiIsAttrOptional")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsAttrOptional")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_engiIsAttrOptional(Int32 attribute);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiIsAttrOptional")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsAttrOptional")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_engiIsAttrOptional(Int64 attribute);
 
@@ -2966,7 +2966,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiIsAttrOptionalBN                                    (https://rdf.bg/cis2doc/CS64/engiIsAttrOptionalBN.html)
+		///		engiIsAttrOptionalBN                                    (https://rdf.bg/cis2doc/index.html?topic=engiIsAttrOptionalBN&lang=CS64)
 		///
 		///	This call can be used to check if an attribute is optional.
 		///
@@ -2978,11 +2978,11 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiIsAttrOptionalBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsAttrOptionalBN")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_engiIsAttrOptionalBN(Int32 entity, string attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiIsAttrOptionalBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsAttrOptionalBN")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_engiIsAttrOptionalBN(Int64 entity, string attributeName);
 
@@ -3000,11 +3000,11 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiIsAttrOptionalBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsAttrOptionalBN")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_engiIsAttrOptionalBN(Int32 entity, byte[] attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiIsAttrOptionalBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsAttrOptionalBN")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_engiIsAttrOptionalBN(Int64 entity, byte[] attributeName);
 
@@ -3023,15 +3023,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAttrRedeclarationByIterator                      (https://rdf.bg/cis2doc/CS64/engiGetAttrRedeclarationByIterator.html)
+		///		engiGetAttrRedeclarationByIterator                      (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrRedeclarationByIterator&lang=CS64)
 		///
 		///	Iterates actual attribute redeclarations for given entity.
 		///	sdaiGetAttrDefinition and other functions returns the first definition in the most common supertype. This function allow to explore redeclarations by subtypes.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrRedeclarationByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrRedeclarationByIterator")]
 		public static extern Int32 x86_engiGetAttrRedeclarationByIterator(Int32 entity, Int32 attribute, Int32 prevRedeclaration);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrRedeclarationByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrRedeclarationByIterator")]
 		public static extern Int64 x64_engiGetAttrRedeclarationByIterator(Int64 entity, Int64 attribute, Int64 prevRedeclaration);
 
 		public static Int64 engiGetAttrRedeclarationByIterator(Int64 entity, Int64 attribute, Int64 prevRedeclaration)
@@ -3048,14 +3048,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAttrDomainName                                   (https://rdf.bg/cis2doc/CS64/engiGetAttrDomainName.html)
+		///		engiGetAttrDomainName                                   (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrDomainName&lang=CS64)
 		///
 		///	This call can be used to get the domain of an attribute.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrDomainName")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDomainName")]
 		public static extern IntPtr x86_engiGetAttrDomainName(Int32 attribute, out IntPtr domainName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrDomainName")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDomainName")]
 		public static extern IntPtr x64_engiGetAttrDomainName(Int64 attribute, out IntPtr domainName);
 
 		public static IntPtr engiGetAttrDomainName(Int64 attribute, out IntPtr domainName)
@@ -3083,7 +3083,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAttrDomainNameBN                                 (https://rdf.bg/cis2doc/CS64/engiGetAttrDomainNameBN.html)
+		///		engiGetAttrDomainNameBN                                 (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrDomainNameBN&lang=CS64)
 		///
 		///	This call can be used to get the domain of an attribute.
 		///
@@ -3096,10 +3096,10 @@ namespace RDF
 		///				domainName
 		///			);
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrDomainNameBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDomainNameBN")]
 		public static extern IntPtr x86_engiGetAttrDomainNameBN(Int32 entity, string attributeName, out IntPtr domainName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrDomainNameBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDomainNameBN")]
 		public static extern IntPtr x64_engiGetAttrDomainNameBN(Int64 entity, string attributeName, out IntPtr domainName);
 
 		public static IntPtr engiGetAttrDomainNameBN(Int64 entity, string attributeName, out IntPtr domainName)
@@ -3116,10 +3116,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrDomainNameBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDomainNameBN")]
 		public static extern IntPtr x86_engiGetAttrDomainNameBN(Int32 entity, byte[] attributeName, out IntPtr domainName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrDomainNameBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDomainNameBN")]
 		public static extern IntPtr x64_engiGetAttrDomainNameBN(Int64 entity, byte[] attributeName, out IntPtr domainName);
 
 		public static IntPtr engiGetAttrDomainNameBN(Int64 entity, byte[] attributeName, out IntPtr domainName)
@@ -3151,14 +3151,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiIsEntityAbstract                                    (https://rdf.bg/cis2doc/CS64/engiIsEntityAbstract.html)
+		///		engiIsEntityAbstract                                    (https://rdf.bg/cis2doc/index.html?topic=engiIsEntityAbstract&lang=CS64)
 		///
 		///	This call can be used to check if an entity is abstract.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiIsEntityAbstract")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsEntityAbstract")]
 		public static extern Int32 x86_engiIsEntityAbstract(Int32 entity);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiIsEntityAbstract")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsEntityAbstract")]
 		public static extern Int64 x64_engiIsEntityAbstract(Int64 entity);
 
 		public static Int64 engiIsEntityAbstract(Int64 entity)
@@ -3175,7 +3175,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiIsEntityAbstractBN                                  (https://rdf.bg/cis2doc/CS64/engiIsEntityAbstractBN.html)
+		///		engiIsEntityAbstractBN                                  (https://rdf.bg/cis2doc/index.html?topic=engiIsEntityAbstractBN&lang=CS64)
 		///
 		///	This call can be used to check if an entity is abstract.
 		///
@@ -3187,10 +3187,10 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiIsEntityAbstractBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsEntityAbstractBN")]
 		public static extern Int32 x86_engiIsEntityAbstractBN(Int32 model, string entityName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiIsEntityAbstractBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsEntityAbstractBN")]
 		public static extern Int64 x64_engiIsEntityAbstractBN(Int64 model, string entityName);
 
 		public static Int64 engiIsEntityAbstractBN(Int64 model, string entityName)
@@ -3206,10 +3206,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiIsEntityAbstractBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsEntityAbstractBN")]
 		public static extern Int32 x86_engiIsEntityAbstractBN(Int32 model, byte[] entityName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiIsEntityAbstractBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsEntityAbstractBN")]
 		public static extern Int64 x64_engiIsEntityAbstractBN(Int64 model, byte[] entityName);
 
 		public static Int64 engiIsEntityAbstractBN(Int64 model, byte[] entityName)
@@ -3226,14 +3226,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEnumerationValue                                 (https://rdf.bg/cis2doc/CS64/engiGetEnumerationValue.html)
+		///		engiGetEnumerationValue                                 (https://rdf.bg/cis2doc/index.html?topic=engiGetEnumerationValue&lang=CS64)
 		///
 		///	Allows to retrieve enumeration values of an attribute by index.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEnumerationValue")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEnumerationValue")]
 		public static extern IntPtr x86_engiGetEnumerationValue(Int32 attribute, Int32 index, Int32 valueType, out IntPtr enumerationValue);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEnumerationValue")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEnumerationValue")]
 		public static extern IntPtr x64_engiGetEnumerationValue(Int64 attribute, Int64 index, Int64 valueType, out IntPtr enumerationValue);
 
 		public static IntPtr engiGetEnumerationValue(Int64 attribute, Int64 index, Int64 valueType, out IntPtr enumerationValue)
@@ -3258,7 +3258,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityAttributeByIterator                        (https://rdf.bg/cis2doc/CS64/engiGetEntityAttributeByIterator.html)
+		///		engiGetEntityAttributeByIterator                        (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityAttributeByIterator&lang=CS64)
 		///
 		///	Iterates attribute definition of the entity.
 		///	Includes explicit, inverse and derived attributes defined by this or parent entities.
@@ -3266,10 +3266,10 @@ namespace RDF
 		///	Returns first attribute if prev is NULL.
 		///	Returns NULL when prev is the last attribute.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityAttributeByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityAttributeByIterator")]
 		public static extern Int32 x86_engiGetEntityAttributeByIterator(Int32 entity, Int32 prev);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityAttributeByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityAttributeByIterator")]
 		public static extern Int64 x64_engiGetEntityAttributeByIterator(Int64 entity, Int64 prev);
 
 		public static Int64 engiGetEntityAttributeByIterator(Int64 entity, Int64 prev)
@@ -3286,14 +3286,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAggregationDefinition                            (https://rdf.bg/cis2doc/CS64/engiGetAggregationDefinition.html)
+		///		engiGetAggregationDefinition                            (https://rdf.bg/cis2doc/index.html?topic=engiGetAggregationDefinition&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAggregationDefinition")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggregationDefinition")]
 		public static extern void x86_engiGetAggregationDefinition(Int32 aggregationDefinition, out enum_express_aggr aggregationType, out Int32 cardinalityMin, out Int32 cardinalityMax, [param: MarshalAs(UnmanagedType.U1)] out bool optional, [param: MarshalAs(UnmanagedType.U1)] out bool unique, out Int32 nextAggregationLevel);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAggregationDefinition")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggregationDefinition")]
 		public static extern void x64_engiGetAggregationDefinition(Int64 aggregationDefinition, out enum_express_aggr aggregationType, out Int64 cardinalityMin, out Int64 cardinalityMax, [param: MarshalAs(UnmanagedType.U1)] out bool optional, [param: MarshalAs(UnmanagedType.U1)] out bool unique, out Int64 nextAggregationLevel);
 
 		public static void engiGetAggregationDefinition(Int64 aggregationDefinition, out enum_express_aggr aggregationType, out Int64 cardinalityMin, out Int64 cardinalityMax, [param: MarshalAs(UnmanagedType.U1)] out bool optional, [param: MarshalAs(UnmanagedType.U1)] out bool unique, out Int64 nextAggregationLevel)
@@ -3315,17 +3315,17 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityUniqueRuleByIterator                       (https://rdf.bg/cis2doc/CS64/engiGetEntityUniqueRuleByIterator.html)
+		///		engiGetEntityUniqueRuleByIterator                       (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityUniqueRuleByIterator&lang=CS64)
 		///
 		///	Iterates unique rules of the entity.
 		///	Includes this but not parent entities.
 		///	Returns first rule if prev is NULL.
 		///	Returns NULL when prev is the last rule.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityUniqueRuleByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityUniqueRuleByIterator")]
 		public static extern Int32 x86_engiGetEntityUniqueRuleByIterator(Int32 entity, Int32 prev, out IntPtr label);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityUniqueRuleByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityUniqueRuleByIterator")]
 		public static extern Int64 x64_engiGetEntityUniqueRuleByIterator(Int64 entity, Int64 prev, out IntPtr label);
 
 		public static Int64 engiGetEntityUniqueRuleByIterator(Int64 entity, Int64 prev, out IntPtr label)
@@ -3353,16 +3353,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityUniqueRuleAttributeByIterator              (https://rdf.bg/cis2doc/CS64/engiGetEntityUniqueRuleAttributeByIterator.html)
+		///		engiGetEntityUniqueRuleAttributeByIterator              (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityUniqueRuleAttributeByIterator&lang=CS64)
 		///
 		///	Iterates attributes of unique rule.
 		///	Returns first attribute name if prev is NULL.
 		///	Returns NULL when prev is the name of the last attribute.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityUniqueRuleAttributeByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityUniqueRuleAttributeByIterator")]
 		public static extern IntPtr x86_engiGetEntityUniqueRuleAttributeByIterator(Int32 rule, string prev, out IntPtr domain);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityUniqueRuleAttributeByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityUniqueRuleAttributeByIterator")]
 		public static extern IntPtr x64_engiGetEntityUniqueRuleAttributeByIterator(Int64 rule, string prev, out IntPtr domain);
 
 		public static IntPtr engiGetEntityUniqueRuleAttributeByIterator(Int64 rule, string prev, out IntPtr domain)
@@ -3379,10 +3379,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityUniqueRuleAttributeByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityUniqueRuleAttributeByIterator")]
 		public static extern IntPtr x86_engiGetEntityUniqueRuleAttributeByIterator(Int32 rule, byte[] prev, out IntPtr domain);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityUniqueRuleAttributeByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityUniqueRuleAttributeByIterator")]
 		public static extern IntPtr x64_engiGetEntityUniqueRuleAttributeByIterator(Int64 rule, byte[] prev, out IntPtr domain);
 
 		public static IntPtr engiGetEntityUniqueRuleAttributeByIterator(Int64 rule, byte[] prev, out IntPtr domain)
@@ -3412,7 +3412,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityWhereRuleByIterator                        (https://rdf.bg/cis2doc/CS64/engiGetEntityWhereRuleByIterator.html)
+		///		engiGetEntityWhereRuleByIterator                        (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityWhereRuleByIterator&lang=CS64)
 		///
 		///	Iterates where rules of the entity or defined type.
 		///	Declaration can be ENTITY or DEFINED_TYPE.
@@ -3421,10 +3421,10 @@ namespace RDF
 		///	Returns NULL when prev is the last rule.
 		///	Use engiGetScriptText to get further information.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityWhereRuleByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityWhereRuleByIterator")]
 		public static extern Int32 x86_engiGetEntityWhereRuleByIterator(Int32 declaration, Int32 prev, out IntPtr label);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityWhereRuleByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityWhereRuleByIterator")]
 		public static extern Int64 x64_engiGetEntityWhereRuleByIterator(Int64 declaration, Int64 prev, out IntPtr label);
 
 		public static Int64 engiGetEntityWhereRuleByIterator(Int64 declaration, Int64 prev, out IntPtr label)
@@ -3456,14 +3456,14 @@ namespace RDF
 		//
 
 		/// <summary>
-		///		sdaiGetADBType                                          (https://rdf.bg/cis2doc/CS64/sdaiGetADBType.html)
+		///		sdaiGetADBType                                          (https://rdf.bg/cis2doc/index.html?topic=sdaiGetADBType&lang=CS64)
 		///
 		///	This call can be used to get the used type within this ADB type.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetADBType")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetADBType")]
 		public static extern Int32 x86_sdaiGetADBType(Int32 ADB);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetADBType")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetADBType")]
 		public static extern Int64 x64_sdaiGetADBType(Int64 ADB);
 
 		public static Int64 sdaiGetADBType(Int64 ADB)
@@ -3480,14 +3480,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetADBTypePath                                      (https://rdf.bg/cis2doc/CS64/sdaiGetADBTypePath.html)
+		///		sdaiGetADBTypePath                                      (https://rdf.bg/cis2doc/index.html?topic=sdaiGetADBTypePath&lang=CS64)
 		///
 		///	This call can be used to get the path of an ADB type.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetADBTypePath")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetADBTypePath")]
 		public static extern IntPtr x86_sdaiGetADBTypePath(Int32 ADB, Int32 typeNameNumber);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetADBTypePath")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetADBTypePath")]
 		public static extern IntPtr x64_sdaiGetADBTypePath(Int64 ADB, Int64 typeNameNumber);
 
 		public static IntPtr sdaiGetADBTypePath(Int64 ADB, Int64 typeNameNumber)
@@ -3504,7 +3504,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetADBValue                                         (https://rdf.bg/cis2doc/CS64/sdaiGetADBValue.html)
+		///		sdaiGetADBValue                                         (https://rdf.bg/cis2doc/index.html?topic=sdaiGetADBValue&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to get and
 		///	value argument where the caller should provide a buffer, and the function will write the result to.
@@ -3597,10 +3597,10 @@ namespace RDF
 		///
 		///	(Non-standard extensions) sdaiGetADBValue: sdaiADB is allowed and will success when sdaiGetADBTypePath is not NULL, returning ABD value has type path element removed.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetADBValue")]
 		public static extern Int32 x86_sdaiGetADBValue(Int32 ADB, Int32 valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetADBValue")]
 		public static extern Int64 x64_sdaiGetADBValue(Int64 ADB, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value);
 
 		public static Int64 sdaiGetADBValue(Int64 ADB, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value)
@@ -3617,10 +3617,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetADBValue")]
 		public static extern Int32 x86_sdaiGetADBValue(Int32 ADB, Int32 valueType, out Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetADBValue")]
 		public static extern Int64 x64_sdaiGetADBValue(Int64 ADB, Int64 valueType, out Int64 value);
 
 		public static Int64 sdaiGetADBValue(Int64 ADB, Int64 valueType, out Int64 value)
@@ -3637,10 +3637,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetADBValue")]
 		public static extern Int32 x86_sdaiGetADBValue(Int32 ADB, Int32 valueType, out double value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetADBValue")]
 		public static extern Int64 x64_sdaiGetADBValue(Int64 ADB, Int64 valueType, out double value);
 
 		public static Int64 sdaiGetADBValue(Int64 ADB, Int64 valueType, out double value)
@@ -3657,10 +3657,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetADBValue")]
 		public static extern Int32 x86_sdaiGetADBValue(Int32 ADB, Int32 valueType, out IntPtr value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetADBValue")]
 		public static extern Int64 x64_sdaiGetADBValue(Int64 ADB, Int64 valueType, out IntPtr value);
 
 		public static Int64 sdaiGetADBValue(Int64 ADB, Int64 valueType, out IntPtr value)
@@ -3695,7 +3695,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiPutADBValue                                         (https://rdf.bg/cis2doc/CS64/sdaiPutADBValue.html)
+		///		sdaiPutADBValue                                         (https://rdf.bg/cis2doc/index.html?topic=sdaiPutADBValue&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to put
 		///	Table 1 shows type of buffer the caller should provide depending on the valueType for sdaiPutADBValue, and it works similarly for all put-functions.
@@ -3771,10 +3771,10 @@ namespace RDF
 		///	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
 		///	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutADBValue")]
 		public static extern void x86_sdaiPutADBValue(Int32 ADB, Int32 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutADBValue")]
 		public static extern void x64_sdaiPutADBValue(Int64 ADB, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
 		public static void sdaiPutADBValue(Int64 ADB, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value)
@@ -3791,10 +3791,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutADBValue")]
 		public static extern void x86_sdaiPutADBValue(Int32 ADB, Int32 valueType, ref Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutADBValue")]
 		public static extern void x64_sdaiPutADBValue(Int64 ADB, Int64 valueType, ref Int64 value);
 
 		public static void sdaiPutADBValue(Int64 ADB, Int64 valueType, ref Int64 value)
@@ -3811,10 +3811,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutADBValue")]
 		public static extern void x86_sdaiPutADBValue(Int32 ADB, Int32 valueType, Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutADBValue")]
 		public static extern void x64_sdaiPutADBValue(Int64 ADB, Int64 valueType, Int64 value);
 
 		public static void sdaiPutADBValue(Int64 ADB, Int64 valueType, Int64 value)
@@ -3829,10 +3829,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutADBValue")]
 		public static extern void x86_sdaiPutADBValue(Int32 ADB, Int32 valueType, ref double value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutADBValue")]
 		public static extern void x64_sdaiPutADBValue(Int64 ADB, Int64 valueType, ref double value);
 
 		public static void sdaiPutADBValue(Int64 ADB, Int64 valueType, ref double value)
@@ -3849,10 +3849,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutADBValue")]
 		public static extern void x86_sdaiPutADBValue(Int32 ADB, Int32 valueType, ref IntPtr value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutADBValue")]
 		public static extern void x64_sdaiPutADBValue(Int64 ADB, Int64 valueType, ref IntPtr value);
 
 		public static void sdaiPutADBValue(Int64 ADB, Int64 valueType, ref IntPtr value)
@@ -3869,10 +3869,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutADBValue")]
 		public static extern void x86_sdaiPutADBValue(Int32 ADB, Int32 valueType, byte[] value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutADBValue")]
 		public static extern void x64_sdaiPutADBValue(Int64 ADB, Int64 valueType, byte[] value);
 
 		public static void sdaiPutADBValue(Int64 ADB, Int64 valueType, byte[] value)
@@ -3901,14 +3901,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiCreateEmptyADB                                      (https://rdf.bg/cis2doc/CS64/sdaiCreateEmptyADB.html)
+		///		sdaiCreateEmptyADB                                      (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateEmptyADB&lang=CS64)
 		///
 		///	Creates an empty ADB (Attribute Data Block).
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateEmptyADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateEmptyADB")]
 		public static extern Int32 x86_sdaiCreateEmptyADB();
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateEmptyADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateEmptyADB")]
 		public static extern Int64 x64_sdaiCreateEmptyADB();
 
 		public static Int64 sdaiCreateEmptyADB()
@@ -3925,14 +3925,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiDeleteADB                                           (https://rdf.bg/cis2doc/CS64/sdaiDeleteADB.html)
+		///		sdaiDeleteADB                                           (https://rdf.bg/cis2doc/index.html?topic=sdaiDeleteADB&lang=CS64)
 		///
 		///	Deletes an ADB (Attribute Data Block).
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiDeleteADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiDeleteADB")]
 		public static extern void x86_sdaiDeleteADB(Int32 ADB);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiDeleteADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiDeleteADB")]
 		public static extern void x64_sdaiDeleteADB(Int64 ADB);
 
 		public static void sdaiDeleteADB(Int64 ADB)
@@ -3948,7 +3948,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetAggrByIndex                                      (https://rdf.bg/cis2doc/CS64/sdaiGetAggrByIndex.html)
+		///		sdaiGetAggrByIndex                                      (https://rdf.bg/cis2doc/index.html?topic=sdaiGetAggrByIndex&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to get and
 		///	value argument where the caller should provide a buffer, and the function will write the result to.
@@ -4041,10 +4041,10 @@ namespace RDF
 		///
 		///	(Non-standard extensions) sdaiGetADBValue: sdaiADB is allowed and will success when sdaiGetADBTypePath is not NULL, returning ABD value has type path element removed.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrByIndex")]
 		public static extern Int32 x86_sdaiGetAggrByIndex(Int32 aggregate, Int32 index, Int32 valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrByIndex")]
 		public static extern Int64 x64_sdaiGetAggrByIndex(Int64 aggregate, Int64 index, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value);
 
 		public static Int64 sdaiGetAggrByIndex(Int64 aggregate, Int64 index, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value)
@@ -4061,10 +4061,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrByIndex")]
 		public static extern Int32 x86_sdaiGetAggrByIndex(Int32 aggregate, Int32 index, Int32 valueType, out Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrByIndex")]
 		public static extern Int64 x64_sdaiGetAggrByIndex(Int64 aggregate, Int64 index, Int64 valueType, out Int64 value);
 
 		public static Int64 sdaiGetAggrByIndex(Int64 aggregate, Int64 index, Int64 valueType, out Int64 value)
@@ -4081,10 +4081,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrByIndex")]
 		public static extern Int32 x86_sdaiGetAggrByIndex(Int32 aggregate, Int32 index, Int32 valueType, out double value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrByIndex")]
 		public static extern Int64 x64_sdaiGetAggrByIndex(Int64 aggregate, Int64 index, Int64 valueType, out double value);
 
 		public static Int64 sdaiGetAggrByIndex(Int64 aggregate, Int64 index, Int64 valueType, out double value)
@@ -4101,10 +4101,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrByIndex")]
 		public static extern Int32 x86_sdaiGetAggrByIndex(Int32 aggregate, Int32 index, Int32 valueType, out IntPtr value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrByIndex")]
 		public static extern Int64 x64_sdaiGetAggrByIndex(Int64 aggregate, Int64 index, Int64 valueType, out IntPtr value);
 
 		public static Int64 sdaiGetAggrByIndex(Int64 aggregate, Int64 index, Int64 valueType, out IntPtr value)
@@ -4139,7 +4139,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiPutAggrByIndex                                      (https://rdf.bg/cis2doc/CS64/sdaiPutAggrByIndex.html)
+		///		sdaiPutAggrByIndex                                      (https://rdf.bg/cis2doc/index.html?topic=sdaiPutAggrByIndex&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to put
 		///	Table 1 shows type of buffer the caller should provide depending on the valueType for sdaiPutAggrByIndex, and it works similarly for all put-functions.
@@ -4215,10 +4215,10 @@ namespace RDF
 		///	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
 		///	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIndex")]
 		public static extern void x86_sdaiPutAggrByIndex(Int32 aggregate, Int32 index, Int32 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIndex")]
 		public static extern void x64_sdaiPutAggrByIndex(Int64 aggregate, Int64 index, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
 		public static void sdaiPutAggrByIndex(Int64 aggregate, Int64 index, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value)
@@ -4235,10 +4235,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIndex")]
 		public static extern void x86_sdaiPutAggrByIndex(Int32 aggregate, Int32 index, Int32 valueType, ref Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIndex")]
 		public static extern void x64_sdaiPutAggrByIndex(Int64 aggregate, Int64 index, Int64 valueType, ref Int64 value);
 
 		public static void sdaiPutAggrByIndex(Int64 aggregate, Int64 index, Int64 valueType, ref Int64 value)
@@ -4255,10 +4255,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIndex")]
 		public static extern void x86_sdaiPutAggrByIndex(Int32 aggregate, Int32 index, Int32 valueType, Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIndex")]
 		public static extern void x64_sdaiPutAggrByIndex(Int64 aggregate, Int64 index, Int64 valueType, Int64 value);
 
 		public static void sdaiPutAggrByIndex(Int64 aggregate, Int64 index, Int64 valueType, Int64 value)
@@ -4273,10 +4273,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIndex")]
 		public static extern void x86_sdaiPutAggrByIndex(Int32 aggregate, Int32 index, Int32 valueType, ref double value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIndex")]
 		public static extern void x64_sdaiPutAggrByIndex(Int64 aggregate, Int64 index, Int64 valueType, ref double value);
 
 		public static void sdaiPutAggrByIndex(Int64 aggregate, Int64 index, Int64 valueType, ref double value)
@@ -4293,10 +4293,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIndex")]
 		public static extern void x86_sdaiPutAggrByIndex(Int32 aggregate, Int32 index, Int32 valueType, ref IntPtr value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIndex")]
 		public static extern void x64_sdaiPutAggrByIndex(Int64 aggregate, Int64 index, Int64 valueType, ref IntPtr value);
 
 		public static void sdaiPutAggrByIndex(Int64 aggregate, Int64 index, Int64 valueType, ref IntPtr value)
@@ -4313,10 +4313,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIndex")]
 		public static extern void x86_sdaiPutAggrByIndex(Int32 aggregate, Int32 index, Int32 valueType, byte[] value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIndex")]
 		public static extern void x64_sdaiPutAggrByIndex(Int64 aggregate, Int64 index, Int64 valueType, byte[] value);
 
 		public static void sdaiPutAggrByIndex(Int64 aggregate, Int64 index, Int64 valueType, byte[] value)
@@ -4345,14 +4345,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAggrType                                         (https://rdf.bg/cis2doc/CS64/engiGetAggrType.html)
+		///		engiGetAggrType                                         (https://rdf.bg/cis2doc/index.html?topic=engiGetAggrType&lang=CS64)
 		///
 		///	This call returns the type used within an aggregation according to the instance (independent of the schema definition)
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAggrType")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrType")]
 		public static extern void x86_engiGetAggrType(Int32 aggregate, out Int32 aggregateType);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAggrType")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrType")]
 		public static extern void x64_engiGetAggrType(Int64 aggregate, out Int64 aggregateType);
 
 		public static void engiGetAggrType(Int64 aggregate, out Int64 aggregateType)
@@ -4369,14 +4369,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAggrTypex                                        (https://rdf.bg/cis2doc/CS64/engiGetAggrTypex.html)
+		///		engiGetAggrTypex                                        (https://rdf.bg/cis2doc/index.html?topic=engiGetAggrTypex&lang=CS64)
 		///
 		///	This call returns the type used within an aggregation according to the instance (independent of the schema definition)
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAggrTypex")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrTypex")]
 		public static extern void x86_engiGetAggrTypex(Int32 aggregate, out Int32 aggregateType);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAggrTypex")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrTypex")]
 		public static extern void x64_engiGetAggrTypex(Int64 aggregate, out Int64 aggregateType);
 
 		public static void engiGetAggrTypex(Int64 aggregate, out Int64 aggregateType)
@@ -4393,7 +4393,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetAttr                                             (https://rdf.bg/cis2doc/CS64/sdaiGetAttr.html)
+		///		sdaiGetAttr                                             (https://rdf.bg/cis2doc/index.html?topic=sdaiGetAttr&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to get and
 		///	value argument where the caller should provide a buffer, and the function will write the result to.
@@ -4486,10 +4486,10 @@ namespace RDF
 		///
 		///	(Non-standard extensions) sdaiGetADBValue: sdaiADB is allowed and will success when sdaiGetADBTypePath is not NULL, returning ABD value has type path element removed.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttr")]
 		public static extern Int32 x86_sdaiGetAttr(Int32 instance, Int32 attribute, Int32 valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttr")]
 		public static extern Int64 x64_sdaiGetAttr(Int64 instance, Int64 attribute, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value);
 
 		public static Int64 sdaiGetAttr(Int64 instance, Int64 attribute, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value)
@@ -4506,10 +4506,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttr")]
 		public static extern Int32 x86_sdaiGetAttr(Int32 instance, Int32 attribute, Int32 valueType, out Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttr")]
 		public static extern Int64 x64_sdaiGetAttr(Int64 instance, Int64 attribute, Int64 valueType, out Int64 value);
 
 		public static Int64 sdaiGetAttr(Int64 instance, Int64 attribute, Int64 valueType, out Int64 value)
@@ -4526,10 +4526,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttr")]
 		public static extern Int32 x86_sdaiGetAttr(Int32 instance, Int32 attribute, Int32 valueType, out double value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttr")]
 		public static extern Int64 x64_sdaiGetAttr(Int64 instance, Int64 attribute, Int64 valueType, out double value);
 
 		public static Int64 sdaiGetAttr(Int64 instance, Int64 attribute, Int64 valueType, out double value)
@@ -4546,10 +4546,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttr")]
 		public static extern Int32 x86_sdaiGetAttr(Int32 instance, Int32 attribute, Int32 valueType, out IntPtr value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttr")]
 		public static extern Int64 x64_sdaiGetAttr(Int64 instance, Int64 attribute, Int64 valueType, out IntPtr value);
 
 		public static Int64 sdaiGetAttr(Int64 instance, Int64 attribute, Int64 valueType, out IntPtr value)
@@ -4584,7 +4584,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetAttrBN                                           (https://rdf.bg/cis2doc/CS64/sdaiGetAttrBN.html)
+		///		sdaiGetAttrBN                                           (https://rdf.bg/cis2doc/index.html?topic=sdaiGetAttrBN&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to get and
 		///	value argument where the caller should provide a buffer, and the function will write the result to.
@@ -4690,10 +4690,10 @@ namespace RDF
 		///				value
 		///			);
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBN")]
 		public static extern Int32 x86_sdaiGetAttrBN(Int32 instance, string attributeName, Int32 valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBN")]
 		public static extern Int64 x64_sdaiGetAttrBN(Int64 instance, string attributeName, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value);
 
 		public static Int64 sdaiGetAttrBN(Int64 instance, string attributeName, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value)
@@ -4710,10 +4710,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBN")]
 		public static extern Int32 x86_sdaiGetAttrBN(Int32 instance, string attributeName, Int32 valueType, out Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBN")]
 		public static extern Int64 x64_sdaiGetAttrBN(Int64 instance, string attributeName, Int64 valueType, out Int64 value);
 
 		public static Int64 sdaiGetAttrBN(Int64 instance, string attributeName, Int64 valueType, out Int64 value)
@@ -4730,10 +4730,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBN")]
 		public static extern Int32 x86_sdaiGetAttrBN(Int32 instance, string attributeName, Int32 valueType, out double value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBN")]
 		public static extern Int64 x64_sdaiGetAttrBN(Int64 instance, string attributeName, Int64 valueType, out double value);
 
 		public static Int64 sdaiGetAttrBN(Int64 instance, string attributeName, Int64 valueType, out double value)
@@ -4750,10 +4750,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBN")]
 		public static extern Int32 x86_sdaiGetAttrBN(Int32 instance, string attributeName, Int32 valueType, out IntPtr value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBN")]
 		public static extern Int64 x64_sdaiGetAttrBN(Int64 instance, string attributeName, Int64 valueType, out IntPtr value);
 
 		public static Int64 sdaiGetAttrBN(Int64 instance, string attributeName, Int64 valueType, out IntPtr value)
@@ -4770,10 +4770,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBN")]
 		public static extern Int32 x86_sdaiGetAttrBN(Int32 instance, byte[] attributeName, Int32 valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBN")]
 		public static extern Int64 x64_sdaiGetAttrBN(Int64 instance, byte[] attributeName, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value);
 
 		public static Int64 sdaiGetAttrBN(Int64 instance, byte[] attributeName, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value)
@@ -4790,10 +4790,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBN")]
 		public static extern Int32 x86_sdaiGetAttrBN(Int32 instance, byte[] attributeName, Int32 valueType, out Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBN")]
 		public static extern Int64 x64_sdaiGetAttrBN(Int64 instance, byte[] attributeName, Int64 valueType, out Int64 value);
 
 		public static Int64 sdaiGetAttrBN(Int64 instance, byte[] attributeName, Int64 valueType, out Int64 value)
@@ -4810,10 +4810,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBN")]
 		public static extern Int32 x86_sdaiGetAttrBN(Int32 instance, byte[] attributeName, Int32 valueType, out double value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBN")]
 		public static extern Int64 x64_sdaiGetAttrBN(Int64 instance, byte[] attributeName, Int64 valueType, out double value);
 
 		public static Int64 sdaiGetAttrBN(Int64 instance, byte[] attributeName, Int64 valueType, out double value)
@@ -4830,10 +4830,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBN")]
 		public static extern Int32 x86_sdaiGetAttrBN(Int32 instance, byte[] attributeName, Int32 valueType, out IntPtr value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBN")]
 		public static extern Int64 x64_sdaiGetAttrBN(Int64 instance, byte[] attributeName, Int64 valueType, out IntPtr value);
 
 		public static Int64 sdaiGetAttrBN(Int64 instance, byte[] attributeName, Int64 valueType, out IntPtr value)
@@ -4868,14 +4868,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetAttrBNUnicode                                    (https://rdf.bg/cis2doc/CS64/sdaiGetAttrBNUnicode.html)
+		///		sdaiGetAttrBNUnicode                                    (https://rdf.bg/cis2doc/index.html?topic=sdaiGetAttrBNUnicode&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttrBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBNUnicode")]
 		public static extern Int32 x86_sdaiGetAttrBNUnicode(Int32 instance, string attributeName, byte[] buffer, Int32 bufferLength);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttrBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBNUnicode")]
 		public static extern Int64 x64_sdaiGetAttrBNUnicode(Int64 instance, string attributeName, byte[] buffer, Int64 bufferLength);
 
 		public static Int64 sdaiGetAttrBNUnicode(Int64 instance, string attributeName, byte[] buffer, Int64 bufferLength)
@@ -4891,10 +4891,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttrBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBNUnicode")]
 		public static extern Int32 x86_sdaiGetAttrBNUnicode(Int32 instance, byte[] attributeName, byte[] buffer, Int32 bufferLength);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttrBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBNUnicode")]
 		public static extern Int64 x64_sdaiGetAttrBNUnicode(Int64 instance, byte[] attributeName, byte[] buffer, Int64 bufferLength);
 
 		public static Int64 sdaiGetAttrBNUnicode(Int64 instance, byte[] attributeName, byte[] buffer, Int64 bufferLength)
@@ -4911,7 +4911,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetStringAttrBN                                     (https://rdf.bg/cis2doc/CS64/sdaiGetStringAttrBN.html)
+		///		sdaiGetStringAttrBN                                     (https://rdf.bg/cis2doc/index.html?topic=sdaiGetStringAttrBN&lang=CS64)
 		///
 		///	This function is a specific version of sdaiGetAttrBN(..), where the valueType is sdaiSTRING.
 		///	This call can be useful in case of specific programming languages that cannot map towards sdaiGetAttrBN(..) directly,
@@ -4932,10 +4932,10 @@ namespace RDF
 		///			);
 		///		return	rValue;
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetStringAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetStringAttrBN")]
 		public static extern IntPtr x86_sdaiGetStringAttrBN(Int32 instance, string attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetStringAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetStringAttrBN")]
 		public static extern IntPtr x64_sdaiGetStringAttrBN(Int64 instance, string attributeName);
 
 		public static IntPtr sdaiGetStringAttrBN(Int64 instance, string attributeName)
@@ -4951,10 +4951,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetStringAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetStringAttrBN")]
 		public static extern IntPtr x86_sdaiGetStringAttrBN(Int32 instance, byte[] attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetStringAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetStringAttrBN")]
 		public static extern IntPtr x64_sdaiGetStringAttrBN(Int64 instance, byte[] attributeName);
 
 		public static IntPtr sdaiGetStringAttrBN(Int64 instance, byte[] attributeName)
@@ -4971,7 +4971,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetInstanceAttrBN                                   (https://rdf.bg/cis2doc/CS64/sdaiGetInstanceAttrBN.html)
+		///		sdaiGetInstanceAttrBN                                   (https://rdf.bg/cis2doc/index.html?topic=sdaiGetInstanceAttrBN&lang=CS64)
 		///
 		///	This function is a specific version of sdaiGetAttrBN(..), where the valueType is sdaiINSTANCE.
 		///	This call can be useful in case of specific programming languages that cannot map towards sdaiGetAttrBN(..) directly,
@@ -4992,10 +4992,10 @@ namespace RDF
 		///			);
 		///		return	inst;
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetInstanceAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetInstanceAttrBN")]
 		public static extern Int32 x86_sdaiGetInstanceAttrBN(Int32 instance, string attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetInstanceAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetInstanceAttrBN")]
 		public static extern Int64 x64_sdaiGetInstanceAttrBN(Int64 instance, string attributeName);
 
 		public static Int64 sdaiGetInstanceAttrBN(Int64 instance, string attributeName)
@@ -5011,10 +5011,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetInstanceAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetInstanceAttrBN")]
 		public static extern Int32 x86_sdaiGetInstanceAttrBN(Int32 instance, byte[] attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetInstanceAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetInstanceAttrBN")]
 		public static extern Int64 x64_sdaiGetInstanceAttrBN(Int64 instance, byte[] attributeName);
 
 		public static Int64 sdaiGetInstanceAttrBN(Int64 instance, byte[] attributeName)
@@ -5031,7 +5031,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetAggregationAttrBN                                (https://rdf.bg/cis2doc/CS64/sdaiGetAggregationAttrBN.html)
+		///		sdaiGetAggregationAttrBN                                (https://rdf.bg/cis2doc/index.html?topic=sdaiGetAggregationAttrBN&lang=CS64)
 		///
 		///	This function is a specific version of sdaiGetAttrBN(..), where the valueType is sdaiAGGR.
 		///	This call can be useful in case of specific programming languages that cannot map towards sdaiGetAttrBN(..) directly,
@@ -5052,10 +5052,10 @@ namespace RDF
 		///			);
 		///		return	aggr;
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAggregationAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggregationAttrBN")]
 		public static extern Int32 x86_sdaiGetAggregationAttrBN(Int32 instance, string attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAggregationAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggregationAttrBN")]
 		public static extern Int64 x64_sdaiGetAggregationAttrBN(Int64 instance, string attributeName);
 
 		public static Int64 sdaiGetAggregationAttrBN(Int64 instance, string attributeName)
@@ -5071,10 +5071,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAggregationAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggregationAttrBN")]
 		public static extern Int32 x86_sdaiGetAggregationAttrBN(Int32 instance, byte[] attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAggregationAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggregationAttrBN")]
 		public static extern Int64 x64_sdaiGetAggregationAttrBN(Int64 instance, byte[] attributeName);
 
 		public static Int64 sdaiGetAggregationAttrBN(Int64 instance, byte[] attributeName)
@@ -5091,14 +5091,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetAttrDefinition                                   (https://rdf.bg/cis2doc/CS64/sdaiGetAttrDefinition.html)
+		///		sdaiGetAttrDefinition                                   (https://rdf.bg/cis2doc/index.html?topic=sdaiGetAttrDefinition&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttrDefinition")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrDefinition")]
 		public static extern Int32 x86_sdaiGetAttrDefinition(Int32 entity, string attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttrDefinition")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrDefinition")]
 		public static extern Int64 x64_sdaiGetAttrDefinition(Int64 entity, string attributeName);
 
 		public static Int64 sdaiGetAttrDefinition(Int64 entity, string attributeName)
@@ -5114,10 +5114,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttrDefinition")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrDefinition")]
 		public static extern Int32 x86_sdaiGetAttrDefinition(Int32 entity, byte[] attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAttrDefinition")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrDefinition")]
 		public static extern Int64 x64_sdaiGetAttrDefinition(Int64 entity, byte[] attributeName);
 
 		public static Int64 sdaiGetAttrDefinition(Int64 entity, byte[] attributeName)
@@ -5134,16 +5134,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAttrTraits                                       (https://rdf.bg/cis2doc/CS64/engiGetAttrTraits.html)
+		///		engiGetAttrTraits                                       (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrTraits&lang=CS64)
 		///
 		///	The function returns information how the attribute is declared in the schema.
 		///	'attribute' may by a base declaration received by sdaiGetAttrDefinition, engiGetEntityAttributeByIterator, etc. or redeclaration by engiGetAttrRedeclarationByIterator.
 		///	'definingEntity' is the entity which declares or re-decelerates the attribute.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrTraits")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrTraits")]
 		public static extern void x86_engiGetAttrTraits(Int32 attribute, out IntPtr name, out Int32 definingEntity, [param: MarshalAs(UnmanagedType.U1)] out bool isExplicit, [param: MarshalAs(UnmanagedType.U1)] out bool isInverse, out enum_express_data_type attrType, out Int32 domainEntity, out Int32 aggregationDefinition, [param: MarshalAs(UnmanagedType.U1)] out bool isOptional);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrTraits")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrTraits")]
 		public static extern void x64_engiGetAttrTraits(Int64 attribute, out IntPtr name, out Int64 definingEntity, [param: MarshalAs(UnmanagedType.U1)] out bool isExplicit, [param: MarshalAs(UnmanagedType.U1)] out bool isInverse, out enum_express_data_type attrType, out Int64 domainEntity, out Int64 aggregationDefinition, [param: MarshalAs(UnmanagedType.U1)] out bool isOptional);
 
 		public static void engiGetAttrTraits(Int64 attribute, out IntPtr name, out Int64 definingEntity, [param: MarshalAs(UnmanagedType.U1)] out bool isExplicit, [param: MarshalAs(UnmanagedType.U1)] out bool isInverse, out enum_express_data_type attrType, out Int64 domainEntity, out Int64 aggregationDefinition, [param: MarshalAs(UnmanagedType.U1)] out bool isOptional)
@@ -5174,44 +5174,52 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAttrName                                         (https://rdf.bg/cis2doc/CS64/engiGetAttrName.html)
+		///		engiGetAttrName                                         (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrName&lang=CS64)
 		///
-		///	...
+		///	This call can be used to get the name of the given attribute.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrName")]
-		public static extern IntPtr x86_engiGetAttrNamePtr(Int32 attribute);
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrName")]
+		public static extern IntPtr x86_engiGetAttrNamePtr(Int32 attribute, Int32 valueType, out IntPtr attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrName")]
-		public static extern IntPtr x64_engiGetAttrNamePtr(Int64 attribute);
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrName")]
+		public static extern IntPtr x64_engiGetAttrNamePtr(Int64 attribute, Int64 valueType, out IntPtr attributeName);
 
-		public static IntPtr engiGetAttrNamePtr(Int64 attribute)
+		public static IntPtr engiGetAttrNamePtr(Int64 attribute, Int64 valueType, out IntPtr attributeName)
 		{
 			if (IntPtr.Size == 4)
 			{
-				var _result = x86_engiGetAttrNamePtr((Int32)attribute);
+				var _result = x86_engiGetAttrNamePtr((Int32)attribute, (Int32)valueType, out IntPtr _attributeName);
+				attributeName = _attributeName;
 				return _result;
 			}
 			else
 			{
-				return x64_engiGetAttrNamePtr(attribute);
+				return x64_engiGetAttrNamePtr(attribute, valueType, out attributeName);
 			}
+		}
+
+		public static string engiGetAttrName(Int64 attribute, Int64 valueType, out IntPtr attributeName)
+		{
+			IntPtr ptr = engiGetAttrNamePtr(attribute, valueType, out attributeName);
+			return marshalPtrToString(sdaiEXPRESSSTRING, ptr);
 		}
 
 		public static string engiGetAttrName(Int64 attribute)
 		{
-			IntPtr ptr = engiGetAttrNamePtr(attribute);
-			return marshalPtrToString(sdaiEXPRESSSTRING, ptr);
+			IntPtr attributeName = IntPtr.Zero;
+			engiGetAttrName(attribute, sdaiSTRING, out attributeName);
+			return System.Runtime.InteropServices.Marshal.PtrToStringAnsi(attributeName);
 		}
 
 		/// <summary>
-		///		engiGetAttrDefiningEntity                               (https://rdf.bg/cis2doc/CS64/engiGetAttrDefiningEntity.html)
+		///		engiGetAttrDefiningEntity                               (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrDefiningEntity&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrDefiningEntity")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDefiningEntity")]
 		public static extern Int32 x86_engiGetAttrDefiningEntity(Int32 attribute);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrDefiningEntity")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDefiningEntity")]
 		public static extern Int64 x64_engiGetAttrDefiningEntity(Int64 attribute);
 
 		public static Int64 engiGetAttrDefiningEntity(Int64 attribute)
@@ -5228,15 +5236,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiIsAttrExplicit                                      (https://rdf.bg/cis2doc/CS64/engiIsAttrExplicit.html)
+		///		engiIsAttrExplicit                                      (https://rdf.bg/cis2doc/index.html?topic=engiIsAttrExplicit&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiIsAttrExplicit")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsAttrExplicit")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_engiIsAttrExplicit(Int32 attribute);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiIsAttrExplicit")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsAttrExplicit")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_engiIsAttrExplicit(Int64 attribute);
 
@@ -5255,15 +5263,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiIsAttrExplicitBN                                    (https://rdf.bg/cis2doc/CS64/engiIsAttrExplicitBN.html)
+		///		engiIsAttrExplicitBN                                    (https://rdf.bg/cis2doc/index.html?topic=engiIsAttrExplicitBN&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiIsAttrExplicitBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsAttrExplicitBN")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_engiIsAttrExplicitBN(Int32 entity, string attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiIsAttrExplicitBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsAttrExplicitBN")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_engiIsAttrExplicitBN(Int64 entity, string attributeName);
 
@@ -5281,11 +5289,11 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiIsAttrExplicitBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsAttrExplicitBN")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_engiIsAttrExplicitBN(Int32 entity, byte[] attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiIsAttrExplicitBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsAttrExplicitBN")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_engiIsAttrExplicitBN(Int64 entity, byte[] attributeName);
 
@@ -5304,14 +5312,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetInstanceModel                                    (https://rdf.bg/cis2doc/CS64/sdaiGetInstanceModel.html)
+		///		sdaiGetInstanceModel                                    (https://rdf.bg/cis2doc/index.html?topic=sdaiGetInstanceModel&lang=CS64)
 		///
 		///	Returns the model based on an instance.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetInstanceModel")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetInstanceModel")]
 		public static extern Int32 x86_sdaiGetInstanceModel(Int32 instance);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetInstanceModel")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetInstanceModel")]
 		public static extern Int64 x64_sdaiGetInstanceModel(Int64 instance);
 
 		public static Int64 sdaiGetInstanceModel(Int64 instance)
@@ -5328,14 +5336,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetInstanceType                                     (https://rdf.bg/cis2doc/CS64/sdaiGetInstanceType.html)
+		///		sdaiGetInstanceType                                     (https://rdf.bg/cis2doc/index.html?topic=sdaiGetInstanceType&lang=CS64)
 		///
 		///	Returns the entity based on an instance.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetInstanceType")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetInstanceType")]
 		public static extern Int32 x86_sdaiGetInstanceType(Int32 instance);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetInstanceType")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetInstanceType")]
 		public static extern Int64 x64_sdaiGetInstanceType(Int64 instance);
 
 		public static Int64 sdaiGetInstanceType(Int64 instance)
@@ -5352,14 +5360,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetMemberCount                                      (https://rdf.bg/cis2doc/CS64/sdaiGetMemberCount.html)
+		///		sdaiGetMemberCount                                      (https://rdf.bg/cis2doc/index.html?topic=sdaiGetMemberCount&lang=CS64)
 		///
 		///	Returns the number of elements within an aggregation.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetMemberCount")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetMemberCount")]
 		public static extern Int32 x86_sdaiGetMemberCount(Int32 aggregate);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetMemberCount")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetMemberCount")]
 		public static extern Int64 x64_sdaiGetMemberCount(Int64 aggregate);
 
 		public static Int64 sdaiGetMemberCount(Int64 aggregate)
@@ -5376,14 +5384,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiIsKindOf                                            (https://rdf.bg/cis2doc/CS64/sdaiIsKindOf.html)
+		///		sdaiIsKindOf                                            (https://rdf.bg/cis2doc/index.html?topic=sdaiIsKindOf&lang=CS64)
 		///
 		///	This call checks if an instance is a type of a certain given entity.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiIsKindOf")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsKindOf")]
 		public static extern Int32 x86_sdaiIsKindOf(Int32 instance, Int32 entity);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiIsKindOf")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsKindOf")]
 		public static extern Int64 x64_sdaiIsKindOf(Int64 instance, Int64 entity);
 
 		public static Int64 sdaiIsKindOf(Int64 instance, Int64 entity)
@@ -5400,7 +5408,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiIsKindOfBN                                          (https://rdf.bg/cis2doc/CS64/sdaiIsKindOfBN.html)
+		///		sdaiIsKindOfBN                                          (https://rdf.bg/cis2doc/index.html?topic=sdaiIsKindOfBN&lang=CS64)
 		///
 		///	This call checks if an instance is a type of a certain given entity.
 		///
@@ -5416,10 +5424,10 @@ namespace RDF
 		///						entityName
 		///			);
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiIsKindOfBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsKindOfBN")]
 		public static extern Int32 x86_sdaiIsKindOfBN(Int32 instance, string entityName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiIsKindOfBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsKindOfBN")]
 		public static extern Int64 x64_sdaiIsKindOfBN(Int64 instance, string entityName);
 
 		public static Int64 sdaiIsKindOfBN(Int64 instance, string entityName)
@@ -5435,10 +5443,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiIsKindOfBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsKindOfBN")]
 		public static extern Int32 x86_sdaiIsKindOfBN(Int32 instance, byte[] entityName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiIsKindOfBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsKindOfBN")]
 		public static extern Int64 x64_sdaiIsKindOfBN(Int64 instance, byte[] entityName);
 
 		public static Int64 sdaiIsKindOfBN(Int64 instance, byte[] entityName)
@@ -5455,7 +5463,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAttrType                                         (https://rdf.bg/cis2doc/CS64/engiGetAttrType.html)
+		///		engiGetAttrType                                         (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrType&lang=CS64)
 		///
 		///	Returns primitive SDAI data type for the attribute according to schema, e.g. sdaiINTEGER
 		///
@@ -5469,10 +5477,10 @@ namespace RDF
 		///
 		///	It works for explicit and inverse attributes
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrType")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrType")]
 		public static extern Int32 x86_engiGetAttrType(Int32 attribute);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrType")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrType")]
 		public static extern Int64 x64_engiGetAttrType(Int64 attribute);
 
 		public static Int64 engiGetAttrType(Int64 attribute)
@@ -5489,7 +5497,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAttrTypeBN                                       (https://rdf.bg/cis2doc/CS64/engiGetAttrTypeBN.html)
+		///		engiGetAttrTypeBN                                       (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrTypeBN&lang=CS64)
 		///
 		///	Combines sdaiGetAttrDefinition and engiGetAttrType.
 		///
@@ -5501,10 +5509,10 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrTypeBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrTypeBN")]
 		public static extern Int32 x86_engiGetAttrTypeBN(Int32 entity, string attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrTypeBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrTypeBN")]
 		public static extern Int64 x64_engiGetAttrTypeBN(Int64 entity, string attributeName);
 
 		public static Int64 engiGetAttrTypeBN(Int64 entity, string attributeName)
@@ -5520,10 +5528,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrTypeBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrTypeBN")]
 		public static extern Int32 x86_engiGetAttrTypeBN(Int32 entity, byte[] attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrTypeBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrTypeBN")]
 		public static extern Int64 x64_engiGetAttrTypeBN(Int64 entity, byte[] attributeName);
 
 		public static Int64 engiGetAttrTypeBN(Int64 entity, byte[] attributeName)
@@ -5540,14 +5548,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetExpressAttrType                                  (https://rdf.bg/cis2doc/CS64/engiGetExpressAttrType.html)
+		///		engiGetExpressAttrType                                  (https://rdf.bg/cis2doc/index.html?topic=engiGetExpressAttrType&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetExpressAttrType")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetExpressAttrType")]
 		public static extern enum_express_data_type x86_engiGetExpressAttrType(Int32 attribute);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetExpressAttrType")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetExpressAttrType")]
 		public static extern enum_express_data_type x64_engiGetExpressAttrType(Int64 attribute);
 
 		public static enum_express_data_type engiGetExpressAttrType(Int64 attribute)
@@ -5564,14 +5572,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAttrAggregation                                  (https://rdf.bg/cis2doc/CS64/engiGetAttrAggregation.html)
+		///		engiGetAttrAggregation                                  (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrAggregation&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrAggregation")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrAggregation")]
 		public static extern Int32 x86_engiGetAttrAggregation(Int32 attribute);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrAggregation")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrAggregation")]
 		public static extern Int64 x64_engiGetAttrAggregation(Int64 attribute);
 
 		public static Int64 engiGetAttrAggregation(Int64 attribute)
@@ -5588,17 +5596,17 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetInstanceAttrType                                 (https://rdf.bg/cis2doc/CS64/engiGetInstanceAttrType.html)
+		///		engiGetInstanceAttrType                                 (https://rdf.bg/cis2doc/index.html?topic=engiGetInstanceAttrType&lang=CS64)
 		///
 		///	Returns SDAI type for actual data stored in the instance for the attribute,
 		///	compare with engiGetAttrType that returns type according to schema.
 		///	It may be primitive type, sdaiAGGR or sdaiADB.
 		///	Returns 0 for $ and *.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetInstanceAttrType")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetInstanceAttrType")]
 		public static extern Int32 x86_engiGetInstanceAttrType(Int32 instance, Int32 attribute);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetInstanceAttrType")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetInstanceAttrType")]
 		public static extern Int64 x64_engiGetInstanceAttrType(Int64 instance, Int64 attribute);
 
 		public static Int64 engiGetInstanceAttrType(Int64 instance, Int64 attribute)
@@ -5615,7 +5623,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetInstanceAttrTypeBN                               (https://rdf.bg/cis2doc/CS64/engiGetInstanceAttrTypeBN.html)
+		///		engiGetInstanceAttrTypeBN                               (https://rdf.bg/cis2doc/index.html?topic=engiGetInstanceAttrTypeBN&lang=CS64)
 		///
 		///	Combines sdaiGetAttrDefinition and engiGetInstanceAttrType.
 		///
@@ -5630,10 +5638,10 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetInstanceAttrTypeBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetInstanceAttrTypeBN")]
 		public static extern Int32 x86_engiGetInstanceAttrTypeBN(Int32 instance, string attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetInstanceAttrTypeBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetInstanceAttrTypeBN")]
 		public static extern Int64 x64_engiGetInstanceAttrTypeBN(Int64 instance, string attributeName);
 
 		public static Int64 engiGetInstanceAttrTypeBN(Int64 instance, string attributeName)
@@ -5649,10 +5657,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetInstanceAttrTypeBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetInstanceAttrTypeBN")]
 		public static extern Int32 x86_engiGetInstanceAttrTypeBN(Int32 instance, byte[] attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetInstanceAttrTypeBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetInstanceAttrTypeBN")]
 		public static extern Int64 x64_engiGetInstanceAttrTypeBN(Int64 instance, byte[] attributeName);
 
 		public static Int64 engiGetInstanceAttrTypeBN(Int64 instance, byte[] attributeName)
@@ -5669,14 +5677,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiIsInstanceOf                                        (https://rdf.bg/cis2doc/CS64/sdaiIsInstanceOf.html)
+		///		sdaiIsInstanceOf                                        (https://rdf.bg/cis2doc/index.html?topic=sdaiIsInstanceOf&lang=CS64)
 		///
 		///	This call checks if an instance is an exact instance of a given entity.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiIsInstanceOf")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsInstanceOf")]
 		public static extern Int32 x86_sdaiIsInstanceOf(Int32 instance, Int32 entity);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiIsInstanceOf")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsInstanceOf")]
 		public static extern Int64 x64_sdaiIsInstanceOf(Int64 instance, Int64 entity);
 
 		public static Int64 sdaiIsInstanceOf(Int64 instance, Int64 entity)
@@ -5693,7 +5701,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiIsInstanceOfBN                                      (https://rdf.bg/cis2doc/CS64/sdaiIsInstanceOfBN.html)
+		///		sdaiIsInstanceOfBN                                      (https://rdf.bg/cis2doc/index.html?topic=sdaiIsInstanceOfBN&lang=CS64)
 		///
 		///	This call checks if an instance is an exact instance of a given entity.
 		///
@@ -5710,10 +5718,10 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiIsInstanceOfBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsInstanceOfBN")]
 		public static extern Int32 x86_sdaiIsInstanceOfBN(Int32 instance, string entityName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiIsInstanceOfBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsInstanceOfBN")]
 		public static extern Int64 x64_sdaiIsInstanceOfBN(Int64 instance, string entityName);
 
 		public static Int64 sdaiIsInstanceOfBN(Int64 instance, string entityName)
@@ -5729,10 +5737,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiIsInstanceOfBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsInstanceOfBN")]
 		public static extern Int32 x86_sdaiIsInstanceOfBN(Int32 instance, byte[] entityName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiIsInstanceOfBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsInstanceOfBN")]
 		public static extern Int64 x64_sdaiIsInstanceOfBN(Int64 instance, byte[] entityName);
 
 		public static Int64 sdaiIsInstanceOfBN(Int64 instance, byte[] entityName)
@@ -5749,15 +5757,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiIsEqual                                             (https://rdf.bg/cis2doc/CS64/sdaiIsEqual.html)
+		///		sdaiIsEqual                                             (https://rdf.bg/cis2doc/index.html?topic=sdaiIsEqual&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiIsEqual")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsEqual")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_sdaiIsEqual(Int32 instanceI, Int32 instanceII);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiIsEqual")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsEqual")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_sdaiIsEqual(Int64 instanceI, Int64 instanceII);
 
@@ -5776,14 +5784,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiValidateAttribute                                   (https://rdf.bg/cis2doc/CS64/sdaiValidateAttribute.html)
+		///		sdaiValidateAttribute                                   (https://rdf.bg/cis2doc/index.html?topic=sdaiValidateAttribute&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiValidateAttribute")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiValidateAttribute")]
 		public static extern Int32 x86_sdaiValidateAttribute(Int32 instance, Int32 attribute);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiValidateAttribute")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiValidateAttribute")]
 		public static extern Int64 x64_sdaiValidateAttribute(Int64 instance, Int64 attribute);
 
 		public static Int64 sdaiValidateAttribute(Int64 instance, Int64 attribute)
@@ -5800,7 +5808,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiValidateAttributeBN                                 (https://rdf.bg/cis2doc/CS64/sdaiValidateAttributeBN.html)
+		///		sdaiValidateAttributeBN                                 (https://rdf.bg/cis2doc/index.html?topic=sdaiValidateAttributeBN&lang=CS64)
 		///
 		///	Technically it will transform into the following call
 		///		sdaiValidateAttribute(
@@ -5813,10 +5821,10 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiValidateAttributeBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiValidateAttributeBN")]
 		public static extern Int32 x86_sdaiValidateAttributeBN(Int32 instance, string attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiValidateAttributeBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiValidateAttributeBN")]
 		public static extern Int64 x64_sdaiValidateAttributeBN(Int64 instance, string attributeName);
 
 		public static Int64 sdaiValidateAttributeBN(Int64 instance, string attributeName)
@@ -5832,10 +5840,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiValidateAttributeBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiValidateAttributeBN")]
 		public static extern Int32 x86_sdaiValidateAttributeBN(Int32 instance, byte[] attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiValidateAttributeBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiValidateAttributeBN")]
 		public static extern Int64 x64_sdaiValidateAttributeBN(Int64 instance, byte[] attributeName);
 
 		public static Int64 sdaiValidateAttributeBN(Int64 instance, byte[] attributeName)
@@ -5852,14 +5860,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetInstanceClassInfo                                (https://rdf.bg/cis2doc/CS64/engiGetInstanceClassInfo.html)
+		///		engiGetInstanceClassInfo                                (https://rdf.bg/cis2doc/index.html?topic=engiGetInstanceClassInfo&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetInstanceClassInfo")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetInstanceClassInfo")]
 		public static extern IntPtr x86_engiGetInstanceClassInfo(Int32 instance);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetInstanceClassInfo")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetInstanceClassInfo")]
 		public static extern IntPtr x64_engiGetInstanceClassInfo(Int64 instance);
 
 		public static IntPtr engiGetInstanceClassInfo(Int64 instance)
@@ -5876,14 +5884,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetInstanceClassInfoUC                              (https://rdf.bg/cis2doc/CS64/engiGetInstanceClassInfoUC.html)
+		///		engiGetInstanceClassInfoUC                              (https://rdf.bg/cis2doc/index.html?topic=engiGetInstanceClassInfoUC&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetInstanceClassInfoUC")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetInstanceClassInfoUC")]
 		public static extern IntPtr x86_engiGetInstanceClassInfoUC(Int32 instance);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetInstanceClassInfoUC")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetInstanceClassInfoUC")]
 		public static extern IntPtr x64_engiGetInstanceClassInfoUC(Int64 instance);
 
 		public static IntPtr engiGetInstanceClassInfoUC(Int64 instance)
@@ -5900,14 +5908,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetInstanceMetaInfo                                 (https://rdf.bg/cis2doc/CS64/engiGetInstanceMetaInfo.html)
+		///		engiGetInstanceMetaInfo                                 (https://rdf.bg/cis2doc/index.html?topic=engiGetInstanceMetaInfo&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetInstanceMetaInfo")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetInstanceMetaInfo")]
 		public static extern Int32 x86_engiGetInstanceMetaInfo(Int32 instance, out Int32 localId, out IntPtr entityName, out IntPtr entityNameUC);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetInstanceMetaInfo")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetInstanceMetaInfo")]
 		public static extern Int64 x64_engiGetInstanceMetaInfo(Int64 instance, out Int64 localId, out IntPtr entityName, out IntPtr entityNameUC);
 
 		public static Int64 engiGetInstanceMetaInfo(Int64 instance, out Int64 localId, out IntPtr entityName, out IntPtr entityNameUC)
@@ -5927,15 +5935,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiFindInstanceUsers                                   (https://rdf.bg/cis2doc/CS64/sdaiFindInstanceUsers.html)
+		///		sdaiFindInstanceUsers                                   (https://rdf.bg/cis2doc/index.html?topic=sdaiFindInstanceUsers&lang=CS64)
 		///
 		///	The function returns the identifiers of all the entity instances in the defined domain
 		///	that reference the specified entity instance.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiFindInstanceUsers")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiFindInstanceUsers")]
 		public static extern Int32 x86_sdaiFindInstanceUsers(Int32 instance, Int32 domain, Int32 resultList);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiFindInstanceUsers")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiFindInstanceUsers")]
 		public static extern Int64 x64_sdaiFindInstanceUsers(Int64 instance, Int64 domain, Int64 resultList);
 
 		public static Int64 sdaiFindInstanceUsers(Int64 instance, Int64 domain, Int64 resultList)
@@ -5952,15 +5960,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiFindInstanceUsedIn                                  (https://rdf.bg/cis2doc/CS64/sdaiFindInstanceUsedIn.html)
+		///		sdaiFindInstanceUsedIn                                  (https://rdf.bg/cis2doc/index.html?topic=sdaiFindInstanceUsedIn&lang=CS64)
 		///
 		///	The function returns the identifiers of all the entity instances in the defined domain
 		///	that reference the specified entity instance by the specified attribute (role).
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiFindInstanceUsedIn")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiFindInstanceUsedIn")]
 		public static extern Int32 x86_sdaiFindInstanceUsedIn(Int32 instance, Int32 role, Int32 domain, Int32 resultList);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiFindInstanceUsedIn")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiFindInstanceUsedIn")]
 		public static extern Int64 x64_sdaiFindInstanceUsedIn(Int64 instance, Int64 role, Int64 domain, Int64 resultList);
 
 		public static Int64 sdaiFindInstanceUsedIn(Int64 instance, Int64 role, Int64 domain, Int64 resultList)
@@ -5977,7 +5985,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiFindInstanceUsedInBN                                (https://rdf.bg/cis2doc/CS64/sdaiFindInstanceUsedInBN.html)
+		///		sdaiFindInstanceUsedInBN                                (https://rdf.bg/cis2doc/index.html?topic=sdaiFindInstanceUsedInBN&lang=CS64)
 		///
 		///	The function returns the identifiers of all the entity instances in the defined domain
 		///	that reference the specified entity instance by the specified attribute (with roleName).
@@ -5995,10 +6003,10 @@ namespace RDF
 		///				resultList
 		///			);
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiFindInstanceUsedInBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiFindInstanceUsedInBN")]
 		public static extern Int32 x86_sdaiFindInstanceUsedInBN(Int32 instance, string roleName, Int32 domain, Int32 resultList);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiFindInstanceUsedInBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiFindInstanceUsedInBN")]
 		public static extern Int64 x64_sdaiFindInstanceUsedInBN(Int64 instance, string roleName, Int64 domain, Int64 resultList);
 
 		public static Int64 sdaiFindInstanceUsedInBN(Int64 instance, string roleName, Int64 domain, Int64 resultList)
@@ -6014,10 +6022,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiFindInstanceUsedInBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiFindInstanceUsedInBN")]
 		public static extern Int32 x86_sdaiFindInstanceUsedInBN(Int32 instance, byte[] roleName, Int32 domain, Int32 resultList);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiFindInstanceUsedInBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiFindInstanceUsedInBN")]
 		public static extern Int64 x64_sdaiFindInstanceUsedInBN(Int64 instance, byte[] roleName, Int64 domain, Int64 resultList);
 
 		public static Int64 sdaiFindInstanceUsedInBN(Int64 instance, byte[] roleName, Int64 domain, Int64 resultList)
@@ -6038,7 +6046,7 @@ namespace RDF
 		//
 
 		/// <summary>
-		///		sdaiPrepend                                             (https://rdf.bg/cis2doc/CS64/sdaiPrepend.html)
+		///		sdaiPrepend                                             (https://rdf.bg/cis2doc/index.html?topic=sdaiPrepend&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to put
 		///	Table 1 shows type of buffer the caller should provide depending on the valueType for sdaiPrepend, and it works similarly for all put-functions.
@@ -6114,10 +6122,10 @@ namespace RDF
 		///	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
 		///	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPrepend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPrepend")]
 		public static extern void x86_sdaiPrepend(Int32 aggregate, Int32 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPrepend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPrepend")]
 		public static extern void x64_sdaiPrepend(Int64 aggregate, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
 		public static void sdaiPrepend(Int64 aggregate, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value)
@@ -6134,10 +6142,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPrepend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPrepend")]
 		public static extern void x86_sdaiPrepend(Int32 aggregate, Int32 valueType, ref Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPrepend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPrepend")]
 		public static extern void x64_sdaiPrepend(Int64 aggregate, Int64 valueType, ref Int64 value);
 
 		public static void sdaiPrepend(Int64 aggregate, Int64 valueType, ref Int64 value)
@@ -6154,10 +6162,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPrepend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPrepend")]
 		public static extern void x86_sdaiPrepend(Int32 aggregate, Int32 valueType, Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPrepend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPrepend")]
 		public static extern void x64_sdaiPrepend(Int64 aggregate, Int64 valueType, Int64 value);
 
 		public static void sdaiPrepend(Int64 aggregate, Int64 valueType, Int64 value)
@@ -6172,10 +6180,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPrepend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPrepend")]
 		public static extern void x86_sdaiPrepend(Int32 aggregate, Int32 valueType, ref double value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPrepend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPrepend")]
 		public static extern void x64_sdaiPrepend(Int64 aggregate, Int64 valueType, ref double value);
 
 		public static void sdaiPrepend(Int64 aggregate, Int64 valueType, ref double value)
@@ -6192,10 +6200,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPrepend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPrepend")]
 		public static extern void x86_sdaiPrepend(Int32 aggregate, Int32 valueType, ref IntPtr value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPrepend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPrepend")]
 		public static extern void x64_sdaiPrepend(Int64 aggregate, Int64 valueType, ref IntPtr value);
 
 		public static void sdaiPrepend(Int64 aggregate, Int64 valueType, ref IntPtr value)
@@ -6212,10 +6220,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPrepend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPrepend")]
 		public static extern void x86_sdaiPrepend(Int32 aggregate, Int32 valueType, byte[] value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPrepend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPrepend")]
 		public static extern void x64_sdaiPrepend(Int64 aggregate, Int64 valueType, byte[] value);
 
 		public static void sdaiPrepend(Int64 aggregate, Int64 valueType, byte[] value)
@@ -6244,7 +6252,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiAppend                                              (https://rdf.bg/cis2doc/CS64/sdaiAppend.html)
+		///		sdaiAppend                                              (https://rdf.bg/cis2doc/index.html?topic=sdaiAppend&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to put
 		///	Table 1 shows type of buffer the caller should provide depending on the valueType for sdaiAppend, and it works similarly for all put-functions.
@@ -6320,10 +6328,10 @@ namespace RDF
 		///	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
 		///	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiAppend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAppend")]
 		public static extern void x86_sdaiAppend(Int32 aggregate, Int32 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiAppend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAppend")]
 		public static extern void x64_sdaiAppend(Int64 aggregate, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
 		public static void sdaiAppend(Int64 aggregate, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value)
@@ -6340,10 +6348,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiAppend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAppend")]
 		public static extern void x86_sdaiAppend(Int32 aggregate, Int32 valueType, ref Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiAppend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAppend")]
 		public static extern void x64_sdaiAppend(Int64 aggregate, Int64 valueType, ref Int64 value);
 
 		public static void sdaiAppend(Int64 aggregate, Int64 valueType, ref Int64 value)
@@ -6360,10 +6368,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiAppend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAppend")]
 		public static extern void x86_sdaiAppend(Int32 aggregate, Int32 valueType, Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiAppend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAppend")]
 		public static extern void x64_sdaiAppend(Int64 aggregate, Int64 valueType, Int64 value);
 
 		public static void sdaiAppend(Int64 aggregate, Int64 valueType, Int64 value)
@@ -6378,10 +6386,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiAppend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAppend")]
 		public static extern void x86_sdaiAppend(Int32 aggregate, Int32 valueType, ref double value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiAppend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAppend")]
 		public static extern void x64_sdaiAppend(Int64 aggregate, Int64 valueType, ref double value);
 
 		public static void sdaiAppend(Int64 aggregate, Int64 valueType, ref double value)
@@ -6398,10 +6406,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiAppend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAppend")]
 		public static extern void x86_sdaiAppend(Int32 aggregate, Int32 valueType, ref IntPtr value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiAppend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAppend")]
 		public static extern void x64_sdaiAppend(Int64 aggregate, Int64 valueType, ref IntPtr value);
 
 		public static void sdaiAppend(Int64 aggregate, Int64 valueType, ref IntPtr value)
@@ -6418,10 +6426,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiAppend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAppend")]
 		public static extern void x86_sdaiAppend(Int32 aggregate, Int32 valueType, byte[] value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiAppend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAppend")]
 		public static extern void x64_sdaiAppend(Int64 aggregate, Int64 valueType, byte[] value);
 
 		public static void sdaiAppend(Int64 aggregate, Int64 valueType, byte[] value)
@@ -6450,7 +6458,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiAdd                                                 (https://rdf.bg/cis2doc/CS64/sdaiAdd.html)
+		///		sdaiAdd                                                 (https://rdf.bg/cis2doc/index.html?topic=sdaiAdd&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to put
 		///	Table 1 shows type of buffer the caller should provide depending on the valueType for sdaiAdd, and it works similarly for all put-functions.
@@ -6526,10 +6534,10 @@ namespace RDF
 		///	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
 		///	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiAdd")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAdd")]
 		public static extern void x86_sdaiAdd(Int32 aggregate, Int32 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiAdd")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAdd")]
 		public static extern void x64_sdaiAdd(Int64 aggregate, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
 		public static void sdaiAdd(Int64 aggregate, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value)
@@ -6546,10 +6554,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiAdd")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAdd")]
 		public static extern void x86_sdaiAdd(Int32 aggregate, Int32 valueType, ref Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiAdd")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAdd")]
 		public static extern void x64_sdaiAdd(Int64 aggregate, Int64 valueType, ref Int64 value);
 
 		public static void sdaiAdd(Int64 aggregate, Int64 valueType, ref Int64 value)
@@ -6566,10 +6574,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiAdd")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAdd")]
 		public static extern void x86_sdaiAdd(Int32 aggregate, Int32 valueType, Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiAdd")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAdd")]
 		public static extern void x64_sdaiAdd(Int64 aggregate, Int64 valueType, Int64 value);
 
 		public static void sdaiAdd(Int64 aggregate, Int64 valueType, Int64 value)
@@ -6584,10 +6592,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiAdd")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAdd")]
 		public static extern void x86_sdaiAdd(Int32 aggregate, Int32 valueType, ref double value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiAdd")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAdd")]
 		public static extern void x64_sdaiAdd(Int64 aggregate, Int64 valueType, ref double value);
 
 		public static void sdaiAdd(Int64 aggregate, Int64 valueType, ref double value)
@@ -6604,10 +6612,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiAdd")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAdd")]
 		public static extern void x86_sdaiAdd(Int32 aggregate, Int32 valueType, ref IntPtr value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiAdd")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAdd")]
 		public static extern void x64_sdaiAdd(Int64 aggregate, Int64 valueType, ref IntPtr value);
 
 		public static void sdaiAdd(Int64 aggregate, Int64 valueType, ref IntPtr value)
@@ -6624,10 +6632,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiAdd")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAdd")]
 		public static extern void x86_sdaiAdd(Int32 aggregate, Int32 valueType, byte[] value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiAdd")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAdd")]
 		public static extern void x64_sdaiAdd(Int64 aggregate, Int64 valueType, byte[] value);
 
 		public static void sdaiAdd(Int64 aggregate, Int64 valueType, byte[] value)
@@ -6656,7 +6664,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiInsertByIndex                                       (https://rdf.bg/cis2doc/CS64/sdaiInsertByIndex.html)
+		///		sdaiInsertByIndex                                       (https://rdf.bg/cis2doc/index.html?topic=sdaiInsertByIndex&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to put
 		///	Table 1 shows type of buffer the caller should provide depending on the valueType for sdaiInsertByIndex, and it works similarly for all put-functions.
@@ -6732,10 +6740,10 @@ namespace RDF
 		///	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
 		///	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertByIndex")]
 		public static extern void x86_sdaiInsertByIndex(Int32 aggregate, Int32 index, Int32 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertByIndex")]
 		public static extern void x64_sdaiInsertByIndex(Int64 aggregate, Int64 index, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
 		public static void sdaiInsertByIndex(Int64 aggregate, Int64 index, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value)
@@ -6752,10 +6760,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertByIndex")]
 		public static extern void x86_sdaiInsertByIndex(Int32 aggregate, Int32 index, Int32 valueType, ref Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertByIndex")]
 		public static extern void x64_sdaiInsertByIndex(Int64 aggregate, Int64 index, Int64 valueType, ref Int64 value);
 
 		public static void sdaiInsertByIndex(Int64 aggregate, Int64 index, Int64 valueType, ref Int64 value)
@@ -6772,10 +6780,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertByIndex")]
 		public static extern void x86_sdaiInsertByIndex(Int32 aggregate, Int32 index, Int32 valueType, Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertByIndex")]
 		public static extern void x64_sdaiInsertByIndex(Int64 aggregate, Int64 index, Int64 valueType, Int64 value);
 
 		public static void sdaiInsertByIndex(Int64 aggregate, Int64 index, Int64 valueType, Int64 value)
@@ -6790,10 +6798,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertByIndex")]
 		public static extern void x86_sdaiInsertByIndex(Int32 aggregate, Int32 index, Int32 valueType, ref double value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertByIndex")]
 		public static extern void x64_sdaiInsertByIndex(Int64 aggregate, Int64 index, Int64 valueType, ref double value);
 
 		public static void sdaiInsertByIndex(Int64 aggregate, Int64 index, Int64 valueType, ref double value)
@@ -6810,10 +6818,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertByIndex")]
 		public static extern void x86_sdaiInsertByIndex(Int32 aggregate, Int32 index, Int32 valueType, ref IntPtr value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertByIndex")]
 		public static extern void x64_sdaiInsertByIndex(Int64 aggregate, Int64 index, Int64 valueType, ref IntPtr value);
 
 		public static void sdaiInsertByIndex(Int64 aggregate, Int64 index, Int64 valueType, ref IntPtr value)
@@ -6830,10 +6838,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertByIndex")]
 		public static extern void x86_sdaiInsertByIndex(Int32 aggregate, Int32 index, Int32 valueType, byte[] value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertByIndex")]
 		public static extern void x64_sdaiInsertByIndex(Int64 aggregate, Int64 index, Int64 valueType, byte[] value);
 
 		public static void sdaiInsertByIndex(Int64 aggregate, Int64 index, Int64 valueType, byte[] value)
@@ -6862,7 +6870,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiInsertBefore                                        (https://rdf.bg/cis2doc/CS64/sdaiInsertBefore.html)
+		///		sdaiInsertBefore                                        (https://rdf.bg/cis2doc/index.html?topic=sdaiInsertBefore&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to put
 		///	Table 1 shows type of buffer the caller should provide depending on the valueType for sdaiInsertBefore, and it works similarly for all put-functions.
@@ -6938,10 +6946,10 @@ namespace RDF
 		///	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
 		///	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertBefore")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertBefore")]
 		public static extern void x86_sdaiInsertBefore(Int32 iterator, Int32 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertBefore")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertBefore")]
 		public static extern void x64_sdaiInsertBefore(Int64 iterator, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
 		public static void sdaiInsertBefore(Int64 iterator, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value)
@@ -6958,10 +6966,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertBefore")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertBefore")]
 		public static extern void x86_sdaiInsertBefore(Int32 iterator, Int32 valueType, ref Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertBefore")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertBefore")]
 		public static extern void x64_sdaiInsertBefore(Int64 iterator, Int64 valueType, ref Int64 value);
 
 		public static void sdaiInsertBefore(Int64 iterator, Int64 valueType, ref Int64 value)
@@ -6978,10 +6986,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertBefore")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertBefore")]
 		public static extern void x86_sdaiInsertBefore(Int32 iterator, Int32 valueType, Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertBefore")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertBefore")]
 		public static extern void x64_sdaiInsertBefore(Int64 iterator, Int64 valueType, Int64 value);
 
 		public static void sdaiInsertBefore(Int64 iterator, Int64 valueType, Int64 value)
@@ -6996,10 +7004,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertBefore")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertBefore")]
 		public static extern void x86_sdaiInsertBefore(Int32 iterator, Int32 valueType, ref double value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertBefore")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertBefore")]
 		public static extern void x64_sdaiInsertBefore(Int64 iterator, Int64 valueType, ref double value);
 
 		public static void sdaiInsertBefore(Int64 iterator, Int64 valueType, ref double value)
@@ -7016,10 +7024,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertBefore")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertBefore")]
 		public static extern void x86_sdaiInsertBefore(Int32 iterator, Int32 valueType, ref IntPtr value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertBefore")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertBefore")]
 		public static extern void x64_sdaiInsertBefore(Int64 iterator, Int64 valueType, ref IntPtr value);
 
 		public static void sdaiInsertBefore(Int64 iterator, Int64 valueType, ref IntPtr value)
@@ -7036,10 +7044,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertBefore")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertBefore")]
 		public static extern void x86_sdaiInsertBefore(Int32 iterator, Int32 valueType, byte[] value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertBefore")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertBefore")]
 		public static extern void x64_sdaiInsertBefore(Int64 iterator, Int64 valueType, byte[] value);
 
 		public static void sdaiInsertBefore(Int64 iterator, Int64 valueType, byte[] value)
@@ -7068,7 +7076,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiInsertAfter                                         (https://rdf.bg/cis2doc/CS64/sdaiInsertAfter.html)
+		///		sdaiInsertAfter                                         (https://rdf.bg/cis2doc/index.html?topic=sdaiInsertAfter&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to put
 		///	Table 1 shows type of buffer the caller should provide depending on the valueType for sdaiInsertAfter, and it works similarly for all put-functions.
@@ -7144,10 +7152,10 @@ namespace RDF
 		///	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
 		///	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertAfter")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertAfter")]
 		public static extern void x86_sdaiInsertAfter(Int32 iterator, Int32 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertAfter")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertAfter")]
 		public static extern void x64_sdaiInsertAfter(Int64 iterator, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
 		public static void sdaiInsertAfter(Int64 iterator, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value)
@@ -7164,10 +7172,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertAfter")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertAfter")]
 		public static extern void x86_sdaiInsertAfter(Int32 iterator, Int32 valueType, ref Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertAfter")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertAfter")]
 		public static extern void x64_sdaiInsertAfter(Int64 iterator, Int64 valueType, ref Int64 value);
 
 		public static void sdaiInsertAfter(Int64 iterator, Int64 valueType, ref Int64 value)
@@ -7184,10 +7192,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertAfter")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertAfter")]
 		public static extern void x86_sdaiInsertAfter(Int32 iterator, Int32 valueType, Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertAfter")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertAfter")]
 		public static extern void x64_sdaiInsertAfter(Int64 iterator, Int64 valueType, Int64 value);
 
 		public static void sdaiInsertAfter(Int64 iterator, Int64 valueType, Int64 value)
@@ -7202,10 +7210,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertAfter")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertAfter")]
 		public static extern void x86_sdaiInsertAfter(Int32 iterator, Int32 valueType, ref double value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertAfter")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertAfter")]
 		public static extern void x64_sdaiInsertAfter(Int64 iterator, Int64 valueType, ref double value);
 
 		public static void sdaiInsertAfter(Int64 iterator, Int64 valueType, ref double value)
@@ -7222,10 +7230,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertAfter")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertAfter")]
 		public static extern void x86_sdaiInsertAfter(Int32 iterator, Int32 valueType, ref IntPtr value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertAfter")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertAfter")]
 		public static extern void x64_sdaiInsertAfter(Int64 iterator, Int64 valueType, ref IntPtr value);
 
 		public static void sdaiInsertAfter(Int64 iterator, Int64 valueType, ref IntPtr value)
@@ -7242,10 +7250,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertAfter")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertAfter")]
 		public static extern void x86_sdaiInsertAfter(Int32 iterator, Int32 valueType, byte[] value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertAfter")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertAfter")]
 		public static extern void x64_sdaiInsertAfter(Int64 iterator, Int64 valueType, byte[] value);
 
 		public static void sdaiInsertAfter(Int64 iterator, Int64 valueType, byte[] value)
@@ -7274,7 +7282,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiCreateADB                                           (https://rdf.bg/cis2doc/CS64/sdaiCreateADB.html)
+		///		sdaiCreateADB                                           (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateADB&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to put
 		///	Table 1 shows type of buffer the caller should provide depending on the valueType for sdaiCreateADB, and it works similarly for all put-functions.
@@ -7344,10 +7352,10 @@ namespace RDF
 		///	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
 		///	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateADB")]
 		public static extern Int32 x86_sdaiCreateADB(Int32 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateADB")]
 		public static extern Int64 x64_sdaiCreateADB(Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
 		public static Int64 sdaiCreateADB(Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value)
@@ -7365,10 +7373,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateADB")]
 		public static extern Int32 x86_sdaiCreateADB(Int32 valueType, ref Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateADB")]
 		public static extern Int64 x64_sdaiCreateADB(Int64 valueType, ref Int64 value);
 
 		public static Int64 sdaiCreateADB(Int64 valueType, ref Int64 value)
@@ -7386,10 +7394,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateADB")]
 		public static extern Int32 x86_sdaiCreateADB(Int32 valueType, Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateADB")]
 		public static extern Int64 x64_sdaiCreateADB(Int64 valueType, Int64 value);
 
 		public static Int64 sdaiCreateADB(Int64 valueType, Int64 value)
@@ -7405,10 +7413,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateADB")]
 		public static extern Int32 x86_sdaiCreateADB(Int32 valueType, ref double value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateADB")]
 		public static extern Int64 x64_sdaiCreateADB(Int64 valueType, ref double value);
 
 		public static Int64 sdaiCreateADB(Int64 valueType, ref double value)
@@ -7426,10 +7434,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateADB")]
 		public static extern Int32 x86_sdaiCreateADB(Int32 valueType, ref IntPtr value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateADB")]
 		public static extern Int64 x64_sdaiCreateADB(Int64 valueType, ref IntPtr value);
 
 		public static Int64 sdaiCreateADB(Int64 valueType, ref IntPtr value)
@@ -7447,10 +7455,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateADB")]
 		public static extern Int32 x86_sdaiCreateADB(Int32 valueType, byte[] value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateADB")]
 		public static extern Int64 x64_sdaiCreateADB(Int64 valueType, byte[] value);
 
 		public static Int64 sdaiCreateADB(Int64 valueType, byte[] value)
@@ -7481,17 +7489,17 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiCreateAggr                                          (https://rdf.bg/cis2doc/CS64/sdaiCreateAggr.html)
+		///		sdaiCreateAggr                                          (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateAggr&lang=CS64)
 		///
 		///	This call creates an aggregation.
 		///	The instance has to be present,
 		///	the attribute argument can be empty (0) in case the aggregation is an nested aggregation for this specific instance,
 		///	preferred use would be use of sdaiCreateNestedAggr in such a case.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateAggr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateAggr")]
 		public static extern Int32 x86_sdaiCreateAggr(Int32 instance, Int32 attribute);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateAggr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateAggr")]
 		public static extern Int64 x64_sdaiCreateAggr(Int64 instance, Int64 attribute);
 
 		public static Int64 sdaiCreateAggr(Int64 instance, Int64 attribute)
@@ -7508,7 +7516,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiCreateAggrBN                                        (https://rdf.bg/cis2doc/CS64/sdaiCreateAggrBN.html)
+		///		sdaiCreateAggrBN                                        (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateAggrBN&lang=CS64)
 		///
 		///	This call creates an aggregation.
 		///	The instance has to be present,
@@ -7531,10 +7539,10 @@ namespace RDF
 		///					nullptr
 		///				);
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateAggrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateAggrBN")]
 		public static extern Int32 x86_sdaiCreateAggrBN(Int32 instance, string attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateAggrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateAggrBN")]
 		public static extern Int64 x64_sdaiCreateAggrBN(Int64 instance, string attributeName);
 
 		public static Int64 sdaiCreateAggrBN(Int64 instance, string attributeName)
@@ -7550,10 +7558,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateAggrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateAggrBN")]
 		public static extern Int32 x86_sdaiCreateAggrBN(Int32 instance, byte[] attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateAggrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateAggrBN")]
 		public static extern Int64 x64_sdaiCreateAggrBN(Int64 instance, byte[] attributeName);
 
 		public static Int64 sdaiCreateAggrBN(Int64 instance, byte[] attributeName)
@@ -7570,14 +7578,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiCreateNPL                                           (https://rdf.bg/cis2doc/CS64/sdaiCreateNPL.html)
+		///		sdaiCreateNPL                                           (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateNPL&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateNPL")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateNPL")]
 		public static extern Int32 x86_sdaiCreateNPL();
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateNPL")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateNPL")]
 		public static extern Int64 x64_sdaiCreateNPL();
 
 		public static Int64 sdaiCreateNPL()
@@ -7594,14 +7602,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiDeleteNPL                                           (https://rdf.bg/cis2doc/CS64/sdaiDeleteNPL.html)
+		///		sdaiDeleteNPL                                           (https://rdf.bg/cis2doc/index.html?topic=sdaiDeleteNPL&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiDeleteNPL")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiDeleteNPL")]
 		public static extern void x86_sdaiDeleteNPL(Int32 list);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiDeleteNPL")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiDeleteNPL")]
 		public static extern void x64_sdaiDeleteNPL(Int64 list);
 
 		public static void sdaiDeleteNPL(Int64 list)
@@ -7617,14 +7625,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiCreateNestedAggr                                    (https://rdf.bg/cis2doc/CS64/sdaiCreateNestedAggr.html)
+		///		sdaiCreateNestedAggr                                    (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateNestedAggr&lang=CS64)
 		///
 		///	This call creates an aggregation within an aggregation.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateNestedAggr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateNestedAggr")]
 		public static extern Int32 x86_sdaiCreateNestedAggr(Int32 aggregate);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateNestedAggr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateNestedAggr")]
 		public static extern Int64 x64_sdaiCreateNestedAggr(Int64 aggregate);
 
 		public static Int64 sdaiCreateNestedAggr(Int64 aggregate)
@@ -7641,15 +7649,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiCreateNestedAggrByIndex                             (https://rdf.bg/cis2doc/CS64/sdaiCreateNestedAggrByIndex.html)
+		///		sdaiCreateNestedAggrByIndex                             (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateNestedAggrByIndex&lang=CS64)
 		///
 		///	The function creates an aggregate instance and replaces the existing member of the specified ordered aggregate instance
 		///	referenced by the specified index.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateNestedAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateNestedAggrByIndex")]
 		public static extern Int32 x86_sdaiCreateNestedAggrByIndex(Int32 aggregate, Int32 index);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateNestedAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateNestedAggrByIndex")]
 		public static extern Int64 x64_sdaiCreateNestedAggrByIndex(Int64 aggregate, Int64 index);
 
 		public static Int64 sdaiCreateNestedAggrByIndex(Int64 aggregate, Int64 index)
@@ -7666,15 +7674,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiInsertNestedAggrByIndex                             (https://rdf.bg/cis2doc/CS64/sdaiInsertNestedAggrByIndex.html)
+		///		sdaiInsertNestedAggrByIndex                             (https://rdf.bg/cis2doc/index.html?topic=sdaiInsertNestedAggrByIndex&lang=CS64)
 		///
 		///	The function creates an aggregate instance as a member of the specified ordered aggregate instance.
 		///	The newly created aggregate is inserted into the aggregate at the position referenced by the specified index.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertNestedAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertNestedAggrByIndex")]
 		public static extern Int32 x86_sdaiInsertNestedAggrByIndex(Int32 aggregate, Int32 index);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertNestedAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertNestedAggrByIndex")]
 		public static extern Int64 x64_sdaiInsertNestedAggrByIndex(Int64 aggregate, Int64 index);
 
 		public static Int64 sdaiInsertNestedAggrByIndex(Int64 aggregate, Int64 index)
@@ -7691,15 +7699,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiCreateNestedAggrByItr                               (https://rdf.bg/cis2doc/CS64/sdaiCreateNestedAggrByItr.html)
+		///		sdaiCreateNestedAggrByItr                               (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateNestedAggrByItr&lang=CS64)
 		///
 		///	The function creates an aggregate instance replacing the current member of the aggregate instance
 		///	referenced by the specified iterator.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateNestedAggrByItr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateNestedAggrByItr")]
 		public static extern Int32 x86_sdaiCreateNestedAggrByItr(Int32 iterator);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateNestedAggrByItr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateNestedAggrByItr")]
 		public static extern Int64 x64_sdaiCreateNestedAggrByItr(Int64 iterator);
 
 		public static Int64 sdaiCreateNestedAggrByItr(Int64 iterator)
@@ -7716,15 +7724,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiInsertNestedAggrBefore                              (https://rdf.bg/cis2doc/CS64/sdaiInsertNestedAggrBefore.html)
+		///		sdaiInsertNestedAggrBefore                              (https://rdf.bg/cis2doc/index.html?topic=sdaiInsertNestedAggrBefore&lang=CS64)
 		///
 		///	The function creates an aggregate instance as a member of a list instance.
 		///	The newly created aggregate is inserted into the list instance before the member referenced by the specified iterator.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertNestedAggrBefore")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertNestedAggrBefore")]
 		public static extern Int32 x86_sdaiInsertNestedAggrBefore(Int32 iterator);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertNestedAggrBefore")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertNestedAggrBefore")]
 		public static extern Int64 x64_sdaiInsertNestedAggrBefore(Int64 iterator);
 
 		public static Int64 sdaiInsertNestedAggrBefore(Int64 iterator)
@@ -7741,15 +7749,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiInsertNestedAggrAfter                               (https://rdf.bg/cis2doc/CS64/sdaiInsertNestedAggrAfter.html)
+		///		sdaiInsertNestedAggrAfter                               (https://rdf.bg/cis2doc/index.html?topic=sdaiInsertNestedAggrAfter&lang=CS64)
 		///
 		///	The function creates an aggregate instance as a member of a list instance.
 		///	The newly created aggregate is inserted into the list instance after the member referenced by the specified iterator.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertNestedAggrAfter")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertNestedAggrAfter")]
 		public static extern Int32 x86_sdaiInsertNestedAggrAfter(Int32 iterator);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertNestedAggrAfter")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertNestedAggrAfter")]
 		public static extern Int64 x64_sdaiInsertNestedAggrAfter(Int64 iterator);
 
 		public static Int64 sdaiInsertNestedAggrAfter(Int64 iterator)
@@ -7766,7 +7774,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiCreateNestedAggrADB                                 (https://rdf.bg/cis2doc/CS64/sdaiCreateNestedAggrADB.html)
+		///		sdaiCreateNestedAggrADB                                 (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateNestedAggrADB&lang=CS64)
 		///
 		///	The CreateNestedAggrABD function creates an aggregate instance as a member of (an unordered)
 		///	aggregate instance in the case where the type of the aggregate to create is a SELECT TYPE and
@@ -7774,10 +7782,10 @@ namespace RDF
 		///	Input ADB is expected to have type path.
 		///	The function sets the value of the ADB with the identifier of the newly created aggregate instance.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateNestedAggrADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateNestedAggrADB")]
 		public static extern Int32 x86_sdaiCreateNestedAggrADB(Int32 aggregate, Int32 selaggrInstance);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateNestedAggrADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateNestedAggrADB")]
 		public static extern Int64 x64_sdaiCreateNestedAggrADB(Int64 aggregate, Int64 selaggrInstance);
 
 		public static Int64 sdaiCreateNestedAggrADB(Int64 aggregate, Int64 selaggrInstance)
@@ -7794,17 +7802,17 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiCreateNestedAggrByIndexADB                          (https://rdf.bg/cis2doc/CS64/sdaiCreateNestedAggrByIndexADB.html)
+		///		sdaiCreateNestedAggrByIndexADB                          (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateNestedAggrByIndexADB&lang=CS64)
 		///
 		///	The function creates an aggregate instance and replaces the existing member of the specified ordered aggregate instance 
 		///	referenced by the specified index.
 		///	Input ADB is expected to have type path.
 		///	The function sets the value of the ADB with the identifier of the newly created aggregate instance.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateNestedAggrByIndexADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateNestedAggrByIndexADB")]
 		public static extern Int32 x86_sdaiCreateNestedAggrByIndexADB(Int32 aggregate, Int32 index, Int32 selaggrInstance);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateNestedAggrByIndexADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateNestedAggrByIndexADB")]
 		public static extern Int64 x64_sdaiCreateNestedAggrByIndexADB(Int64 aggregate, Int64 index, Int64 selaggrInstance);
 
 		public static Int64 sdaiCreateNestedAggrByIndexADB(Int64 aggregate, Int64 index, Int64 selaggrInstance)
@@ -7821,17 +7829,17 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiInsertNestedAggrByIndexADB                          (https://rdf.bg/cis2doc/CS64/sdaiInsertNestedAggrByIndexADB.html)
+		///		sdaiInsertNestedAggrByIndexADB                          (https://rdf.bg/cis2doc/index.html?topic=sdaiInsertNestedAggrByIndexADB&lang=CS64)
 		///
 		///	The function creates an aggregate instance as member of the specified ordered aggregate instance. 
 		///	The newly created aggregate is inserted into the aggregate at the position referenced by the specified index.
 		///	Input ADB is expected to have type path.
 		///	The function sets the value of the ADB with the identifier of the newly created aggregate instance.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertNestedAggrByIndexADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertNestedAggrByIndexADB")]
 		public static extern Int32 x86_sdaiInsertNestedAggrByIndexADB(Int32 aggregate, Int32 index, Int32 selaggrInstance);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertNestedAggrByIndexADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertNestedAggrByIndexADB")]
 		public static extern Int64 x64_sdaiInsertNestedAggrByIndexADB(Int64 aggregate, Int64 index, Int64 selaggrInstance);
 
 		public static Int64 sdaiInsertNestedAggrByIndexADB(Int64 aggregate, Int64 index, Int64 selaggrInstance)
@@ -7848,17 +7856,17 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiCreateNestedAggrByItrADB                            (https://rdf.bg/cis2doc/CS64/sdaiCreateNestedAggrByItrADB.html)
+		///		sdaiCreateNestedAggrByItrADB                            (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateNestedAggrByItrADB&lang=CS64)
 		///
 		///	The function creates an aggregate instance replacing the current member of the aggregate instance 
 		///	referenced by the specified iterator where the type of the aggregate to create is a SELECT TYPE and ambiguous,
 		///	Input ADB is expected to have type path.
 		///	The function sets the value of the ADB with the identifier of the newly created aggregate instance.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateNestedAggrByItrADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateNestedAggrByItrADB")]
 		public static extern Int32 x86_sdaiCreateNestedAggrByItrADB(Int32 iterator, Int32 selaggrInstance);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateNestedAggrByItrADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateNestedAggrByItrADB")]
 		public static extern Int64 x64_sdaiCreateNestedAggrByItrADB(Int64 iterator, Int64 selaggrInstance);
 
 		public static Int64 sdaiCreateNestedAggrByItrADB(Int64 iterator, Int64 selaggrInstance)
@@ -7875,17 +7883,17 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiInsertNestedAggrBeforeADB                           (https://rdf.bg/cis2doc/CS64/sdaiInsertNestedAggrBeforeADB.html)
+		///		sdaiInsertNestedAggrBeforeADB                           (https://rdf.bg/cis2doc/index.html?topic=sdaiInsertNestedAggrBeforeADB&lang=CS64)
 		///
 		///	The function creates an aggregate instance as a member of a list instance where the type of the aggregate to create is a SELECT TYPE and ambiguous.
 		///	The newly created aggregate is inserted into the list instance before the member referenced by the specified iterator.
 		///	Input ADB is expected to have type path.
 		///	The function sets the value of the ADB with the identifier of the newly created aggregate instance.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertNestedAggrBeforeADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertNestedAggrBeforeADB")]
 		public static extern Int32 x86_sdaiInsertNestedAggrBeforeADB(Int32 iterator, Int32 selaggrInstance);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertNestedAggrBeforeADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertNestedAggrBeforeADB")]
 		public static extern Int64 x64_sdaiInsertNestedAggrBeforeADB(Int64 iterator, Int64 selaggrInstance);
 
 		public static Int64 sdaiInsertNestedAggrBeforeADB(Int64 iterator, Int64 selaggrInstance)
@@ -7902,17 +7910,17 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiInsertNestedAggrAfterADB                            (https://rdf.bg/cis2doc/CS64/sdaiInsertNestedAggrAfterADB.html)
+		///		sdaiInsertNestedAggrAfterADB                            (https://rdf.bg/cis2doc/index.html?topic=sdaiInsertNestedAggrAfterADB&lang=CS64)
 		///
 		///	The function creates an aggregate instance as a member of a list instance where the type of the aggregate to create is a SELECT TYPE and ambiguous.
 		///	The newly created aggregate is inserted into the list instance after the member referenced by the specified iterator.
 		///	Input ADB is expected to have type path.
 		///	The function sets the value of the ADB with the identifier of the newly created aggregate instance.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertNestedAggrAfterADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertNestedAggrAfterADB")]
 		public static extern Int32 x86_sdaiInsertNestedAggrAfterADB(Int32 iterator, Int32 selaggrInstance);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiInsertNestedAggrAfterADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertNestedAggrAfterADB")]
 		public static extern Int64 x64_sdaiInsertNestedAggrAfterADB(Int64 iterator, Int64 selaggrInstance);
 
 		public static Int64 sdaiInsertNestedAggrAfterADB(Int64 iterator, Int64 selaggrInstance)
@@ -7929,14 +7937,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiRemoveByIndex                                       (https://rdf.bg/cis2doc/CS64/sdaiRemoveByIndex.html)
+		///		sdaiRemoveByIndex                                       (https://rdf.bg/cis2doc/index.html?topic=sdaiRemoveByIndex&lang=CS64)
 		///
 		///	The function removes the member of the specified list referenced by the specified index.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiRemoveByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiRemoveByIndex")]
 		public static extern void x86_sdaiRemoveByIndex(Int32 aggregate, Int32 index);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiRemoveByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiRemoveByIndex")]
 		public static extern void x64_sdaiRemoveByIndex(Int64 aggregate, Int64 index);
 
 		public static void sdaiRemoveByIndex(Int64 aggregate, Int64 index)
@@ -7952,15 +7960,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiRemoveByIterator                                    (https://rdf.bg/cis2doc/CS64/sdaiRemoveByIterator.html)
+		///		sdaiRemoveByIterator                                    (https://rdf.bg/cis2doc/index.html?topic=sdaiRemoveByIterator&lang=CS64)
 		///
 		///	The function removes the current member of an aggregate instance, that is not an array, referenced by the specified iterator.
 		///	After executing the function, the iterator position set as if the sdaiNext function had been invoked before the member was removed.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiRemoveByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiRemoveByIterator")]
 		public static extern void x86_sdaiRemoveByIterator(Int32 iterator);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiRemoveByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiRemoveByIterator")]
 		public static extern void x64_sdaiRemoveByIterator(Int64 iterator);
 
 		public static void sdaiRemoveByIterator(Int64 iterator)
@@ -7976,7 +7984,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiRemove                                              (https://rdf.bg/cis2doc/CS64/sdaiRemove.html)
+		///		sdaiRemove                                              (https://rdf.bg/cis2doc/index.html?topic=sdaiRemove&lang=CS64)
 		///
 		///	The function removes one occurrence of the specified value from the specified unordered aggregate instance.
 		///
@@ -8047,10 +8055,10 @@ namespace RDF
 		///	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
 		///	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiRemove")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiRemove")]
 		public static extern void x86_sdaiRemove(Int32 aggregate, Int32 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiRemove")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiRemove")]
 		public static extern void x64_sdaiRemove(Int64 aggregate, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
 		public static void sdaiRemove(Int64 aggregate, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value)
@@ -8067,10 +8075,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiRemove")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiRemove")]
 		public static extern void x86_sdaiRemove(Int32 aggregate, Int32 valueType, ref Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiRemove")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiRemove")]
 		public static extern void x64_sdaiRemove(Int64 aggregate, Int64 valueType, ref Int64 value);
 
 		public static void sdaiRemove(Int64 aggregate, Int64 valueType, ref Int64 value)
@@ -8087,10 +8095,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiRemove")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiRemove")]
 		public static extern void x86_sdaiRemove(Int32 aggregate, Int32 valueType, Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiRemove")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiRemove")]
 		public static extern void x64_sdaiRemove(Int64 aggregate, Int64 valueType, Int64 value);
 
 		public static void sdaiRemove(Int64 aggregate, Int64 valueType, Int64 value)
@@ -8105,10 +8113,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiRemove")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiRemove")]
 		public static extern void x86_sdaiRemove(Int32 aggregate, Int32 valueType, ref double value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiRemove")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiRemove")]
 		public static extern void x64_sdaiRemove(Int64 aggregate, Int64 valueType, ref double value);
 
 		public static void sdaiRemove(Int64 aggregate, Int64 valueType, ref double value)
@@ -8125,10 +8133,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiRemove")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiRemove")]
 		public static extern void x86_sdaiRemove(Int32 aggregate, Int32 valueType, ref IntPtr value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiRemove")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiRemove")]
 		public static extern void x64_sdaiRemove(Int64 aggregate, Int64 valueType, ref IntPtr value);
 
 		public static void sdaiRemove(Int64 aggregate, Int64 valueType, ref IntPtr value)
@@ -8145,10 +8153,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiRemove")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiRemove")]
 		public static extern void x86_sdaiRemove(Int32 aggregate, Int32 valueType, byte[] value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiRemove")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiRemove")]
 		public static extern void x64_sdaiRemove(Int64 aggregate, Int64 valueType, byte[] value);
 
 		public static void sdaiRemove(Int64 aggregate, Int64 valueType, byte[] value)
@@ -8177,15 +8185,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiTestArrayByIndex                                    (https://rdf.bg/cis2doc/CS64/sdaiTestArrayByIndex.html)
+		///		sdaiTestArrayByIndex                                    (https://rdf.bg/cis2doc/index.html?topic=sdaiTestArrayByIndex&lang=CS64)
 		///
 		///	The function tests whether the member of the specified array referenced by the specified index position has a value.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiTestArrayByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiTestArrayByIndex")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_sdaiTestArrayByIndex(Int32 aggregate, Int32 index);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiTestArrayByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiTestArrayByIndex")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_sdaiTestArrayByIndex(Int64 aggregate, Int64 index);
 
@@ -8204,15 +8212,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiTestArrayByItr                                      (https://rdf.bg/cis2doc/CS64/sdaiTestArrayByItr.html)
+		///		sdaiTestArrayByItr                                      (https://rdf.bg/cis2doc/index.html?topic=sdaiTestArrayByItr&lang=CS64)
 		///
 		///	The function tests whether the member of the specified array referenced by the specified index position has a value.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiTestArrayByItr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiTestArrayByItr")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_sdaiTestArrayByItr(Int32 iterator);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiTestArrayByItr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiTestArrayByItr")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_sdaiTestArrayByItr(Int64 iterator);
 
@@ -8231,14 +8239,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiCreateInstance                                      (https://rdf.bg/cis2doc/CS64/sdaiCreateInstance.html)
+		///		sdaiCreateInstance                                      (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateInstance&lang=CS64)
 		///
 		///	This call creates an instance of the given entity.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateInstance")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateInstance")]
 		public static extern Int32 x86_sdaiCreateInstance(Int32 model, Int32 entity);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateInstance")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateInstance")]
 		public static extern Int64 x64_sdaiCreateInstance(Int64 model, Int64 entity);
 
 		public static Int64 sdaiCreateInstance(Int64 model, Int64 entity)
@@ -8255,7 +8263,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiCreateInstanceBN                                    (https://rdf.bg/cis2doc/CS64/sdaiCreateInstanceBN.html)
+		///		sdaiCreateInstanceBN                                    (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateInstanceBN&lang=CS64)
 		///
 		///	This call creates an instance of the given entity.
 		///
@@ -8268,10 +8276,10 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateInstanceBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateInstanceBN")]
 		public static extern Int32 x86_sdaiCreateInstanceBN(Int32 model, string entityName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateInstanceBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateInstanceBN")]
 		public static extern Int64 x64_sdaiCreateInstanceBN(Int64 model, string entityName);
 
 		public static Int64 sdaiCreateInstanceBN(Int64 model, string entityName)
@@ -8287,10 +8295,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateInstanceBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateInstanceBN")]
 		public static extern Int32 x86_sdaiCreateInstanceBN(Int32 model, byte[] entityName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateInstanceBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateInstanceBN")]
 		public static extern Int64 x64_sdaiCreateInstanceBN(Int64 model, byte[] entityName);
 
 		public static Int64 sdaiCreateInstanceBN(Int64 model, byte[] entityName)
@@ -8307,15 +8315,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiCreateComplexInstance                               (https://rdf.bg/cis2doc/CS64/sdaiCreateComplexInstance.html)
+		///		sdaiCreateComplexInstance                               (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateComplexInstance&lang=CS64)
 		///
 		///	This call creates a new application instance of the specified type, as determined by a constructed entity type
 		///	that is made up of the supplied simple entity types, in the specified SDAI model.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateComplexInstance")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateComplexInstance")]
 		public static extern Int32 x86_sdaiCreateComplexInstance(Int32 model, Int32 entityList);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateComplexInstance")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateComplexInstance")]
 		public static extern Int64 x64_sdaiCreateComplexInstance(Int64 model, Int64 entityList);
 
 		public static Int64 sdaiCreateComplexInstance(Int64 model, Int64 entityList)
@@ -8332,15 +8340,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiCreateComplexInstanceBN                             (https://rdf.bg/cis2doc/CS64/sdaiCreateComplexInstanceBN.html)
+		///		sdaiCreateComplexInstanceBN                             (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateComplexInstanceBN&lang=CS64)
 		///
 		///	This call creates a new application instance of the specified type, as determined by a constructed entity type
 		///	that is made up of the supplied simple entity types, in the specified SDAI model.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateComplexInstanceBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateComplexInstanceBN")]
 		public static extern Int32 x86_sdaiCreateComplexInstanceBN(Int32 model, Int32 nameNumber, out IntPtr nameVector);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateComplexInstanceBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateComplexInstanceBN")]
 		public static extern Int64 x64_sdaiCreateComplexInstanceBN(Int64 model, Int64 nameNumber, out IntPtr nameVector);
 
 		public static Int64 sdaiCreateComplexInstanceBN(Int64 model, Int64 nameNumber, out IntPtr nameVector)
@@ -8358,14 +8366,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiDeleteInstance                                      (https://rdf.bg/cis2doc/CS64/sdaiDeleteInstance.html)
+		///		sdaiDeleteInstance                                      (https://rdf.bg/cis2doc/index.html?topic=sdaiDeleteInstance&lang=CS64)
 		///
 		///	This call will delete an existing instance.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiDeleteInstance")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiDeleteInstance")]
 		public static extern void x86_sdaiDeleteInstance(Int32 instance);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiDeleteInstance")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiDeleteInstance")]
 		public static extern void x64_sdaiDeleteInstance(Int64 instance);
 
 		public static void sdaiDeleteInstance(Int64 instance)
@@ -8381,14 +8389,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiPutADBTypePath                                      (https://rdf.bg/cis2doc/CS64/sdaiPutADBTypePath.html)
+		///		sdaiPutADBTypePath                                      (https://rdf.bg/cis2doc/index.html?topic=sdaiPutADBTypePath&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutADBTypePath")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutADBTypePath")]
 		public static extern void x86_sdaiPutADBTypePath(Int32 ADB, Int32 pathCount, string path);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutADBTypePath")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutADBTypePath")]
 		public static extern void x64_sdaiPutADBTypePath(Int64 ADB, Int64 pathCount, string path);
 
 		public static void sdaiPutADBTypePath(Int64 ADB, Int64 pathCount, string path)
@@ -8403,10 +8411,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutADBTypePath")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutADBTypePath")]
 		public static extern void x86_sdaiPutADBTypePath(Int32 ADB, Int32 pathCount, byte[] path);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutADBTypePath")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutADBTypePath")]
 		public static extern void x64_sdaiPutADBTypePath(Int64 ADB, Int64 pathCount, byte[] path);
 
 		public static void sdaiPutADBTypePath(Int64 ADB, Int64 pathCount, byte[] path)
@@ -8422,7 +8430,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiPutAttr                                             (https://rdf.bg/cis2doc/CS64/sdaiPutAttr.html)
+		///		sdaiPutAttr                                             (https://rdf.bg/cis2doc/index.html?topic=sdaiPutAttr&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to put
 		///	Table 1 shows type of buffer the caller should provide depending on the valueType for sdaiPutAttr, and it works similarly for all put-functions.
@@ -8498,10 +8506,10 @@ namespace RDF
 		///	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
 		///	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttr")]
 		public static extern void x86_sdaiPutAttr(Int32 instance, Int32 attribute, Int32 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttr")]
 		public static extern void x64_sdaiPutAttr(Int64 instance, Int64 attribute, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
 		public static void sdaiPutAttr(Int64 instance, Int64 attribute, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value)
@@ -8518,10 +8526,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttr")]
 		public static extern void x86_sdaiPutAttr(Int32 instance, Int32 attribute, Int32 valueType, ref Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttr")]
 		public static extern void x64_sdaiPutAttr(Int64 instance, Int64 attribute, Int64 valueType, ref Int64 value);
 
 		public static void sdaiPutAttr(Int64 instance, Int64 attribute, Int64 valueType, ref Int64 value)
@@ -8538,10 +8546,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttr")]
 		public static extern void x86_sdaiPutAttr(Int32 instance, Int32 attribute, Int32 valueType, Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttr")]
 		public static extern void x64_sdaiPutAttr(Int64 instance, Int64 attribute, Int64 valueType, Int64 value);
 
 		public static void sdaiPutAttr(Int64 instance, Int64 attribute, Int64 valueType, Int64 value)
@@ -8556,10 +8564,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttr")]
 		public static extern void x86_sdaiPutAttr(Int32 instance, Int32 attribute, Int32 valueType, ref double value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttr")]
 		public static extern void x64_sdaiPutAttr(Int64 instance, Int64 attribute, Int64 valueType, ref double value);
 
 		public static void sdaiPutAttr(Int64 instance, Int64 attribute, Int64 valueType, ref double value)
@@ -8576,10 +8584,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttr")]
 		public static extern void x86_sdaiPutAttr(Int32 instance, Int32 attribute, Int32 valueType, ref IntPtr value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttr")]
 		public static extern void x64_sdaiPutAttr(Int64 instance, Int64 attribute, Int64 valueType, ref IntPtr value);
 
 		public static void sdaiPutAttr(Int64 instance, Int64 attribute, Int64 valueType, ref IntPtr value)
@@ -8596,10 +8604,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttr")]
 		public static extern void x86_sdaiPutAttr(Int32 instance, Int32 attribute, Int32 valueType, byte[] value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttr")]
 		public static extern void x64_sdaiPutAttr(Int64 instance, Int64 attribute, Int64 valueType, byte[] value);
 
 		public static void sdaiPutAttr(Int64 instance, Int64 attribute, Int64 valueType, byte[] value)
@@ -8628,7 +8636,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiPutAttrBN                                           (https://rdf.bg/cis2doc/CS64/sdaiPutAttrBN.html)
+		///		sdaiPutAttrBN                                           (https://rdf.bg/cis2doc/index.html?topic=sdaiPutAttrBN&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to put
 		///	Table 1 shows type of buffer the caller should provide depending on the valueType for sdaiPutAttrBN, and it works similarly for all put-functions.
@@ -8717,10 +8725,10 @@ namespace RDF
 		///				value
 		///			);
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void x86_sdaiPutAttrBN(Int32 instance, string attributeName, Int32 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void x64_sdaiPutAttrBN(Int64 instance, string attributeName, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
 		public static void sdaiPutAttrBN(Int64 instance, string attributeName, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value)
@@ -8737,10 +8745,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void x86_sdaiPutAttrBN(Int32 instance, string attributeName, Int32 valueType, ref Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void x64_sdaiPutAttrBN(Int64 instance, string attributeName, Int64 valueType, ref Int64 value);
 
 		public static void sdaiPutAttrBN(Int64 instance, string attributeName, Int64 valueType, ref Int64 value)
@@ -8757,10 +8765,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void x86_sdaiPutAttrBN(Int32 instance, string attributeName, Int32 valueType, Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void x64_sdaiPutAttrBN(Int64 instance, string attributeName, Int64 valueType, Int64 value);
 
 		public static void sdaiPutAttrBN(Int64 instance, string attributeName, Int64 valueType, Int64 value)
@@ -8775,10 +8783,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void x86_sdaiPutAttrBN(Int32 instance, string attributeName, Int32 valueType, ref double value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void x64_sdaiPutAttrBN(Int64 instance, string attributeName, Int64 valueType, ref double value);
 
 		public static void sdaiPutAttrBN(Int64 instance, string attributeName, Int64 valueType, ref double value)
@@ -8795,10 +8803,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void x86_sdaiPutAttrBN(Int32 instance, string attributeName, Int32 valueType, ref IntPtr value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void x64_sdaiPutAttrBN(Int64 instance, string attributeName, Int64 valueType, ref IntPtr value);
 
 		public static void sdaiPutAttrBN(Int64 instance, string attributeName, Int64 valueType, ref IntPtr value)
@@ -8815,10 +8823,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void x86_sdaiPutAttrBN(Int32 instance, string attributeName, Int32 valueType, byte[] value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void x64_sdaiPutAttrBN(Int64 instance, string attributeName, Int64 valueType, byte[] value);
 
 		public static void sdaiPutAttrBN(Int64 instance, string attributeName, Int64 valueType, byte[] value)
@@ -8833,10 +8841,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void x86_sdaiPutAttrBN(Int32 instance, byte[] attributeName, Int32 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void x64_sdaiPutAttrBN(Int64 instance, byte[] attributeName, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
 		public static void sdaiPutAttrBN(Int64 instance, byte[] attributeName, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value)
@@ -8853,10 +8861,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void x86_sdaiPutAttrBN(Int32 instance, byte[] attributeName, Int32 valueType, ref Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void x64_sdaiPutAttrBN(Int64 instance, byte[] attributeName, Int64 valueType, ref Int64 value);
 
 		public static void sdaiPutAttrBN(Int64 instance, byte[] attributeName, Int64 valueType, ref Int64 value)
@@ -8873,10 +8881,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void x86_sdaiPutAttrBN(Int32 instance, byte[] attributeName, Int32 valueType, Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void x64_sdaiPutAttrBN(Int64 instance, byte[] attributeName, Int64 valueType, Int64 value);
 
 		public static void sdaiPutAttrBN(Int64 instance, byte[] attributeName, Int64 valueType, Int64 value)
@@ -8891,10 +8899,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void x86_sdaiPutAttrBN(Int32 instance, byte[] attributeName, Int32 valueType, ref double value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void x64_sdaiPutAttrBN(Int64 instance, byte[] attributeName, Int64 valueType, ref double value);
 
 		public static void sdaiPutAttrBN(Int64 instance, byte[] attributeName, Int64 valueType, ref double value)
@@ -8911,10 +8919,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void x86_sdaiPutAttrBN(Int32 instance, byte[] attributeName, Int32 valueType, ref IntPtr value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void x64_sdaiPutAttrBN(Int64 instance, byte[] attributeName, Int64 valueType, ref IntPtr value);
 
 		public static void sdaiPutAttrBN(Int64 instance, byte[] attributeName, Int64 valueType, ref IntPtr value)
@@ -8931,10 +8939,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void x86_sdaiPutAttrBN(Int32 instance, byte[] attributeName, Int32 valueType, byte[] value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void x64_sdaiPutAttrBN(Int64 instance, byte[] attributeName, Int64 valueType, byte[] value);
 
 		public static void sdaiPutAttrBN(Int64 instance, byte[] attributeName, Int64 valueType, byte[] value)
@@ -8963,14 +8971,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiUnsetAttr                                           (https://rdf.bg/cis2doc/CS64/sdaiUnsetAttr.html)
+		///		sdaiUnsetAttr                                           (https://rdf.bg/cis2doc/index.html?topic=sdaiUnsetAttr&lang=CS64)
 		///
 		///	This call removes all data from a specific attribute for the given instance.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiUnsetAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiUnsetAttr")]
 		public static extern void x86_sdaiUnsetAttr(Int32 instance, Int32 attribute);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiUnsetAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiUnsetAttr")]
 		public static extern void x64_sdaiUnsetAttr(Int64 instance, Int64 attribute);
 
 		public static void sdaiUnsetAttr(Int64 instance, Int64 attribute)
@@ -8986,7 +8994,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiUnsetAttrBN                                         (https://rdf.bg/cis2doc/CS64/sdaiUnsetAttrBN.html)
+		///		sdaiUnsetAttrBN                                         (https://rdf.bg/cis2doc/index.html?topic=sdaiUnsetAttrBN&lang=CS64)
 		///
 		///	This call removes all data from a specific attribute for the given instance.
 		///
@@ -9001,10 +9009,10 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiUnsetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiUnsetAttrBN")]
 		public static extern void x86_sdaiUnsetAttrBN(Int32 instance, string attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiUnsetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiUnsetAttrBN")]
 		public static extern void x64_sdaiUnsetAttrBN(Int64 instance, string attributeName);
 
 		public static void sdaiUnsetAttrBN(Int64 instance, string attributeName)
@@ -9019,10 +9027,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiUnsetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiUnsetAttrBN")]
 		public static extern void x86_sdaiUnsetAttrBN(Int32 instance, byte[] attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiUnsetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiUnsetAttrBN")]
 		public static extern void x64_sdaiUnsetAttrBN(Int64 instance, byte[] attributeName);
 
 		public static void sdaiUnsetAttrBN(Int64 instance, byte[] attributeName)
@@ -9038,14 +9046,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiSetComment                                          (https://rdf.bg/cis2doc/CS64/engiSetComment.html)
+		///		engiSetComment                                          (https://rdf.bg/cis2doc/index.html?topic=engiSetComment&lang=CS64)
 		///
 		///	This call can be used to add a comment to an instance when exporting the content. The comment is available in the exported/saved IFC file.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiSetComment")]
+		[DllImport(libcis2engine, EntryPoint = "engiSetComment")]
 		public static extern void x86_engiSetComment(Int32 instance, string comment);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiSetComment")]
+		[DllImport(libcis2engine, EntryPoint = "engiSetComment")]
 		public static extern void x64_engiSetComment(Int64 instance, string comment);
 
 		public static void engiSetComment(Int64 instance, string comment)
@@ -9060,10 +9068,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiSetComment")]
+		[DllImport(libcis2engine, EntryPoint = "engiSetComment")]
 		public static extern void x86_engiSetComment(Int32 instance, byte[] comment);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiSetComment")]
+		[DllImport(libcis2engine, EntryPoint = "engiSetComment")]
 		public static extern void x64_engiSetComment(Int64 instance, byte[] comment);
 
 		public static void engiSetComment(Int64 instance, byte[] comment)
@@ -9079,14 +9087,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetInstanceLocalId                                  (https://rdf.bg/cis2doc/CS64/engiGetInstanceLocalId.html)
+		///		engiGetInstanceLocalId                                  (https://rdf.bg/cis2doc/index.html?topic=engiGetInstanceLocalId&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetInstanceLocalId")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetInstanceLocalId")]
 		public static extern Int64 x86_engiGetInstanceLocalId(Int32 instance);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetInstanceLocalId")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetInstanceLocalId")]
 		public static extern Int64 x64_engiGetInstanceLocalId(Int64 instance);
 
 		public static Int64 engiGetInstanceLocalId(Int64 instance)
@@ -9103,14 +9111,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiTestAttr                                            (https://rdf.bg/cis2doc/CS64/sdaiTestAttr.html)
+		///		sdaiTestAttr                                            (https://rdf.bg/cis2doc/index.html?topic=sdaiTestAttr&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiTestAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiTestAttr")]
 		public static extern Int32 x86_sdaiTestAttr(Int32 instance, Int32 attribute);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiTestAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiTestAttr")]
 		public static extern Int64 x64_sdaiTestAttr(Int64 instance, Int64 attribute);
 
 		public static Int64 sdaiTestAttr(Int64 instance, Int64 attribute)
@@ -9127,7 +9135,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiTestAttrBN                                          (https://rdf.bg/cis2doc/CS64/sdaiTestAttrBN.html)
+		///		sdaiTestAttrBN                                          (https://rdf.bg/cis2doc/index.html?topic=sdaiTestAttrBN&lang=CS64)
 		///
 		///	Technically it will transform into the following call
 		///		sdaiGetAttrDefinition(
@@ -9137,10 +9145,10 @@ namespace RDF
 		///				attributeName
 		///			);
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiTestAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiTestAttrBN")]
 		public static extern Int32 x86_sdaiTestAttrBN(Int32 instance, string attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiTestAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiTestAttrBN")]
 		public static extern Int64 x64_sdaiTestAttrBN(Int64 instance, string attributeName);
 
 		public static Int64 sdaiTestAttrBN(Int64 instance, string attributeName)
@@ -9156,10 +9164,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiTestAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiTestAttrBN")]
 		public static extern Int32 x86_sdaiTestAttrBN(Int32 instance, byte[] attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiTestAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiTestAttrBN")]
 		public static extern Int64 x64_sdaiTestAttrBN(Int64 instance, byte[] attributeName);
 
 		public static Int64 sdaiTestAttrBN(Int64 instance, byte[] attributeName)
@@ -9176,14 +9184,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiCreateInstanceEI                                    (https://rdf.bg/cis2doc/CS64/sdaiCreateInstanceEI.html)
+		///		sdaiCreateInstanceEI                                    (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateInstanceEI&lang=CS64)
 		///
 		///	This call creates an instance at a specific given express ID, the instance is only created if the express ID was not used yet.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateInstanceEI")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateInstanceEI")]
 		public static extern Int32 x86_sdaiCreateInstanceEI(Int32 model, Int32 entity, Int64 expressID);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateInstanceEI")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateInstanceEI")]
 		public static extern Int64 x64_sdaiCreateInstanceEI(Int64 model, Int64 entity, Int64 expressID);
 
 		public static Int64 sdaiCreateInstanceEI(Int64 model, Int64 entity, Int64 expressID)
@@ -9200,14 +9208,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiCreateInstanceBNEI                                  (https://rdf.bg/cis2doc/CS64/sdaiCreateInstanceBNEI.html)
+		///		sdaiCreateInstanceBNEI                                  (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateInstanceBNEI&lang=CS64)
 		///
 		///	This call creates an instance at a specific given express ID, the instance is only created if the express ID was not used yet.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateInstanceBNEI")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateInstanceBNEI")]
 		public static extern Int32 x86_sdaiCreateInstanceBNEI(Int32 model, string entityName, Int64 expressID);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateInstanceBNEI")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateInstanceBNEI")]
 		public static extern Int64 x64_sdaiCreateInstanceBNEI(Int64 model, string entityName, Int64 expressID);
 
 		public static Int64 sdaiCreateInstanceBNEI(Int64 model, string entityName, Int64 expressID)
@@ -9223,10 +9231,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateInstanceBNEI")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateInstanceBNEI")]
 		public static extern Int32 x86_sdaiCreateInstanceBNEI(Int32 model, byte[] entityName, Int64 expressID);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateInstanceBNEI")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateInstanceBNEI")]
 		public static extern Int64 x64_sdaiCreateInstanceBNEI(Int64 model, byte[] entityName, Int64 expressID);
 
 		public static Int64 sdaiCreateInstanceBNEI(Int64 model, byte[] entityName, Int64 expressID)
@@ -9243,16 +9251,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiCreateIterator                                      (https://rdf.bg/cis2doc/CS64/sdaiCreateIterator.html)
+		///		sdaiCreateIterator                                      (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateIterator&lang=CS64)
 		///
 		///	This function creates an iterator associated with the specified aggregate instance.
 		///	The iterator is positioned as if the sdaiBeginning function had been executed such that so that no
 		///	member of the aggregate is referenced as the current member.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateIterator")]
 		public static extern Int32 x86_sdaiCreateIterator(Int32 aggregate);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiCreateIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateIterator")]
 		public static extern Int64 x64_sdaiCreateIterator(Int64 aggregate);
 
 		public static Int64 sdaiCreateIterator(Int64 aggregate)
@@ -9269,14 +9277,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiDeleteIterator                                      (https://rdf.bg/cis2doc/CS64/sdaiDeleteIterator.html)
+		///		sdaiDeleteIterator                                      (https://rdf.bg/cis2doc/index.html?topic=sdaiDeleteIterator&lang=CS64)
 		///
 		///	This function deletes the specified iterator.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiDeleteIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiDeleteIterator")]
 		public static extern void x86_sdaiDeleteIterator(Int32 iterator);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiDeleteIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiDeleteIterator")]
 		public static extern void x64_sdaiDeleteIterator(Int64 iterator);
 
 		public static void sdaiDeleteIterator(Int64 iterator)
@@ -9292,14 +9300,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiBeginning                                           (https://rdf.bg/cis2doc/CS64/sdaiBeginning.html)
+		///		sdaiBeginning                                           (https://rdf.bg/cis2doc/index.html?topic=sdaiBeginning&lang=CS64)
 		///
 		///	The function positions the iterator at the beginning of its associated aggregate instance such that there is no current member.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiBeginning")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiBeginning")]
 		public static extern void x86_sdaiBeginning(Int32 iterator);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiBeginning")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiBeginning")]
 		public static extern void x64_sdaiBeginning(Int64 iterator);
 
 		public static void sdaiBeginning(Int64 iterator)
@@ -9315,15 +9323,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiNext                                                (https://rdf.bg/cis2doc/CS64/sdaiNext.html)
+		///		sdaiNext                                                (https://rdf.bg/cis2doc/index.html?topic=sdaiNext&lang=CS64)
 		///
 		///	This function positions the iterator to the succeeding member of the associated aggregate instance.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiNext")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiNext")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_sdaiNext(Int32 iterator);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiNext")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiNext")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_sdaiNext(Int64 iterator);
 
@@ -9342,7 +9350,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiPrevious                                            (https://rdf.bg/cis2doc/CS64/sdaiPrevious.html)
+		///		sdaiPrevious                                            (https://rdf.bg/cis2doc/index.html?topic=sdaiPrevious&lang=CS64)
 		///
 		///	This function positions the specified iterator so that the preceding member of its subject
 		///	ordered aggregate instance shall become the current member.
@@ -9350,10 +9358,10 @@ namespace RDF
 		///	If the iterator is at the beginning of the aggregate no repositioning occur.
 		///	If the iterator references the first member of the aggregate, the iterator is set at the beginning so there is no current member.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPrevious")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPrevious")]
 		public static extern Int32 x86_sdaiPrevious(Int32 iterator);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPrevious")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPrevious")]
 		public static extern Int64 x64_sdaiPrevious(Int64 iterator);
 
 		public static Int64 sdaiPrevious(Int64 iterator)
@@ -9370,14 +9378,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiEnd                                                 (https://rdf.bg/cis2doc/CS64/sdaiEnd.html)
+		///		sdaiEnd                                                 (https://rdf.bg/cis2doc/index.html?topic=sdaiEnd&lang=CS64)
 		///
 		///	This function positions the specified iterator at the end of the ordered aggregate instance members such that there is no current member.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiEnd")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiEnd")]
 		public static extern void x86_sdaiEnd(Int32 iterator);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiEnd")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiEnd")]
 		public static extern void x64_sdaiEnd(Int64 iterator);
 
 		public static void sdaiEnd(Int64 iterator)
@@ -9393,7 +9401,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiIsMember                                            (https://rdf.bg/cis2doc/CS64/sdaiIsMember.html)
+		///		sdaiIsMember                                            (https://rdf.bg/cis2doc/index.html?topic=sdaiIsMember&lang=CS64)
 		///
 		///	The function determines whether the specified primitive or instance value is contained
 		///	in the aggregate. In the case of aggregate members represented by ADBs, both the data value and data
@@ -9466,11 +9474,11 @@ namespace RDF
 		///	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
 		///	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiIsMember")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsMember")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_sdaiIsMember(Int32 aggregate, Int32 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiIsMember")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsMember")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_sdaiIsMember(Int64 aggregate, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
@@ -9490,11 +9498,11 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiIsMember")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsMember")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_sdaiIsMember(Int32 aggregate, Int32 valueType, ref Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiIsMember")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsMember")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_sdaiIsMember(Int64 aggregate, Int64 valueType, ref Int64 value);
 
@@ -9514,11 +9522,11 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiIsMember")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsMember")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_sdaiIsMember(Int32 aggregate, Int32 valueType, Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiIsMember")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsMember")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_sdaiIsMember(Int64 aggregate, Int64 valueType, Int64 value);
 
@@ -9536,11 +9544,11 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiIsMember")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsMember")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_sdaiIsMember(Int32 aggregate, Int32 valueType, ref double value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiIsMember")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsMember")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_sdaiIsMember(Int64 aggregate, Int64 valueType, ref double value);
 
@@ -9560,11 +9568,11 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiIsMember")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsMember")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_sdaiIsMember(Int32 aggregate, Int32 valueType, ref IntPtr value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiIsMember")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsMember")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_sdaiIsMember(Int64 aggregate, Int64 valueType, ref IntPtr value);
 
@@ -9584,11 +9592,11 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiIsMember")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsMember")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_sdaiIsMember(Int32 aggregate, Int32 valueType, byte[] value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiIsMember")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsMember")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_sdaiIsMember(Int64 aggregate, Int64 valueType, byte[] value);
 
@@ -9622,15 +9630,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetAggrElementBoundByItr                            (https://rdf.bg/cis2doc/CS64/sdaiGetAggrElementBoundByItr.html)
+		///		sdaiGetAggrElementBoundByItr                            (https://rdf.bg/cis2doc/index.html?topic=sdaiGetAggrElementBoundByItr&lang=CS64)
 		///
 		///	The function returns the current value of the real precision, the string width, or the binary width
 		///	for the current member referenced by the specified iterator.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAggrElementBoundByItr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrElementBoundByItr")]
 		public static extern Int32 x86_sdaiGetAggrElementBoundByItr(Int32 iterator);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAggrElementBoundByItr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrElementBoundByItr")]
 		public static extern Int64 x64_sdaiGetAggrElementBoundByItr(Int64 iterator);
 
 		public static Int64 sdaiGetAggrElementBoundByItr(Int64 iterator)
@@ -9647,15 +9655,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetAggrElementBoundByIndex                          (https://rdf.bg/cis2doc/CS64/sdaiGetAggrElementBoundByIndex.html)
+		///		sdaiGetAggrElementBoundByIndex                          (https://rdf.bg/cis2doc/index.html?topic=sdaiGetAggrElementBoundByIndex&lang=CS64)
 		///
 		///	The function returns the current value of the real precision, the string width, or the binary width 
 		///	of the aggregate element at the specified index position in the specified ordered aggregate instance.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAggrElementBoundByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrElementBoundByIndex")]
 		public static extern Int32 x86_sdaiGetAggrElementBoundByIndex(Int32 aggregate, Int32 index);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAggrElementBoundByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrElementBoundByIndex")]
 		public static extern Int64 x64_sdaiGetAggrElementBoundByIndex(Int64 aggregate, Int64 index);
 
 		public static Int64 sdaiGetAggrElementBoundByIndex(Int64 aggregate, Int64 index)
@@ -9672,14 +9680,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetLowerBound                                       (https://rdf.bg/cis2doc/CS64/sdaiGetLowerBound.html)
+		///		sdaiGetLowerBound                                       (https://rdf.bg/cis2doc/index.html?topic=sdaiGetLowerBound&lang=CS64)
 		///
 		///	The function returns the current value of the lower bound, or index, of the specified aggregate instance.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetLowerBound")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetLowerBound")]
 		public static extern Int32 x86_sdaiGetLowerBound(Int32 aggregate);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetLowerBound")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetLowerBound")]
 		public static extern Int64 x64_sdaiGetLowerBound(Int64 aggregate);
 
 		public static Int64 sdaiGetLowerBound(Int64 aggregate)
@@ -9696,14 +9704,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetUpperBound                                       (https://rdf.bg/cis2doc/CS64/sdaiGetUpperBound.html)
+		///		sdaiGetUpperBound                                       (https://rdf.bg/cis2doc/index.html?topic=sdaiGetUpperBound&lang=CS64)
 		///
 		///	The function returns the current value of the upper bound, or index, of the specified aggregate instance.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetUpperBound")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetUpperBound")]
 		public static extern Int32 x86_sdaiGetUpperBound(Int32 aggregate);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetUpperBound")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetUpperBound")]
 		public static extern Int64 x64_sdaiGetUpperBound(Int64 aggregate);
 
 		public static Int64 sdaiGetUpperBound(Int64 aggregate)
@@ -9720,14 +9728,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetLowerIndex                                       (https://rdf.bg/cis2doc/CS64/sdaiGetLowerIndex.html)
+		///		sdaiGetLowerIndex                                       (https://rdf.bg/cis2doc/index.html?topic=sdaiGetLowerIndex&lang=CS64)
 		///
 		///	The function returns the value of the lower index of the specified array instance when it was created.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetLowerIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetLowerIndex")]
 		public static extern Int32 x86_sdaiGetLowerIndex(Int32 aggregate);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetLowerIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetLowerIndex")]
 		public static extern Int64 x64_sdaiGetLowerIndex(Int64 aggregate);
 
 		public static Int64 sdaiGetLowerIndex(Int64 aggregate)
@@ -9744,14 +9752,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetUpperIndex                                       (https://rdf.bg/cis2doc/CS64/sdaiGetUpperIndex.html)
+		///		sdaiGetUpperIndex                                       (https://rdf.bg/cis2doc/index.html?topic=sdaiGetUpperIndex&lang=CS64)
 		///
 		///	The function returns the value of the upper index of the specified array instance when it was created.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetUpperIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetUpperIndex")]
 		public static extern Int32 x86_sdaiGetUpperIndex(Int32 aggregate);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetUpperIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetUpperIndex")]
 		public static extern Int64 x64_sdaiGetUpperIndex(Int64 aggregate);
 
 		public static Int64 sdaiGetUpperIndex(Int64 aggregate)
@@ -9768,15 +9776,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiUnsetArrayByIndex                                   (https://rdf.bg/cis2doc/CS64/sdaiUnsetArrayByIndex.html)
+		///		sdaiUnsetArrayByIndex                                   (https://rdf.bg/cis2doc/index.html?topic=sdaiUnsetArrayByIndex&lang=CS64)
 		///
 		///	The function restores the unset (not assigned a value) status of the member
 		///	of the specified array at the specified index position.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiUnsetArrayByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiUnsetArrayByIndex")]
 		public static extern void x86_sdaiUnsetArrayByIndex(Int32 array, Int32 index);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiUnsetArrayByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiUnsetArrayByIndex")]
 		public static extern void x64_sdaiUnsetArrayByIndex(Int64 array, Int64 index);
 
 		public static void sdaiUnsetArrayByIndex(Int64 array, Int64 index)
@@ -9792,15 +9800,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiUnsetArrayByItr                                     (https://rdf.bg/cis2doc/CS64/sdaiUnsetArrayByItr.html)
+		///		sdaiUnsetArrayByItr                                     (https://rdf.bg/cis2doc/index.html?topic=sdaiUnsetArrayByItr&lang=CS64)
 		///
 		///	The function restores the unset (not assigned a value) status of a member at the
 		///	position identified by the iterator in the array associated with the iterator.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiUnsetArrayByItr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiUnsetArrayByItr")]
 		public static extern void x86_sdaiUnsetArrayByItr(Int32 iterator);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiUnsetArrayByItr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiUnsetArrayByItr")]
 		public static extern void x64_sdaiUnsetArrayByItr(Int64 iterator);
 
 		public static void sdaiUnsetArrayByItr(Int64 iterator)
@@ -9816,15 +9824,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiReindexArray                                        (https://rdf.bg/cis2doc/CS64/sdaiReindexArray.html)
+		///		sdaiReindexArray                                        (https://rdf.bg/cis2doc/index.html?topic=sdaiReindexArray&lang=CS64)
 		///
 		///	The function resizes the specified array instance setting the lower, or upper index,
 		///	or both, based upon the current population of the application schema.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiReindexArray")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiReindexArray")]
 		public static extern void x86_sdaiReindexArray(Int32 array);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiReindexArray")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiReindexArray")]
 		public static extern void x64_sdaiReindexArray(Int64 array);
 
 		public static void sdaiReindexArray(Int64 array)
@@ -9840,15 +9848,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiResetArrayIndex                                     (https://rdf.bg/cis2doc/CS64/sdaiResetArrayIndex.html)
+		///		sdaiResetArrayIndex                                     (https://rdf.bg/cis2doc/index.html?topic=sdaiResetArrayIndex&lang=CS64)
 		///
 		///	The function shall resizes the specified array instance setting the lower and upper
 		///	index with the specified values.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiResetArrayIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiResetArrayIndex")]
 		public static extern void x86_sdaiResetArrayIndex(Int32 array, Int32 lower, Int32 upper);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiResetArrayIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiResetArrayIndex")]
 		public static extern void x64_sdaiResetArrayIndex(Int64 array, Int64 lower, Int64 upper);
 
 		public static void sdaiResetArrayIndex(Int64 array, Int64 lower, Int64 upper)
@@ -9864,16 +9872,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiEnableDerivedAttributes                             (https://rdf.bg/cis2doc/CS64/engiEnableDerivedAttributes.html)
+		///		engiEnableDerivedAttributes                             (https://rdf.bg/cis2doc/index.html?topic=engiEnableDerivedAttributes&lang=CS64)
 		///
 		///	The function enables calculation of derived attributes for sdaiGetAttr(BN) and other get value functions and dynamic aggregation indexes.
 		///	Returns success flag.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiEnableDerivedAttributes")]
+		[DllImport(libcis2engine, EntryPoint = "engiEnableDerivedAttributes")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_engiEnableDerivedAttributes(Int32 model, [param: MarshalAs(UnmanagedType.U1)] bool enable);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiEnableDerivedAttributes")]
+		[DllImport(libcis2engine, EntryPoint = "engiEnableDerivedAttributes")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_engiEnableDerivedAttributes(Int64 model, [param: MarshalAs(UnmanagedType.U1)] bool enable);
 
@@ -9892,14 +9900,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiEvaluateAllDerivedAttributes                        (https://rdf.bg/cis2doc/CS64/engiEvaluateAllDerivedAttributes.html)
+		///		engiEvaluateAllDerivedAttributes                        (https://rdf.bg/cis2doc/index.html?topic=engiEvaluateAllDerivedAttributes&lang=CS64)
 		///
 		///	The function evaluates and replaces all * with values, optionally can handle $ values as derived attributes.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiEvaluateAllDerivedAttributes")]
+		[DllImport(libcis2engine, EntryPoint = "engiEvaluateAllDerivedAttributes")]
 		public static extern void x86_engiEvaluateAllDerivedAttributes(Int32 model, [param: MarshalAs(UnmanagedType.U1)] bool includeNullValues);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiEvaluateAllDerivedAttributes")]
+		[DllImport(libcis2engine, EntryPoint = "engiEvaluateAllDerivedAttributes")]
 		public static extern void x64_engiEvaluateAllDerivedAttributes(Int64 model, [param: MarshalAs(UnmanagedType.U1)] bool includeNullValues);
 
 		public static void engiEvaluateAllDerivedAttributes(Int64 model, [param: MarshalAs(UnmanagedType.U1)] bool includeNullValues)
@@ -9915,16 +9923,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiIsComplexEntity                                     (https://rdf.bg/cis2doc/CS64/engiIsComplexEntity.html)
+		///		engiIsComplexEntity                                     (https://rdf.bg/cis2doc/index.html?topic=engiIsComplexEntity&lang=CS64)
 		///
 		///	The function checks if instances of the specified entity are complex instances.
 		///	You can use engiGetEntityParentEx to list components.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiIsComplexEntity")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsComplexEntity")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_engiIsComplexEntity(Int32 entity);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiIsComplexEntity")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsComplexEntity")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_engiIsComplexEntity(Int64 entity);
 
@@ -9943,7 +9951,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		setSegmentation                                         (https://rdf.bg/cis2doc/CS64/setSegmentation.html)
+		///		setSegmentation                                         (https://rdf.bg/cis2doc/index.html?topic=setSegmentation&lang=CS64)
 		///
 		///	This call sets the segmentation for any curved part of an object in case it is defined by a circle, ellipse, nurbs etc.
 		///
@@ -9954,10 +9962,10 @@ namespace RDF
 		///	For example a slightly curved wall with large size will get much more precise segmentation as the segmentLength
 		///	will force the segmentation for the wall to increase.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "setSegmentation")]
+		[DllImport(libcis2engine, EntryPoint = "setSegmentation")]
 		public static extern void x86_setSegmentation(Int32 model, Int32 segmentationParts, double segmentationLength);
 
-		[DllImport(cis2enginedll, EntryPoint = "setSegmentation")]
+		[DllImport(libcis2engine, EntryPoint = "setSegmentation")]
 		public static extern void x64_setSegmentation(Int64 model, Int64 segmentationParts, double segmentationLength);
 
 		public static void setSegmentation(Int64 model, Int64 segmentationParts, double segmentationLength)
@@ -9973,7 +9981,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		getSegmentation                                         (https://rdf.bg/cis2doc/CS64/getSegmentation.html)
+		///		getSegmentation                                         (https://rdf.bg/cis2doc/index.html?topic=getSegmentation&lang=CS64)
 		///
 		///	This returns the set values for segmentationParts and segmentationLength. Both attributes are optional.
 		///	The values can be changed through the API call setSegmentation().
@@ -9981,10 +9989,10 @@ namespace RDF
 		///		segmentationParts  = 36
 		///		segmentationLength = 0.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "getSegmentation")]
+		[DllImport(libcis2engine, EntryPoint = "getSegmentation")]
 		public static extern void x86_getSegmentation(Int32 model, out Int32 segmentationParts, out double segmentationLength);
 
-		[DllImport(cis2enginedll, EntryPoint = "getSegmentation")]
+		[DllImport(libcis2engine, EntryPoint = "getSegmentation")]
 		public static extern void x64_getSegmentation(Int64 model, out Int64 segmentationParts, out double segmentationLength);
 
 		public static void getSegmentation(Int64 model, out Int64 segmentationParts, out double segmentationLength)
@@ -10002,14 +10010,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		setEpsilon                                              (https://rdf.bg/cis2doc/CS64/setEpsilon.html)
+		///		setEpsilon                                              (https://rdf.bg/cis2doc/index.html?topic=setEpsilon&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "setEpsilon")]
+		[DllImport(libcis2engine, EntryPoint = "setEpsilon")]
 		public static extern void x86_setEpsilon(Int32 model, Int32 mask, double absoluteEpsilon, double relativeEpsilon);
 
-		[DllImport(cis2enginedll, EntryPoint = "setEpsilon")]
+		[DllImport(libcis2engine, EntryPoint = "setEpsilon")]
 		public static extern void x64_setEpsilon(Int64 model, Int64 mask, double absoluteEpsilon, double relativeEpsilon);
 
 		public static void setEpsilon(Int64 model, Int64 mask, double absoluteEpsilon, double relativeEpsilon)
@@ -10025,14 +10033,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		getEpsilon                                              (https://rdf.bg/cis2doc/CS64/getEpsilon.html)
+		///		getEpsilon                                              (https://rdf.bg/cis2doc/index.html?topic=getEpsilon&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "getEpsilon")]
+		[DllImport(libcis2engine, EntryPoint = "getEpsilon")]
 		public static extern Int32 x86_getEpsilon(Int32 model, Int32 mask, out double absoluteEpsilon, out double relativeEpsilon);
 
-		[DllImport(cis2enginedll, EntryPoint = "getEpsilon")]
+		[DllImport(libcis2engine, EntryPoint = "getEpsilon")]
 		public static extern Int64 x64_getEpsilon(Int64 model, Int64 mask, out double absoluteEpsilon, out double relativeEpsilon);
 
 		public static Int64 getEpsilon(Int64 model, Int64 mask, out double absoluteEpsilon, out double relativeEpsilon)
@@ -10055,7 +10063,7 @@ namespace RDF
 		//
 
 		/// <summary>
-		///		circleSegments                                          (https://rdf.bg/cis2doc/CS64/circleSegments.html)
+		///		circleSegments                                          (https://rdf.bg/cis2doc/index.html?topic=circleSegments&lang=CS64)
 		///
 		///	Please use the setSegmentation call, note it is now a call that is model dependent.
 		///
@@ -10064,10 +10072,10 @@ namespace RDF
 		///		getSegmentation(model, nullptr, &segmentationLength);
 		///		setSegmentation(model, circles, segmentationLength);
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "circleSegments")]
+		[DllImport(libcis2engine, EntryPoint = "circleSegments")]
 		public static extern void x86_circleSegments(Int32 circles, Int32 smallCircles);
 
-		[DllImport(cis2enginedll, EntryPoint = "circleSegments")]
+		[DllImport(libcis2engine, EntryPoint = "circleSegments")]
 		public static extern void x64_circleSegments(Int64 circles, Int64 smallCircles);
 
 		public static void circleSegments(Int64 circles, Int64 smallCircles)
@@ -10083,7 +10091,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		setMaximumSegmentationLength                            (https://rdf.bg/cis2doc/CS64/setMaximumSegmentationLength.html)
+		///		setMaximumSegmentationLength                            (https://rdf.bg/cis2doc/index.html?topic=setMaximumSegmentationLength&lang=CS64)
 		///
 		///	Please use setSegmentation call
 		///
@@ -10092,10 +10100,10 @@ namespace RDF
 		///		getSegmentation(model, &segmentationParts, nullptr);
 		///		setSegmentation(model, segmentationParts, length);
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "setMaximumSegmentationLength")]
+		[DllImport(libcis2engine, EntryPoint = "setMaximumSegmentationLength")]
 		public static extern void x86_setMaximumSegmentationLength(Int32 model, double length);
 
-		[DllImport(cis2enginedll, EntryPoint = "setMaximumSegmentationLength")]
+		[DllImport(libcis2engine, EntryPoint = "setMaximumSegmentationLength")]
 		public static extern void x64_setMaximumSegmentationLength(Int64 model, double length);
 
 		public static void setMaximumSegmentationLength(Int64 model, double length)
@@ -10111,7 +10119,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		getProjectUnitConversionFactor                          (https://rdf.bg/cis2doc/CS64/getProjectUnitConversionFactor.html)
+		///		getProjectUnitConversionFactor                          (https://rdf.bg/cis2doc/index.html?topic=getProjectUnitConversionFactor&lang=CS64)
 		///
 		///	This function will return the conversion factor compared to the base SI unit.
 		///
@@ -10121,10 +10129,10 @@ namespace RDF
 		///
 		///	Optional arguments unitPrefix (for example "MILLI"), unitName (if defined) and SIUnitName (for example "METRE") can be requested.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "getProjectUnitConversionFactor")]
+		[DllImport(libcis2engine, EntryPoint = "getProjectUnitConversionFactor")]
 		public static extern double x86_getProjectUnitConversionFactor(Int32 model, string unitType, out IntPtr unitPrefix, out IntPtr unitName, out IntPtr SIUnitName);
 
-		[DllImport(cis2enginedll, EntryPoint = "getProjectUnitConversionFactor")]
+		[DllImport(libcis2engine, EntryPoint = "getProjectUnitConversionFactor")]
 		public static extern double x64_getProjectUnitConversionFactor(Int64 model, string unitType, out IntPtr unitPrefix, out IntPtr unitName, out IntPtr SIUnitName);
 
 		public static double getProjectUnitConversionFactor(Int64 model, string unitType, out IntPtr unitPrefix, out IntPtr unitName, out IntPtr SIUnitName)
@@ -10143,10 +10151,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "getProjectUnitConversionFactor")]
+		[DllImport(libcis2engine, EntryPoint = "getProjectUnitConversionFactor")]
 		public static extern double x86_getProjectUnitConversionFactor(Int32 model, byte[] unitType, out IntPtr unitPrefix, out IntPtr unitName, out IntPtr SIUnitName);
 
-		[DllImport(cis2enginedll, EntryPoint = "getProjectUnitConversionFactor")]
+		[DllImport(libcis2engine, EntryPoint = "getProjectUnitConversionFactor")]
 		public static extern double x64_getProjectUnitConversionFactor(Int64 model, byte[] unitType, out IntPtr unitPrefix, out IntPtr unitName, out IntPtr SIUnitName);
 
 		public static double getProjectUnitConversionFactor(Int64 model, byte[] unitType, out IntPtr unitPrefix, out IntPtr unitName, out IntPtr SIUnitName)
@@ -10166,7 +10174,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		getProjectUnitConversionFactorW                         (https://rdf.bg/cis2doc/CS64/getProjectUnitConversionFactorW.html)
+		///		getProjectUnitConversionFactorW                         (https://rdf.bg/cis2doc/index.html?topic=getProjectUnitConversionFactorW&lang=CS64)
 		///
 		///	This function will return the conversion factor compared to the base SI unit.
 		///
@@ -10176,10 +10184,10 @@ namespace RDF
 		///
 		///	Optional arguments unitPrefix (for example L"MILLI"), unitName (if defined) and SIUnitName (for example L"METRE") can be requested.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "getProjectUnitConversionFactorW")]
+		[DllImport(libcis2engine, EntryPoint = "getProjectUnitConversionFactorW")]
 		public static extern double x86_getProjectUnitConversionFactorW(Int32 model, string unitType, out IntPtr unitPrefix, out IntPtr unitName, out IntPtr SIUnitName);
 
-		[DllImport(cis2enginedll, EntryPoint = "getProjectUnitConversionFactorW")]
+		[DllImport(libcis2engine, EntryPoint = "getProjectUnitConversionFactorW")]
 		public static extern double x64_getProjectUnitConversionFactorW(Int64 model, string unitType, out IntPtr unitPrefix, out IntPtr unitName, out IntPtr SIUnitName);
 
 		public static double getProjectUnitConversionFactorW(Int64 model, string unitType, out IntPtr unitPrefix, out IntPtr unitName, out IntPtr SIUnitName)
@@ -10198,10 +10206,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "getProjectUnitConversionFactorW")]
+		[DllImport(libcis2engine, EntryPoint = "getProjectUnitConversionFactorW")]
 		public static extern double x86_getProjectUnitConversionFactorW(Int32 model, byte[] unitType, out IntPtr unitPrefix, out IntPtr unitName, out IntPtr SIUnitName);
 
-		[DllImport(cis2enginedll, EntryPoint = "getProjectUnitConversionFactorW")]
+		[DllImport(libcis2engine, EntryPoint = "getProjectUnitConversionFactorW")]
 		public static extern double x64_getProjectUnitConversionFactorW(Int64 model, byte[] unitType, out IntPtr unitPrefix, out IntPtr unitName, out IntPtr SIUnitName);
 
 		public static double getProjectUnitConversionFactorW(Int64 model, byte[] unitType, out IntPtr unitPrefix, out IntPtr unitName, out IntPtr SIUnitName)
@@ -10221,7 +10229,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		getUnitInstanceConversionFactor                         (https://rdf.bg/cis2doc/CS64/getUnitInstanceConversionFactor.html)
+		///		getUnitInstanceConversionFactor                         (https://rdf.bg/cis2doc/index.html?topic=getUnitInstanceConversionFactor&lang=CS64)
 		///
 		///	This function will return the conversion factor compared to the base SI unit.
 		///
@@ -10231,10 +10239,10 @@ namespace RDF
 		///
 		///	Optional arguments unitType (for example "LENGTHUNIT"), unitPrefix (for example "MILLI"), unitName (if defined) and SIUnitName (for example "METRE") can be requested.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "getUnitInstanceConversionFactor")]
+		[DllImport(libcis2engine, EntryPoint = "getUnitInstanceConversionFactor")]
 		public static extern double x86_getUnitInstanceConversionFactor(Int32 unitInstance, out IntPtr unitType, out IntPtr unitPrefix, out IntPtr unitName, out IntPtr SIUnitName);
 
-		[DllImport(cis2enginedll, EntryPoint = "getUnitInstanceConversionFactor")]
+		[DllImport(libcis2engine, EntryPoint = "getUnitInstanceConversionFactor")]
 		public static extern double x64_getUnitInstanceConversionFactor(Int64 unitInstance, out IntPtr unitType, out IntPtr unitPrefix, out IntPtr unitName, out IntPtr SIUnitName);
 
 		public static double getUnitInstanceConversionFactor(Int64 unitInstance, out IntPtr unitType, out IntPtr unitPrefix, out IntPtr unitName, out IntPtr SIUnitName)
@@ -10255,7 +10263,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		getUnitInstanceConversionFactorW                        (https://rdf.bg/cis2doc/CS64/getUnitInstanceConversionFactorW.html)
+		///		getUnitInstanceConversionFactorW                        (https://rdf.bg/cis2doc/index.html?topic=getUnitInstanceConversionFactorW&lang=CS64)
 		///
 		///	This function will return the conversion factor compared to the base SI unit.
 		///
@@ -10265,10 +10273,10 @@ namespace RDF
 		///
 		///	Optional arguments unitType (for example L"LENGTHUNIT"), unitPrefix (for example L"MILLI"), unitName (if defined) and SIUnitName (for example L"METRE") can be requested.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "getUnitInstanceConversionFactorW")]
+		[DllImport(libcis2engine, EntryPoint = "getUnitInstanceConversionFactorW")]
 		public static extern double x86_getUnitInstanceConversionFactorW(Int32 unitInstance, out IntPtr unitType, out IntPtr unitPrefix, out IntPtr unitName, out IntPtr SIUnitName);
 
-		[DllImport(cis2enginedll, EntryPoint = "getUnitInstanceConversionFactorW")]
+		[DllImport(libcis2engine, EntryPoint = "getUnitInstanceConversionFactorW")]
 		public static extern double x64_getUnitInstanceConversionFactorW(Int64 unitInstance, out IntPtr unitType, out IntPtr unitPrefix, out IntPtr unitName, out IntPtr SIUnitName);
 
 		public static double getUnitInstanceConversionFactorW(Int64 unitInstance, out IntPtr unitType, out IntPtr unitPrefix, out IntPtr unitName, out IntPtr SIUnitName)
@@ -10289,7 +10297,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		setBRepProperties                                       (https://rdf.bg/cis2doc/CS64/setBRepProperties.html)
+		///		setBRepProperties                                       (https://rdf.bg/cis2doc/index.html?topic=setBRepProperties&lang=CS64)
 		///
 		///	This call can be used to optimize Boundary Representation or Mesh geometries.
 		///
@@ -10324,10 +10332,10 @@ namespace RDF
 		///			if 0 this setting is applied to all BoundaryRepresentation/Mesh based geometries
 		///			if larger than 0 it is applied to BoundaryRepresentation/Mesh based geometries with vertices size smaller or equal to the given number
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "setBRepProperties")]
+		[DllImport(libcis2engine, EntryPoint = "setBRepProperties")]
 		public static extern void x86_setBRepProperties(Int32 model, Int64 consistencyCheck, double fraction, double epsilon, Int32 maxVerticesSize);
 
-		[DllImport(cis2enginedll, EntryPoint = "setBRepProperties")]
+		[DllImport(libcis2engine, EntryPoint = "setBRepProperties")]
 		public static extern void x64_setBRepProperties(Int64 model, Int64 consistencyCheck, double fraction, double epsilon, Int64 maxVerticesSize);
 
 		public static void setBRepProperties(Int64 model, Int64 consistencyCheck, double fraction, double epsilon, Int64 maxVerticesSize)
@@ -10343,7 +10351,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		cleanMemory                                             (https://rdf.bg/cis2doc/CS64/cleanMemory.html)
+		///		cleanMemory                                             (https://rdf.bg/cis2doc/index.html?topic=cleanMemory&lang=CS64)
 		///
 		///	This call forces cleaning of memory allocated.
 		///	The following mode values are effected:
@@ -10352,10 +10360,10 @@ namespace RDF
 		///		3	cached and non-cached geometry tree structures
 		///		4	clean memory allocated within a session for ADB structures and string values (including enumerations requested as wide char).
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "cleanMemory")]
+		[DllImport(libcis2engine, EntryPoint = "cleanMemory")]
 		public static extern void x86_cleanMemory(Int32 model, Int32 mode);
 
-		[DllImport(cis2enginedll, EntryPoint = "cleanMemory")]
+		[DllImport(libcis2engine, EntryPoint = "cleanMemory")]
 		public static extern void x64_cleanMemory(Int64 model, Int64 mode);
 
 		public static void cleanMemory(Int64 model, Int64 mode)
@@ -10371,14 +10379,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		internalGetP21Line                                      (https://rdf.bg/cis2doc/CS64/internalGetP21Line.html)
+		///		internalGetP21Line                                      (https://rdf.bg/cis2doc/index.html?topic=internalGetP21Line&lang=CS64)
 		///
 		///	Returns the line STEP/Express ID of an instance
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "internalGetP21Line")]
+		[DllImport(libcis2engine, EntryPoint = "internalGetP21Line")]
 		public static extern Int64 x86_internalGetP21Line(Int32 instance);
 
-		[DllImport(cis2enginedll, EntryPoint = "internalGetP21Line")]
+		[DllImport(libcis2engine, EntryPoint = "internalGetP21Line")]
 		public static extern Int64 x64_internalGetP21Line(Int64 instance);
 
 		public static Int64 internalGetP21Line(Int64 instance)
@@ -10395,14 +10403,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		internalForceInstanceFromP21Line                        (https://rdf.bg/cis2doc/CS64/internalForceInstanceFromP21Line.html)
+		///		internalForceInstanceFromP21Line                        (https://rdf.bg/cis2doc/index.html?topic=internalForceInstanceFromP21Line&lang=CS64)
 		///
 		///	Returns an instance based on the model and STEP/Express ID (even when the instance itself might be non-existant).
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "internalForceInstanceFromP21Line")]
+		[DllImport(libcis2engine, EntryPoint = "internalForceInstanceFromP21Line")]
 		public static extern Int32 x86_internalForceInstanceFromP21Line(Int32 model, Int64 P21Line);
 
-		[DllImport(cis2enginedll, EntryPoint = "internalForceInstanceFromP21Line")]
+		[DllImport(libcis2engine, EntryPoint = "internalForceInstanceFromP21Line")]
 		public static extern Int64 x64_internalForceInstanceFromP21Line(Int64 model, Int64 P21Line);
 
 		public static Int64 internalForceInstanceFromP21Line(Int64 model, Int64 P21Line)
@@ -10419,14 +10427,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		internalGetInstanceFromP21Line                          (https://rdf.bg/cis2doc/CS64/internalGetInstanceFromP21Line.html)
+		///		internalGetInstanceFromP21Line                          (https://rdf.bg/cis2doc/index.html?topic=internalGetInstanceFromP21Line&lang=CS64)
 		///
 		///	Returns an instance based on the model and STEP/Express ID
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "internalGetInstanceFromP21Line")]
+		[DllImport(libcis2engine, EntryPoint = "internalGetInstanceFromP21Line")]
 		public static extern Int32 x86_internalGetInstanceFromP21Line(Int32 model, Int64 P21Line);
 
-		[DllImport(cis2enginedll, EntryPoint = "internalGetInstanceFromP21Line")]
+		[DllImport(libcis2engine, EntryPoint = "internalGetInstanceFromP21Line")]
 		public static extern Int64 x64_internalGetInstanceFromP21Line(Int64 model, Int64 P21Line);
 
 		public static Int64 internalGetInstanceFromP21Line(Int64 model, Int64 P21Line)
@@ -10443,14 +10451,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		internalGetXMLID                                        (https://rdf.bg/cis2doc/CS64/internalGetXMLID.html)
+		///		internalGetXMLID                                        (https://rdf.bg/cis2doc/index.html?topic=internalGetXMLID&lang=CS64)
 		///
 		///	In case an XML file is loaded the XML ID values are kept in memory and can be retrieved through this API call.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "internalGetXMLID")]
+		[DllImport(libcis2engine, EntryPoint = "internalGetXMLID")]
 		public static extern IntPtr x86_internalGetXMLID(Int32 instance, out IntPtr XMLID);
 
-		[DllImport(cis2enginedll, EntryPoint = "internalGetXMLID")]
+		[DllImport(libcis2engine, EntryPoint = "internalGetXMLID")]
 		public static extern IntPtr x64_internalGetXMLID(Int64 instance, out IntPtr XMLID);
 
 		public static IntPtr internalGetXMLID(Int64 instance, out IntPtr XMLID)
@@ -10475,7 +10483,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		setStringUnicode                                        (https://rdf.bg/cis2doc/CS64/setStringUnicode.html)
+		///		setStringUnicode                                        (https://rdf.bg/cis2doc/index.html?topic=setStringUnicode&lang=CS64)
 		///
 		///	Set mode of interpretation for arguments of type char*
 		///		0 - char* (default)
@@ -10483,10 +10491,10 @@ namespace RDF
 		///		2 - char16_t*
 		///		4 - char32_t*
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "setStringUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "setStringUnicode")]
 		public static extern Int32 x86_setStringUnicode(Int32 unicode);
 
-		[DllImport(cis2enginedll, EntryPoint = "setStringUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "setStringUnicode")]
 		public static extern Int64 x64_setStringUnicode(Int64 unicode);
 
 		public static Int64 setStringUnicode(Int64 unicode)
@@ -10503,14 +10511,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		getStringUnicode                                        (https://rdf.bg/cis2doc/CS64/getStringUnicode.html)
+		///		getStringUnicode                                        (https://rdf.bg/cis2doc/index.html?topic=getStringUnicode&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "getStringUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "getStringUnicode")]
 		public static extern Int32 x86_getStringUnicode();
 
-		[DllImport(cis2enginedll, EntryPoint = "getStringUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "getStringUnicode")]
 		public static extern Int64 x64_getStringUnicode();
 
 		public static Int64 getStringUnicode()
@@ -10527,16 +10535,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiSetStringEncoding                                   (https://rdf.bg/cis2doc/CS64/engiSetStringEncoding.html)
+		///		engiSetStringEncoding                                   (https://rdf.bg/cis2doc/index.html?topic=engiSetStringEncoding&lang=CS64)
 		///
 		///	Sets encoding for sdaiSTRING data type in put and get functions
 		///	if model is NULL it will set codepage for models, created after the call or for contexts when model is not known
 		///	returns 1 when successful of 0 when fails.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiSetStringEncoding")]
+		[DllImport(libcis2engine, EntryPoint = "engiSetStringEncoding")]
 		public static extern Int32 x86_engiSetStringEncoding(Int32 model, byte encoding);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiSetStringEncoding")]
+		[DllImport(libcis2engine, EntryPoint = "engiSetStringEncoding")]
 		public static extern Int64 x64_engiSetStringEncoding(Int64 model, byte encoding);
 
 		public static Int64 engiSetStringEncoding(Int64 model, byte encoding)
@@ -10553,14 +10561,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		setFilter                                               (https://rdf.bg/cis2doc/CS64/setFilter.html)
+		///		setFilter                                               (https://rdf.bg/cis2doc/index.html?topic=setFilter&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "setFilter")]
+		[DllImport(libcis2engine, EntryPoint = "setFilter")]
 		public static extern void x86_setFilter(Int32 model, Int32 setting, Int32 mask);
 
-		[DllImport(cis2enginedll, EntryPoint = "setFilter")]
+		[DllImport(libcis2engine, EntryPoint = "setFilter")]
 		public static extern void x64_setFilter(Int64 model, Int64 setting, Int64 mask);
 
 		public static void setFilter(Int64 model, Int64 setting, Int64 mask)
@@ -10576,14 +10584,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		getFilter                                               (https://rdf.bg/cis2doc/CS64/getFilter.html)
+		///		getFilter                                               (https://rdf.bg/cis2doc/index.html?topic=getFilter&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "getFilter")]
+		[DllImport(libcis2engine, EntryPoint = "getFilter")]
 		public static extern Int32 x86_getFilter(Int32 model, Int32 mask);
 
-		[DllImport(cis2enginedll, EntryPoint = "getFilter")]
+		[DllImport(libcis2engine, EntryPoint = "getFilter")]
 		public static extern Int64 x64_getFilter(Int64 model, Int64 mask);
 
 		public static Int64 getFilter(Int64 model, Int64 mask)
@@ -10600,14 +10608,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		setSerialization                                        (https://rdf.bg/cis2doc/CS64/setSerialization.html)
+		///		setSerialization                                        (https://rdf.bg/cis2doc/index.html?topic=setSerialization&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "setSerialization")]
+		[DllImport(libcis2engine, EntryPoint = "setSerialization")]
 		public static extern void x86_setSerialization(Int32 model, Int32 setting, Int32 mask);
 
-		[DllImport(cis2enginedll, EntryPoint = "setSerialization")]
+		[DllImport(libcis2engine, EntryPoint = "setSerialization")]
 		public static extern void x64_setSerialization(Int64 model, Int64 setting, Int64 mask);
 
 		public static void setSerialization(Int64 model, Int64 setting, Int64 mask)
@@ -10623,14 +10631,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		getSerialization                                        (https://rdf.bg/cis2doc/CS64/getSerialization.html)
+		///		getSerialization                                        (https://rdf.bg/cis2doc/index.html?topic=getSerialization&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "getSerialization")]
+		[DllImport(libcis2engine, EntryPoint = "getSerialization")]
 		public static extern Int32 x86_getSerialization(Int32 model, Int32 mask);
 
-		[DllImport(cis2enginedll, EntryPoint = "getSerialization")]
+		[DllImport(libcis2engine, EntryPoint = "getSerialization")]
 		public static extern Int64 x64_getSerialization(Int64 model, Int64 mask);
 
 		public static Int64 getSerialization(Int64 model, Int64 mask)
@@ -10651,14 +10659,14 @@ namespace RDF
 		//
 
 		/// <summary>
-		///		xxxxGetEntityAndSubTypesExtent                          (https://rdf.bg/cis2doc/CS64/xxxxGetEntityAndSubTypesExtent.html)
+		///		xxxxGetEntityAndSubTypesExtent                          (https://rdf.bg/cis2doc/index.html?topic=xxxxGetEntityAndSubTypesExtent&lang=CS64)
 		///
 		///	Model input parameter is irrelevant, but is required for backwards compatibility.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "xxxxGetEntityAndSubTypesExtent")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetEntityAndSubTypesExtent")]
 		public static extern Int32 x86_xxxxGetEntityAndSubTypesExtent(Int32 model, Int32 entity);
 
-		[DllImport(cis2enginedll, EntryPoint = "xxxxGetEntityAndSubTypesExtent")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetEntityAndSubTypesExtent")]
 		public static extern Int64 x64_xxxxGetEntityAndSubTypesExtent(Int64 model, Int64 entity);
 
 		public static Int64 xxxxGetEntityAndSubTypesExtent(Int64 model, Int64 entity)
@@ -10675,7 +10683,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		xxxxGetEntityAndSubTypesExtentBN                        (https://rdf.bg/cis2doc/CS64/xxxxGetEntityAndSubTypesExtentBN.html)
+		///		xxxxGetEntityAndSubTypesExtentBN                        (https://rdf.bg/cis2doc/index.html?topic=xxxxGetEntityAndSubTypesExtentBN&lang=CS64)
 		///
 		///	Technically xxxxGetEntityAndSubTypesExtentBN will transform into the following call
 		///		xxxxGetEntityAndSubTypesExtent(
@@ -10686,10 +10694,10 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "xxxxGetEntityAndSubTypesExtentBN")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetEntityAndSubTypesExtentBN")]
 		public static extern Int32 x86_xxxxGetEntityAndSubTypesExtentBN(Int32 model, string entityName);
 
-		[DllImport(cis2enginedll, EntryPoint = "xxxxGetEntityAndSubTypesExtentBN")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetEntityAndSubTypesExtentBN")]
 		public static extern Int64 x64_xxxxGetEntityAndSubTypesExtentBN(Int64 model, string entityName);
 
 		public static Int64 xxxxGetEntityAndSubTypesExtentBN(Int64 model, string entityName)
@@ -10705,10 +10713,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "xxxxGetEntityAndSubTypesExtentBN")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetEntityAndSubTypesExtentBN")]
 		public static extern Int32 x86_xxxxGetEntityAndSubTypesExtentBN(Int32 model, byte[] entityName);
 
-		[DllImport(cis2enginedll, EntryPoint = "xxxxGetEntityAndSubTypesExtentBN")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetEntityAndSubTypesExtentBN")]
 		public static extern Int64 x64_xxxxGetEntityAndSubTypesExtentBN(Int64 model, byte[] entityName);
 
 		public static Int64 xxxxGetEntityAndSubTypesExtentBN(Int64 model, byte[] entityName)
@@ -10725,14 +10733,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		xxxxGetAllInstances                                     (https://rdf.bg/cis2doc/CS64/xxxxGetAllInstances.html)
+		///		xxxxGetAllInstances                                     (https://rdf.bg/cis2doc/index.html?topic=xxxxGetAllInstances&lang=CS64)
 		///
 		///	This call returns an aggregation containing all instances.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "xxxxGetAllInstances")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetAllInstances")]
 		public static extern Int32 x86_xxxxGetAllInstances(Int32 model);
 
-		[DllImport(cis2enginedll, EntryPoint = "xxxxGetAllInstances")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetAllInstances")]
 		public static extern Int64 x64_xxxxGetAllInstances(Int64 model);
 
 		public static Int64 xxxxGetAllInstances(Int64 model)
@@ -10749,16 +10757,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		xxxxGetInstancesUsing                                   (https://rdf.bg/cis2doc/CS64/xxxxGetInstancesUsing.html)
+		///		xxxxGetInstancesUsing                                   (https://rdf.bg/cis2doc/index.html?topic=xxxxGetInstancesUsing&lang=CS64)
 		///
 		///	This call returns an aggregation containing all instances referencing the given instance.
 		///
 		///	note: this is independent from if there are inverse relations defining such an aggregation or parts of it.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "xxxxGetInstancesUsing")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetInstancesUsing")]
 		public static extern Int32 x86_xxxxGetInstancesUsing(Int32 instance);
 
-		[DllImport(cis2enginedll, EntryPoint = "xxxxGetInstancesUsing")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetInstancesUsing")]
 		public static extern Int64 x64_xxxxGetInstancesUsing(Int64 instance);
 
 		public static Int64 xxxxGetInstancesUsing(Int64 instance)
@@ -10775,14 +10783,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		xxxxDeleteFromAggregation                               (https://rdf.bg/cis2doc/CS64/xxxxDeleteFromAggregation.html)
+		///		xxxxDeleteFromAggregation                               (https://rdf.bg/cis2doc/index.html?topic=xxxxDeleteFromAggregation&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "xxxxDeleteFromAggregation")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxDeleteFromAggregation")]
 		public static extern Int32 x86_xxxxDeleteFromAggregation(Int32 instance, Int32 aggregate, Int32 elementIndex);
 
-		[DllImport(cis2enginedll, EntryPoint = "xxxxDeleteFromAggregation")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxDeleteFromAggregation")]
 		public static extern Int64 x64_xxxxDeleteFromAggregation(Int64 instance, Int64 aggregate, Int64 elementIndex);
 
 		public static Int64 xxxxDeleteFromAggregation(Int64 instance, Int64 aggregate, Int64 elementIndex)
@@ -10799,14 +10807,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		xxxxGetAttrDefinitionByValue                            (https://rdf.bg/cis2doc/CS64/xxxxGetAttrDefinitionByValue.html)
+		///		xxxxGetAttrDefinitionByValue                            (https://rdf.bg/cis2doc/index.html?topic=xxxxGetAttrDefinitionByValue&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "xxxxGetAttrDefinitionByValue")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetAttrDefinitionByValue")]
 		public static extern Int32 x86_xxxxGetAttrDefinitionByValue(Int32 instance, out IntPtr value);
 
-		[DllImport(cis2enginedll, EntryPoint = "xxxxGetAttrDefinitionByValue")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetAttrDefinitionByValue")]
 		public static extern Int64 x64_xxxxGetAttrDefinitionByValue(Int64 instance, out IntPtr value);
 
 		public static Int64 xxxxGetAttrDefinitionByValue(Int64 instance, out IntPtr value)
@@ -10824,15 +10832,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		iterateOverInstances                                    (https://rdf.bg/cis2doc/CS64/iterateOverInstances.html)
+		///		iterateOverInstances                                    (https://rdf.bg/cis2doc/index.html?topic=iterateOverInstances&lang=CS64)
 		///
 		///	This function iterates over all available instances loaded in memory, it is the fastest way to find all instances.
 		///	Argument entity and entityName are both optional and if non-zero are filled with respectively the entity handle and entity name as char array.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "iterateOverInstances")]
+		[DllImport(libcis2engine, EntryPoint = "iterateOverInstances")]
 		public static extern Int32 x86_iterateOverInstances(Int32 model, Int32 instance, out Int32 entity, out IntPtr entityName);
 
-		[DllImport(cis2enginedll, EntryPoint = "iterateOverInstances")]
+		[DllImport(libcis2engine, EntryPoint = "iterateOverInstances")]
 		public static extern Int64 x64_iterateOverInstances(Int64 model, Int64 instance, out Int64 entity, out IntPtr entityName);
 
 		public static Int64 iterateOverInstances(Int64 model, Int64 instance, out Int64 entity, out IntPtr entityName)
@@ -10851,7 +10859,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetAggrByIterator                                   (https://rdf.bg/cis2doc/CS64/sdaiGetAggrByIterator.html)
+		///		sdaiGetAggrByIterator                                   (https://rdf.bg/cis2doc/index.html?topic=sdaiGetAggrByIterator&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to get and
 		///	value argument where the caller should provide a buffer, and the function will write the result to.
@@ -10944,10 +10952,10 @@ namespace RDF
 		///
 		///	(Non-standard extensions) sdaiGetADBValue: sdaiADB is allowed and will success when sdaiGetADBTypePath is not NULL, returning ABD value has type path element removed.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrByIterator")]
 		public static extern Int32 x86_sdaiGetAggrByIterator(Int32 iterator, Int32 valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrByIterator")]
 		public static extern Int64 x64_sdaiGetAggrByIterator(Int64 iterator, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value);
 
 		public static Int64 sdaiGetAggrByIterator(Int64 iterator, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value)
@@ -10964,10 +10972,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrByIterator")]
 		public static extern Int32 x86_sdaiGetAggrByIterator(Int32 iterator, Int32 valueType, out Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrByIterator")]
 		public static extern Int64 x64_sdaiGetAggrByIterator(Int64 iterator, Int64 valueType, out Int64 value);
 
 		public static Int64 sdaiGetAggrByIterator(Int64 iterator, Int64 valueType, out Int64 value)
@@ -10984,10 +10992,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrByIterator")]
 		public static extern Int32 x86_sdaiGetAggrByIterator(Int32 iterator, Int32 valueType, out double value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrByIterator")]
 		public static extern Int64 x64_sdaiGetAggrByIterator(Int64 iterator, Int64 valueType, out double value);
 
 		public static Int64 sdaiGetAggrByIterator(Int64 iterator, Int64 valueType, out double value)
@@ -11004,10 +11012,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrByIterator")]
 		public static extern Int32 x86_sdaiGetAggrByIterator(Int32 iterator, Int32 valueType, out IntPtr value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrByIterator")]
 		public static extern Int64 x64_sdaiGetAggrByIterator(Int64 iterator, Int64 valueType, out IntPtr value);
 
 		public static Int64 sdaiGetAggrByIterator(Int64 iterator, Int64 valueType, out IntPtr value)
@@ -11042,7 +11050,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiPutAggrByIterator                                   (https://rdf.bg/cis2doc/CS64/sdaiPutAggrByIterator.html)
+		///		sdaiPutAggrByIterator                                   (https://rdf.bg/cis2doc/index.html?topic=sdaiPutAggrByIterator&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to put
 		///	Table 1 shows type of buffer the caller should provide depending on the valueType for sdaiPutAggrByIterator, and it works similarly for all put-functions.
@@ -11118,10 +11126,10 @@ namespace RDF
 		///	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
 		///	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIterator")]
 		public static extern void x86_sdaiPutAggrByIterator(Int32 iterator, Int32 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIterator")]
 		public static extern void x64_sdaiPutAggrByIterator(Int64 iterator, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
 		public static void sdaiPutAggrByIterator(Int64 iterator, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value)
@@ -11138,10 +11146,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIterator")]
 		public static extern void x86_sdaiPutAggrByIterator(Int32 iterator, Int32 valueType, ref Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIterator")]
 		public static extern void x64_sdaiPutAggrByIterator(Int64 iterator, Int64 valueType, ref Int64 value);
 
 		public static void sdaiPutAggrByIterator(Int64 iterator, Int64 valueType, ref Int64 value)
@@ -11158,10 +11166,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIterator")]
 		public static extern void x86_sdaiPutAggrByIterator(Int32 iterator, Int32 valueType, Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIterator")]
 		public static extern void x64_sdaiPutAggrByIterator(Int64 iterator, Int64 valueType, Int64 value);
 
 		public static void sdaiPutAggrByIterator(Int64 iterator, Int64 valueType, Int64 value)
@@ -11176,10 +11184,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIterator")]
 		public static extern void x86_sdaiPutAggrByIterator(Int32 iterator, Int32 valueType, ref double value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIterator")]
 		public static extern void x64_sdaiPutAggrByIterator(Int64 iterator, Int64 valueType, ref double value);
 
 		public static void sdaiPutAggrByIterator(Int64 iterator, Int64 valueType, ref double value)
@@ -11196,10 +11204,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIterator")]
 		public static extern void x86_sdaiPutAggrByIterator(Int32 iterator, Int32 valueType, ref IntPtr value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIterator")]
 		public static extern void x64_sdaiPutAggrByIterator(Int64 iterator, Int64 valueType, ref IntPtr value);
 
 		public static void sdaiPutAggrByIterator(Int64 iterator, Int64 valueType, ref IntPtr value)
@@ -11216,10 +11224,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIterator")]
 		public static extern void x86_sdaiPutAggrByIterator(Int32 iterator, Int32 valueType, byte[] value);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiPutAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIterator")]
 		public static extern void x64_sdaiPutAggrByIterator(Int64 iterator, Int64 valueType, byte[] value);
 
 		public static void sdaiPutAggrByIterator(Int64 iterator, Int64 valueType, byte[] value)
@@ -11248,14 +11256,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		internalSetLink                                         (https://rdf.bg/cis2doc/CS64/internalSetLink.html)
+		///		internalSetLink                                         (https://rdf.bg/cis2doc/index.html?topic=internalSetLink&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "internalSetLink")]
+		[DllImport(libcis2engine, EntryPoint = "internalSetLink")]
 		public static extern void x86_internalSetLink(Int32 instance, string attributeName, Int32 linked_id);
 
-		[DllImport(cis2enginedll, EntryPoint = "internalSetLink")]
+		[DllImport(libcis2engine, EntryPoint = "internalSetLink")]
 		public static extern void x64_internalSetLink(Int64 instance, string attributeName, Int64 linked_id);
 
 		public static void internalSetLink(Int64 instance, string attributeName, Int64 linked_id)
@@ -11270,10 +11278,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "internalSetLink")]
+		[DllImport(libcis2engine, EntryPoint = "internalSetLink")]
 		public static extern void x86_internalSetLink(Int32 instance, byte[] attributeName, Int32 linked_id);
 
-		[DllImport(cis2enginedll, EntryPoint = "internalSetLink")]
+		[DllImport(libcis2engine, EntryPoint = "internalSetLink")]
 		public static extern void x64_internalSetLink(Int64 instance, byte[] attributeName, Int64 linked_id);
 
 		public static void internalSetLink(Int64 instance, byte[] attributeName, Int64 linked_id)
@@ -11289,14 +11297,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		internalAddAggrLink                                     (https://rdf.bg/cis2doc/CS64/internalAddAggrLink.html)
+		///		internalAddAggrLink                                     (https://rdf.bg/cis2doc/index.html?topic=internalAddAggrLink&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "internalAddAggrLink")]
+		[DllImport(libcis2engine, EntryPoint = "internalAddAggrLink")]
 		public static extern void x86_internalAddAggrLink(Int32 aggregate, Int32 linked_id);
 
-		[DllImport(cis2enginedll, EntryPoint = "internalAddAggrLink")]
+		[DllImport(libcis2engine, EntryPoint = "internalAddAggrLink")]
 		public static extern void x64_internalAddAggrLink(Int64 aggregate, Int64 linked_id);
 
 		public static void internalAddAggrLink(Int64 aggregate, Int64 linked_id)
@@ -11312,14 +11320,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetNotReferedAggr                                   (https://rdf.bg/cis2doc/CS64/engiGetNotReferedAggr.html)
+		///		engiGetNotReferedAggr                                   (https://rdf.bg/cis2doc/index.html?topic=engiGetNotReferedAggr&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetNotReferedAggr")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetNotReferedAggr")]
 		public static extern void x86_engiGetNotReferedAggr(Int32 model, out Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetNotReferedAggr")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetNotReferedAggr")]
 		public static extern void x64_engiGetNotReferedAggr(Int64 model, out Int64 value);
 
 		public static void engiGetNotReferedAggr(Int64 model, out Int64 value)
@@ -11336,14 +11344,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAttributeAggr                                    (https://rdf.bg/cis2doc/CS64/engiGetAttributeAggr.html)
+		///		engiGetAttributeAggr                                    (https://rdf.bg/cis2doc/index.html?topic=engiGetAttributeAggr&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttributeAggr")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttributeAggr")]
 		public static extern void x86_engiGetAttributeAggr(Int32 instance, out Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttributeAggr")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttributeAggr")]
 		public static extern void x64_engiGetAttributeAggr(Int64 instance, out Int64 value);
 
 		public static void engiGetAttributeAggr(Int64 instance, out Int64 value)
@@ -11360,14 +11368,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiErrorQuery                                          (https://rdf.bg/cis2doc/CS64/sdaiErrorQuery.html)
+		///		sdaiErrorQuery                                          (https://rdf.bg/cis2doc/index.html?topic=sdaiErrorQuery&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiErrorQuery")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiErrorQuery")]
 		public static extern Int32 x86_sdaiErrorQuery();
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiErrorQuery")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiErrorQuery")]
 		public static extern Int64 x64_sdaiErrorQuery();
 
 		public static Int64 sdaiErrorQuery()
@@ -11388,14 +11396,14 @@ namespace RDF
 		//
 
 		/// <summary>
-		///		InitializeMultiThreading                                (https://rdf.bg/cis2doc/CS64/InitializeMultiThreading.html)
+		///		InitializeMultiThreading                                (https://rdf.bg/cis2doc/index.html?topic=InitializeMultiThreading&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "InitializeMultiThreading")]
+		[DllImport(libcis2engine, EntryPoint = "InitializeMultiThreading")]
 		public static extern Int32 x86_InitializeMultiThreading(Int32 model, Int32 threadCount);
 
-		[DllImport(cis2enginedll, EntryPoint = "InitializeMultiThreading")]
+		[DllImport(libcis2engine, EntryPoint = "InitializeMultiThreading")]
 		public static extern Int64 x64_InitializeMultiThreading(Int64 model, Int64 threadCount);
 
 		public static Int64 InitializeMultiThreading(Int64 model, Int64 threadCount)
@@ -11412,14 +11420,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		CreateOwlModelMultiThreadingWrapper                     (https://rdf.bg/cis2doc/CS64/CreateOwlModelMultiThreadingWrapper.html)
+		///		CreateOwlModelMultiThreadingWrapper                     (https://rdf.bg/cis2doc/index.html?topic=CreateOwlModelMultiThreadingWrapper&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "CreateOwlModelMultiThreadingWrapper")]
+		[DllImport(libcis2engine, EntryPoint = "CreateOwlModelMultiThreadingWrapper")]
 		public static extern Int32 x86_CreateOwlModelMultiThreadingWrapper(Int32 model, Int64 owlModel, Int32 threadIndex);
 
-		[DllImport(cis2enginedll, EntryPoint = "CreateOwlModelMultiThreadingWrapper")]
+		[DllImport(libcis2engine, EntryPoint = "CreateOwlModelMultiThreadingWrapper")]
 		public static extern Int64 x64_CreateOwlModelMultiThreadingWrapper(Int64 model, Int64 owlModel, Int64 threadIndex);
 
 		public static Int64 CreateOwlModelMultiThreadingWrapper(Int64 model, Int64 owlModel, Int64 threadIndex)
@@ -11436,7 +11444,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		owlGetModel                                             (https://rdf.bg/cis2doc/CS64/owlGetModel.html)
+		///		owlGetModel                                             (https://rdf.bg/cis2doc/index.html?topic=owlGetModel&lang=CS64)
 		///
 		///	Returns a handle to the model within the Geometry Kernel.
 		///
@@ -11444,10 +11452,10 @@ namespace RDF
 		///		  within the Geometry Kernel. All Geometry Kernel calls can be called with the STEP model handle also,
 		///		  however most correct would be to get and use the Geometry Kernel handle.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "owlGetModel")]
+		[DllImport(libcis2engine, EntryPoint = "owlGetModel")]
 		public static extern void x86_owlGetModel(Int32 model, out Int64 owlModel);
 
-		[DllImport(cis2enginedll, EntryPoint = "owlGetModel")]
+		[DllImport(libcis2engine, EntryPoint = "owlGetModel")]
 		public static extern void x64_owlGetModel(Int64 model, out Int64 owlModel);
 
 		public static void owlGetModel(Int64 model, out Int64 owlModel)
@@ -11464,18 +11472,18 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		owlConnectModel                                         (https://rdf.bg/cis2doc/CS64/owlConnectModel.html)
+		///		owlConnectModel                                         (https://rdf.bg/cis2doc/index.html?topic=owlConnectModel&lang=CS64)
 		///
 		///	By default a model for the Geometry Modelling Kernel will be created once required on-the-fly.
 		///
 		///	This call allows a user to use an existing model that will be connected. This connected model
 		///	will not be destroyed at closing of the STEP model, i.e. within sdaiCloseModel().
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "owlConnectModel")]
+		[DllImport(libcis2engine, EntryPoint = "owlConnectModel")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_owlConnectModel(Int32 model, Int64 owlModel);
 
-		[DllImport(cis2enginedll, EntryPoint = "owlConnectModel")]
+		[DllImport(libcis2engine, EntryPoint = "owlConnectModel")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_owlConnectModel(Int64 model, Int64 owlModel);
 
@@ -11494,7 +11502,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		owlGetInstance                                          (https://rdf.bg/cis2doc/CS64/owlGetInstance.html)
+		///		owlGetInstance                                          (https://rdf.bg/cis2doc/index.html?topic=owlGetInstance&lang=CS64)
 		///
 		///	Returns a handle to the instance representing the head of design tree within the Geometry Kernel.
 		///
@@ -11502,10 +11510,10 @@ namespace RDF
 		///		  within the Geometry Kernel. All Geometry Kernel calls can be called with the STEP instance handle also,
 		///		  however most correct would be to get and use the Geometry Kernel handle.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "owlGetInstance")]
+		[DllImport(libcis2engine, EntryPoint = "owlGetInstance")]
 		public static extern void x86_owlGetInstance(Int32 model, Int32 instance, out Int64 owlInstance);
 
-		[DllImport(cis2enginedll, EntryPoint = "owlGetInstance")]
+		[DllImport(libcis2engine, EntryPoint = "owlGetInstance")]
 		public static extern void x64_owlGetInstance(Int64 model, Int64 instance, out Int64 owlInstance);
 
 		public static void owlGetInstance(Int64 model, Int64 instance, out Int64 owlInstance)
@@ -11522,14 +11530,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		owlMaterialInstance                                     (https://rdf.bg/cis2doc/CS64/owlMaterialInstance.html)
+		///		owlMaterialInstance                                     (https://rdf.bg/cis2doc/index.html?topic=owlMaterialInstance&lang=CS64)
 		///
 		///	deprecated, if you use this call, please contact us
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "owlMaterialInstance")]
+		[DllImport(libcis2engine, EntryPoint = "owlMaterialInstance")]
 		public static extern void x86_owlMaterialInstance(Int32 instanceBase, Int32 instanceContext, out Int64 owlInstance);
 
-		[DllImport(cis2enginedll, EntryPoint = "owlMaterialInstance")]
+		[DllImport(libcis2engine, EntryPoint = "owlMaterialInstance")]
 		public static extern void x64_owlMaterialInstance(Int64 instanceBase, Int64 instanceContext, out Int64 owlInstance);
 
 		public static void owlMaterialInstance(Int64 instanceBase, Int64 instanceContext, out Int64 owlInstance)
@@ -11546,7 +11554,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		owlBuildInstance                                        (https://rdf.bg/cis2doc/CS64/owlBuildInstance.html)
+		///		owlBuildInstance                                        (https://rdf.bg/cis2doc/index.html?topic=owlBuildInstance&lang=CS64)
 		///
 		///	Returns a handle to the instance representing the head of design tree within the Geometry Kernel.
 		///	If no design tree is created yet it will be created on-the-fly.
@@ -11555,10 +11563,10 @@ namespace RDF
 		///		  within the Geometry Kernel. All Geometry Kernel calls can be called with the STEP instance handle also,
 		///		  however most correct would be to get and use the Geometry Kernel handle.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "owlBuildInstance")]
+		[DllImport(libcis2engine, EntryPoint = "owlBuildInstance")]
 		public static extern void x86_owlBuildInstance(Int32 model, Int32 instance, out Int64 owlInstance);
 
-		[DllImport(cis2enginedll, EntryPoint = "owlBuildInstance")]
+		[DllImport(libcis2engine, EntryPoint = "owlBuildInstance")]
 		public static extern void x64_owlBuildInstance(Int64 model, Int64 instance, out Int64 owlInstance);
 
 		public static void owlBuildInstance(Int64 model, Int64 instance, out Int64 owlInstance)
@@ -11575,7 +11583,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		owlBuildInstanceMT                                      (https://rdf.bg/cis2doc/CS64/owlBuildInstanceMT.html)
+		///		owlBuildInstanceMT                                      (https://rdf.bg/cis2doc/index.html?topic=owlBuildInstanceMT&lang=CS64)
 		///
 		///	Returns a handle to the instance representing the head of design tree within the Geometry Kernel.
 		///	If no design tree is created yet it will be created on-the-fly.
@@ -11584,10 +11592,10 @@ namespace RDF
 		///		  within the Geometry Kernel. All Geometry Kernel calls can be called with the STEP instance handle also,
 		///		  however most correct would be to get and use the Geometry Kernel handle.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "owlBuildInstanceMT")]
+		[DllImport(libcis2engine, EntryPoint = "owlBuildInstanceMT")]
 		public static extern Int64 x86_owlBuildInstanceMT(Int32 instance, Int32 model);
 
-		[DllImport(cis2enginedll, EntryPoint = "owlBuildInstanceMT")]
+		[DllImport(libcis2engine, EntryPoint = "owlBuildInstanceMT")]
 		public static extern Int64 x64_owlBuildInstanceMT(Int64 instance, Int64 model);
 
 		public static Int64 owlBuildInstanceMT(Int64 instance, Int64 model)
@@ -11604,7 +11612,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		owlBuildInstanceInContext                               (https://rdf.bg/cis2doc/CS64/owlBuildInstanceInContext.html)
+		///		owlBuildInstanceInContext                               (https://rdf.bg/cis2doc/index.html?topic=owlBuildInstanceInContext&lang=CS64)
 		///
 		///	Returns a handle to the instance representing the head of design tree within the Geometry Kernel.
 		///	If no design tree is created yet it will be created on-the-fly.
@@ -11613,10 +11621,10 @@ namespace RDF
 		///		  within the Geometry Kernel. All Geometry Kernel calls can be called with the STEP instance handle also,
 		///		  however most correct would be to get and use the Geometry Kernel handle.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "owlBuildInstanceInContext")]
+		[DllImport(libcis2engine, EntryPoint = "owlBuildInstanceInContext")]
 		public static extern void x86_owlBuildInstanceInContext(Int32 instanceBase, Int32 instanceContext, out Int64 owlInstance);
 
-		[DllImport(cis2enginedll, EntryPoint = "owlBuildInstanceInContext")]
+		[DllImport(libcis2engine, EntryPoint = "owlBuildInstanceInContext")]
 		public static extern void x64_owlBuildInstanceInContext(Int64 instanceBase, Int64 instanceContext, out Int64 owlInstance);
 
 		public static void owlBuildInstanceInContext(Int64 instanceBase, Int64 instanceContext, out Int64 owlInstance)
@@ -11633,7 +11641,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		owlBuildInstanceInContextMT                             (https://rdf.bg/cis2doc/CS64/owlBuildInstanceInContextMT.html)
+		///		owlBuildInstanceInContextMT                             (https://rdf.bg/cis2doc/index.html?topic=owlBuildInstanceInContextMT&lang=CS64)
 		///
 		///	Returns a handle to the instance representing the head of design tree within the Geometry Kernel.
 		///	If no design tree is created yet it will be created on-the-fly.
@@ -11642,10 +11650,10 @@ namespace RDF
 		///		  within the Geometry Kernel. All Geometry Kernel calls can be called with the STEP instance handle also,
 		///		  however most correct would be to get and use the Geometry Kernel handle.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "owlBuildInstanceInContextMT")]
+		[DllImport(libcis2engine, EntryPoint = "owlBuildInstanceInContextMT")]
 		public static extern Int64 x86_owlBuildInstanceInContextMT(Int32 instanceBase, Int32 instanceContext, Int32 model);
 
-		[DllImport(cis2enginedll, EntryPoint = "owlBuildInstanceInContextMT")]
+		[DllImport(libcis2engine, EntryPoint = "owlBuildInstanceInContextMT")]
 		public static extern Int64 x64_owlBuildInstanceInContextMT(Int64 instanceBase, Int64 instanceContext, Int64 model);
 
 		public static Int64 owlBuildInstanceInContextMT(Int64 instanceBase, Int64 instanceContext, Int64 model)
@@ -11662,15 +11670,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiInstanceUsesSegmentation                            (https://rdf.bg/cis2doc/CS64/engiInstanceUsesSegmentation.html)
+		///		engiInstanceUsesSegmentation                            (https://rdf.bg/cis2doc/index.html?topic=engiInstanceUsesSegmentation&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiInstanceUsesSegmentation")]
+		[DllImport(libcis2engine, EntryPoint = "engiInstanceUsesSegmentation")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_engiInstanceUsesSegmentation(Int32 instance);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiInstanceUsesSegmentation")]
+		[DllImport(libcis2engine, EntryPoint = "engiInstanceUsesSegmentation")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_engiInstanceUsesSegmentation(Int64 instance);
 
@@ -11689,14 +11697,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		owlBuildInstances                                       (https://rdf.bg/cis2doc/CS64/owlBuildInstances.html)
+		///		owlBuildInstances                                       (https://rdf.bg/cis2doc/index.html?topic=owlBuildInstances&lang=CS64)
 		///
 		///	deprecated, if you use this call, please contact us
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "owlBuildInstances")]
+		[DllImport(libcis2engine, EntryPoint = "owlBuildInstances")]
 		public static extern void x86_owlBuildInstances(Int32 model, Int32 instance, out Int64 owlInstanceComplete, out Int64 owlInstanceSolids, out Int64 owlInstanceVoids);
 
-		[DllImport(cis2enginedll, EntryPoint = "owlBuildInstances")]
+		[DllImport(libcis2engine, EntryPoint = "owlBuildInstances")]
 		public static extern void x64_owlBuildInstances(Int64 model, Int64 instance, out Int64 owlInstanceComplete, out Int64 owlInstanceSolids, out Int64 owlInstanceVoids);
 
 		public static void owlBuildInstances(Int64 model, Int64 instance, out Int64 owlInstanceComplete, out Int64 owlInstanceSolids, out Int64 owlInstanceVoids)
@@ -11715,14 +11723,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		owlGetMappedItem                                        (https://rdf.bg/cis2doc/CS64/owlGetMappedItem.html)
+		///		owlGetMappedItem                                        (https://rdf.bg/cis2doc/index.html?topic=owlGetMappedItem&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "owlGetMappedItem")]
+		[DllImport(libcis2engine, EntryPoint = "owlGetMappedItem")]
 		public static extern void x86_owlGetMappedItem(Int32 model, Int32 instance, out Int64 owlInstance, out double transformationMatrix);
 
-		[DllImport(cis2enginedll, EntryPoint = "owlGetMappedItem")]
+		[DllImport(libcis2engine, EntryPoint = "owlGetMappedItem")]
 		public static extern void x64_owlGetMappedItem(Int64 model, Int64 instance, out Int64 owlInstance, out double transformationMatrix);
 
 		public static void owlGetMappedItem(Int64 model, Int64 instance, out Int64 owlInstance, out double transformationMatrix)
@@ -11740,14 +11748,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		getInstanceDerivedPropertiesInModelling                 (https://rdf.bg/cis2doc/CS64/getInstanceDerivedPropertiesInModelling.html)
+		///		getInstanceDerivedPropertiesInModelling                 (https://rdf.bg/cis2doc/index.html?topic=getInstanceDerivedPropertiesInModelling&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "getInstanceDerivedPropertiesInModelling")]
+		[DllImport(libcis2engine, EntryPoint = "getInstanceDerivedPropertiesInModelling")]
 		public static extern Int32 x86_getInstanceDerivedPropertiesInModelling(Int32 model, Int32 instance, out double height, out double width, out double thickness);
 
-		[DllImport(cis2enginedll, EntryPoint = "getInstanceDerivedPropertiesInModelling")]
+		[DllImport(libcis2engine, EntryPoint = "getInstanceDerivedPropertiesInModelling")]
 		public static extern Int64 x64_getInstanceDerivedPropertiesInModelling(Int64 model, Int64 instance, out double height, out double width, out double thickness);
 
 		public static Int64 getInstanceDerivedPropertiesInModelling(Int64 model, Int64 instance, out double height, out double width, out double thickness)
@@ -11767,14 +11775,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		getInstanceDerivedBoundingBox                           (https://rdf.bg/cis2doc/CS64/getInstanceDerivedBoundingBox.html)
+		///		getInstanceDerivedBoundingBox                           (https://rdf.bg/cis2doc/index.html?topic=getInstanceDerivedBoundingBox&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "getInstanceDerivedBoundingBox")]
+		[DllImport(libcis2engine, EntryPoint = "getInstanceDerivedBoundingBox")]
 		public static extern Int32 x86_getInstanceDerivedBoundingBox(Int32 model, Int32 instance, out double Ox, out double Oy, out double Oz, out double Vx, out double Vy, out double Vz);
 
-		[DllImport(cis2enginedll, EntryPoint = "getInstanceDerivedBoundingBox")]
+		[DllImport(libcis2engine, EntryPoint = "getInstanceDerivedBoundingBox")]
 		public static extern Int64 x64_getInstanceDerivedBoundingBox(Int64 model, Int64 instance, out double Ox, out double Oy, out double Oz, out double Vx, out double Vy, out double Vz);
 
 		public static Int64 getInstanceDerivedBoundingBox(Int64 model, Int64 instance, out double Ox, out double Oy, out double Oz, out double Vx, out double Vy, out double Vz)
@@ -11797,14 +11805,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		getInstanceTransformationMatrix                         (https://rdf.bg/cis2doc/CS64/getInstanceTransformationMatrix.html)
+		///		getInstanceTransformationMatrix                         (https://rdf.bg/cis2doc/index.html?topic=getInstanceTransformationMatrix&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "getInstanceTransformationMatrix")]
+		[DllImport(libcis2engine, EntryPoint = "getInstanceTransformationMatrix")]
 		public static extern Int32 x86_getInstanceTransformationMatrix(Int32 model, Int32 instance, out double _11, out double _12, out double _13, out double _14, out double _21, out double _22, out double _23, out double _24, out double _31, out double _32, out double _33, out double _34, out double _41, out double _42, out double _43, out double _44);
 
-		[DllImport(cis2enginedll, EntryPoint = "getInstanceTransformationMatrix")]
+		[DllImport(libcis2engine, EntryPoint = "getInstanceTransformationMatrix")]
 		public static extern Int64 x64_getInstanceTransformationMatrix(Int64 model, Int64 instance, out double _11, out double _12, out double _13, out double _14, out double _21, out double _22, out double _23, out double _24, out double _31, out double _32, out double _33, out double _34, out double _41, out double _42, out double _43, out double _44);
 
 		public static Int64 getInstanceTransformationMatrix(Int64 model, Int64 instance, out double _11, out double _12, out double _13, out double _14, out double _21, out double _22, out double _23, out double _24, out double _31, out double _32, out double _33, out double _34, out double _41, out double _42, out double _43, out double _44)
@@ -11837,14 +11845,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		getInstanceDerivedTransformationMatrix                  (https://rdf.bg/cis2doc/CS64/getInstanceDerivedTransformationMatrix.html)
+		///		getInstanceDerivedTransformationMatrix                  (https://rdf.bg/cis2doc/index.html?topic=getInstanceDerivedTransformationMatrix&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "getInstanceDerivedTransformationMatrix")]
+		[DllImport(libcis2engine, EntryPoint = "getInstanceDerivedTransformationMatrix")]
 		public static extern Int32 x86_getInstanceDerivedTransformationMatrix(Int32 model, Int32 instance, out double _11, out double _12, out double _13, out double _14, out double _21, out double _22, out double _23, out double _24, out double _31, out double _32, out double _33, out double _34, out double _41, out double _42, out double _43, out double _44);
 
-		[DllImport(cis2enginedll, EntryPoint = "getInstanceDerivedTransformationMatrix")]
+		[DllImport(libcis2engine, EntryPoint = "getInstanceDerivedTransformationMatrix")]
 		public static extern Int64 x64_getInstanceDerivedTransformationMatrix(Int64 model, Int64 instance, out double _11, out double _12, out double _13, out double _14, out double _21, out double _22, out double _23, out double _24, out double _31, out double _32, out double _33, out double _34, out double _41, out double _42, out double _43, out double _44);
 
 		public static Int64 getInstanceDerivedTransformationMatrix(Int64 model, Int64 instance, out double _11, out double _12, out double _13, out double _14, out double _21, out double _22, out double _23, out double _24, out double _31, out double _32, out double _33, out double _34, out double _41, out double _42, out double _43, out double _44)
@@ -11877,14 +11885,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		internalGetBoundingBox                                  (https://rdf.bg/cis2doc/CS64/internalGetBoundingBox.html)
+		///		internalGetBoundingBox                                  (https://rdf.bg/cis2doc/index.html?topic=internalGetBoundingBox&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "internalGetBoundingBox")]
+		[DllImport(libcis2engine, EntryPoint = "internalGetBoundingBox")]
 		public static extern Int32 x86_internalGetBoundingBox(Int32 model, Int32 instance);
 
-		[DllImport(cis2enginedll, EntryPoint = "internalGetBoundingBox")]
+		[DllImport(libcis2engine, EntryPoint = "internalGetBoundingBox")]
 		public static extern Int64 x64_internalGetBoundingBox(Int64 model, Int64 instance);
 
 		public static Int64 internalGetBoundingBox(Int64 model, Int64 instance)
@@ -11901,14 +11909,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		internalGetCenter                                       (https://rdf.bg/cis2doc/CS64/internalGetCenter.html)
+		///		internalGetCenter                                       (https://rdf.bg/cis2doc/index.html?topic=internalGetCenter&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "internalGetCenter")]
+		[DllImport(libcis2engine, EntryPoint = "internalGetCenter")]
 		public static extern Int32 x86_internalGetCenter(Int32 model, Int32 instance);
 
-		[DllImport(cis2enginedll, EntryPoint = "internalGetCenter")]
+		[DllImport(libcis2engine, EntryPoint = "internalGetCenter")]
 		public static extern Int64 x64_internalGetCenter(Int64 model, Int64 instance);
 
 		public static Int64 internalGetCenter(Int64 model, Int64 instance)
@@ -11925,14 +11933,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		getRootAxis2Placement                                   (https://rdf.bg/cis2doc/CS64/getRootAxis2Placement.html)
+		///		getRootAxis2Placement                                   (https://rdf.bg/cis2doc/index.html?topic=getRootAxis2Placement&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "getRootAxis2Placement")]
+		[DllImport(libcis2engine, EntryPoint = "getRootAxis2Placement")]
 		public static extern Int32 x86_getRootAxis2Placement(Int32 model, [param: MarshalAs(UnmanagedType.U1)] bool exclusiveIfHasGeometry);
 
-		[DllImport(cis2enginedll, EntryPoint = "getRootAxis2Placement")]
+		[DllImport(libcis2engine, EntryPoint = "getRootAxis2Placement")]
 		public static extern Int64 x64_getRootAxis2Placement(Int64 model, [param: MarshalAs(UnmanagedType.U1)] bool exclusiveIfHasGeometry);
 
 		public static Int64 getRootAxis2Placement(Int64 model, [param: MarshalAs(UnmanagedType.U1)] bool exclusiveIfHasGeometry)
@@ -11949,16 +11957,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		getGlobalPlacement                                      (https://rdf.bg/cis2doc/CS64/getGlobalPlacement.html)
+		///		getGlobalPlacement                                      (https://rdf.bg/cis2doc/index.html?topic=getGlobalPlacement&lang=CS64)
 		///
 		///	The call getGlobalPlacement is meant to be used together with setGlobalPlacement(..) and allows you to get and adjust the placement of a model.
 		///	This is all done semantically, i.e. it can be seen as a derived call representing a small SDAI function adjust (in case of set) the
 		///	origin of a model. 
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "getGlobalPlacement")]
+		[DllImport(libcis2engine, EntryPoint = "getGlobalPlacement")]
 		public static extern Int32 x86_getGlobalPlacement(Int32 model, out double origin);
 
-		[DllImport(cis2enginedll, EntryPoint = "getGlobalPlacement")]
+		[DllImport(libcis2engine, EntryPoint = "getGlobalPlacement")]
 		public static extern Int64 x64_getGlobalPlacement(Int64 model, out double origin);
 
 		public static Int64 getGlobalPlacement(Int64 model, out double origin)
@@ -11975,10 +11983,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "getGlobalPlacement")]
+		[DllImport(libcis2engine, EntryPoint = "getGlobalPlacement")]
 		public static extern Int32 x86_getGlobalPlacement(Int32 model, [Out] double[] origin);
 
-		[DllImport(cis2enginedll, EntryPoint = "getGlobalPlacement")]
+		[DllImport(libcis2engine, EntryPoint = "getGlobalPlacement")]
 		public static extern Int64 x64_getGlobalPlacement(Int64 model, [Out] double[] origin);
 
 		public static Int64 getGlobalPlacement(Int64 model, [Out] double[] origin)
@@ -11995,15 +12003,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		setGlobalPlacement                                      (https://rdf.bg/cis2doc/CS64/setGlobalPlacement.html)
+		///		setGlobalPlacement                                      (https://rdf.bg/cis2doc/index.html?topic=setGlobalPlacement&lang=CS64)
 		///
 		///	The call setGlobalPlacement allows you to adjust the placement of a model.
 		///	This is all done semantically, i.e. it can be seen as a derived call representing a small SDAI function adjust the origin of a model. 
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "setGlobalPlacement")]
+		[DllImport(libcis2engine, EntryPoint = "setGlobalPlacement")]
 		public static extern Int32 x86_setGlobalPlacement(Int32 model, ref double origin, [param: MarshalAs(UnmanagedType.U1)] bool includeRotation);
 
-		[DllImport(cis2enginedll, EntryPoint = "setGlobalPlacement")]
+		[DllImport(libcis2engine, EntryPoint = "setGlobalPlacement")]
 		public static extern Int64 x64_setGlobalPlacement(Int64 model, ref double origin, [param: MarshalAs(UnmanagedType.U1)] bool includeRotation);
 
 		public static Int64 setGlobalPlacement(Int64 model, ref double origin, [param: MarshalAs(UnmanagedType.U1)] bool includeRotation)
@@ -12021,10 +12029,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "setGlobalPlacement")]
+		[DllImport(libcis2engine, EntryPoint = "setGlobalPlacement")]
 		public static extern Int32 x86_setGlobalPlacement(Int32 model, double[] origin, [param: MarshalAs(UnmanagedType.U1)] bool includeRotation);
 
-		[DllImport(cis2enginedll, EntryPoint = "setGlobalPlacement")]
+		[DllImport(libcis2engine, EntryPoint = "setGlobalPlacement")]
 		public static extern Int64 x64_setGlobalPlacement(Int64 model, double[] origin, [param: MarshalAs(UnmanagedType.U1)] bool includeRotation);
 
 		public static Int64 setGlobalPlacement(Int64 model, double[] origin, [param: MarshalAs(UnmanagedType.U1)] bool includeRotation)
@@ -12041,14 +12049,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		getTimeStamp                                            (https://rdf.bg/cis2doc/CS64/getTimeStamp.html)
+		///		getTimeStamp                                            (https://rdf.bg/cis2doc/index.html?topic=getTimeStamp&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "getTimeStamp")]
+		[DllImport(libcis2engine, EntryPoint = "getTimeStamp")]
 		public static extern Int32 x86_getTimeStamp(Int32 model);
 
-		[DllImport(cis2enginedll, EntryPoint = "getTimeStamp")]
+		[DllImport(libcis2engine, EntryPoint = "getTimeStamp")]
 		public static extern Int64 x64_getTimeStamp(Int64 model);
 
 		public static Int64 getTimeStamp(Int64 model)
@@ -12065,14 +12073,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		setInstanceReference                                    (https://rdf.bg/cis2doc/CS64/setInstanceReference.html)
+		///		setInstanceReference                                    (https://rdf.bg/cis2doc/index.html?topic=setInstanceReference&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "setInstanceReference")]
+		[DllImport(libcis2engine, EntryPoint = "setInstanceReference")]
 		public static extern Int32 x86_setInstanceReference(Int32 instance, Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "setInstanceReference")]
+		[DllImport(libcis2engine, EntryPoint = "setInstanceReference")]
 		public static extern Int64 x64_setInstanceReference(Int64 instance, Int64 value);
 
 		public static Int64 setInstanceReference(Int64 instance, Int64 value)
@@ -12089,14 +12097,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		getInstanceReference                                    (https://rdf.bg/cis2doc/CS64/getInstanceReference.html)
+		///		getInstanceReference                                    (https://rdf.bg/cis2doc/index.html?topic=getInstanceReference&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "getInstanceReference")]
+		[DllImport(libcis2engine, EntryPoint = "getInstanceReference")]
 		public static extern Int32 x86_getInstanceReference(Int32 instance);
 
-		[DllImport(cis2enginedll, EntryPoint = "getInstanceReference")]
+		[DllImport(libcis2engine, EntryPoint = "getInstanceReference")]
 		public static extern Int64 x64_getInstanceReference(Int64 instance);
 
 		public static Int64 getInstanceReference(Int64 instance)
@@ -12113,7 +12121,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		inferenceInstance                                       (https://rdf.bg/cis2doc/CS64/inferenceInstance.html)
+		///		inferenceInstance                                       (https://rdf.bg/cis2doc/index.html?topic=inferenceInstance&lang=CS64)
 		///
 		///	This call allows certain constructs to complete implicitly already available data.
 		///	Specifically for IFC4.3 and higher calls using the instances of the following entities are supported:
@@ -12125,10 +12133,10 @@ namespace RDF
 		///		IfcLinearPlacement => in case CartesianPosition is empty the internally calculated matrix will be
 		///							  represented as an IfcAxis2Placement
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "inferenceInstance")]
+		[DllImport(libcis2engine, EntryPoint = "inferenceInstance")]
 		public static extern Int32 x86_inferenceInstance(Int32 instance);
 
-		[DllImport(cis2enginedll, EntryPoint = "inferenceInstance")]
+		[DllImport(libcis2engine, EntryPoint = "inferenceInstance")]
 		public static extern Int64 x64_inferenceInstance(Int64 instance);
 
 		public static Int64 inferenceInstance(Int64 instance)
@@ -12145,14 +12153,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiValidateSchemaInstance                              (https://rdf.bg/cis2doc/CS64/sdaiValidateSchemaInstance.html)
+		///		sdaiValidateSchemaInstance                              (https://rdf.bg/cis2doc/index.html?topic=sdaiValidateSchemaInstance&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiValidateSchemaInstance")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiValidateSchemaInstance")]
 		public static extern Int32 x86_sdaiValidateSchemaInstance(Int32 instance);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiValidateSchemaInstance")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiValidateSchemaInstance")]
 		public static extern Int64 x64_sdaiValidateSchemaInstance(Int64 instance);
 
 		public static Int64 sdaiValidateSchemaInstance(Int64 instance)
@@ -12173,14 +12181,14 @@ namespace RDF
 		//
 
 		/// <summary>
-		///		engiGetAggrUnknownElement                               (https://rdf.bg/cis2doc/CS64/engiGetAggrUnknownElement.html)
+		///		engiGetAggrUnknownElement                               (https://rdf.bg/cis2doc/index.html?topic=engiGetAggrUnknownElement&lang=CS64)
 		///
 		///	This call is deprecated, please use engiGetAggrType, the index is irrelevant.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAggrUnknownElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrUnknownElement")]
 		public static extern Int32 x86_engiGetAggrUnknownElement(Int32 aggregate, Int32 elementIndex, out Int32 valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAggrUnknownElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrUnknownElement")]
 		public static extern Int64 x64_engiGetAggrUnknownElement(Int64 aggregate, Int64 elementIndex, out Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value);
 
 		public static Int64 engiGetAggrUnknownElement(Int64 aggregate, Int64 elementIndex, out Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value)
@@ -12198,10 +12206,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAggrUnknownElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrUnknownElement")]
 		public static extern Int32 x86_engiGetAggrUnknownElement(Int32 aggregate, Int32 elementIndex, out Int32 valueType, out Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAggrUnknownElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrUnknownElement")]
 		public static extern Int64 x64_engiGetAggrUnknownElement(Int64 aggregate, Int64 elementIndex, out Int64 valueType, out Int64 value);
 
 		public static Int64 engiGetAggrUnknownElement(Int64 aggregate, Int64 elementIndex, out Int64 valueType, out Int64 value)
@@ -12219,10 +12227,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAggrUnknownElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrUnknownElement")]
 		public static extern Int32 x86_engiGetAggrUnknownElement(Int32 aggregate, Int32 elementIndex, out Int32 valueType, out double value);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAggrUnknownElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrUnknownElement")]
 		public static extern Int64 x64_engiGetAggrUnknownElement(Int64 aggregate, Int64 elementIndex, out Int64 valueType, out double value);
 
 		public static Int64 engiGetAggrUnknownElement(Int64 aggregate, Int64 elementIndex, out Int64 valueType, out double value)
@@ -12240,10 +12248,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAggrUnknownElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrUnknownElement")]
 		public static extern Int32 x86_engiGetAggrUnknownElement(Int32 aggregate, Int32 elementIndex, out Int32 valueType, out IntPtr value);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAggrUnknownElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrUnknownElement")]
 		public static extern Int64 x64_engiGetAggrUnknownElement(Int64 aggregate, Int64 elementIndex, out Int64 valueType, out IntPtr value);
 
 		public static Int64 engiGetAggrUnknownElement(Int64 aggregate, Int64 elementIndex, out Int64 valueType, out IntPtr value)
@@ -12262,16 +12270,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityAttributeByIndex                           (https://rdf.bg/cis2doc/CS64/engiGetEntityAttributeByIndex.html)
+		///		engiGetEntityAttributeByIndex                           (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityAttributeByIndex&lang=CS64)
 		///
 		///	Return attribute definition from attribute index.
 		///
 		///	This call is deprecated, use SdaiAttr or attribute name as primary data and engiGetEntityAttributePosition.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityAttributeByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityAttributeByIndex")]
 		public static extern Int32 x86_engiGetEntityAttributeByIndex(Int32 entity, Int32 index, [param: MarshalAs(UnmanagedType.U1)] bool countedWithParents, [param: MarshalAs(UnmanagedType.U1)] bool countedWithInverse);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityAttributeByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityAttributeByIndex")]
 		public static extern Int64 x64_engiGetEntityAttributeByIndex(Int64 entity, Int64 index, [param: MarshalAs(UnmanagedType.U1)] bool countedWithParents, [param: MarshalAs(UnmanagedType.U1)] bool countedWithInverse);
 
 		public static Int64 engiGetEntityAttributeByIndex(Int64 entity, Int64 index, [param: MarshalAs(UnmanagedType.U1)] bool countedWithParents, [param: MarshalAs(UnmanagedType.U1)] bool countedWithInverse)
@@ -12288,17 +12296,17 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		iterateOverProperties                                   (https://rdf.bg/cis2doc/CS64/iterateOverProperties.html)
+		///		iterateOverProperties                                   (https://rdf.bg/cis2doc/index.html?topic=iterateOverProperties&lang=CS64)
 		///
 		///	This function iterated over all available attributes of a specific given entity.
 		///	This call is typically used in combination with iterateOverInstances(..).
 		///
 		///	This call is deprecated, use engiGetEntityAttributeByIterator.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "iterateOverProperties")]
+		[DllImport(libcis2engine, EntryPoint = "iterateOverProperties")]
 		public static extern Int32 x86_iterateOverProperties(Int32 entity, Int32 index);
 
-		[DllImport(cis2enginedll, EntryPoint = "iterateOverProperties")]
+		[DllImport(libcis2engine, EntryPoint = "iterateOverProperties")]
 		public static extern Int64 x64_iterateOverProperties(Int64 entity, Int64 index);
 
 		public static Int64 iterateOverProperties(Int64 entity, Int64 index)
@@ -12315,14 +12323,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityAttributeIndex                             (https://rdf.bg/cis2doc/CS64/engiGetEntityAttributeIndex.html)
+		///		engiGetEntityAttributeIndex                             (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityAttributeIndex&lang=CS64)
 		///
 		///	This call is deprecated, use engiGetEntityAttributePosition.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityAttributeIndex")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityAttributeIndex")]
 		public static extern Int32 x86_engiGetEntityAttributeIndex(Int32 entity, string attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityAttributeIndex")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityAttributeIndex")]
 		public static extern Int64 x64_engiGetEntityAttributeIndex(Int64 entity, string attributeName);
 
 		public static Int64 engiGetEntityAttributeIndex(Int64 entity, string attributeName)
@@ -12338,10 +12346,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityAttributeIndex")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityAttributeIndex")]
 		public static extern Int32 x86_engiGetEntityAttributeIndex(Int32 entity, byte[] attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityAttributeIndex")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityAttributeIndex")]
 		public static extern Int64 x64_engiGetEntityAttributeIndex(Int64 entity, byte[] attributeName);
 
 		public static Int64 engiGetEntityAttributeIndex(Int64 entity, byte[] attributeName)
@@ -12358,14 +12366,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityAttributeIndexEx                           (https://rdf.bg/cis2doc/CS64/engiGetEntityAttributeIndexEx.html)
+		///		engiGetEntityAttributeIndexEx                           (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityAttributeIndexEx&lang=CS64)
 		///
 		///	This call is deprecated, use engiGetEntityAttributePosition.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityAttributeIndexEx")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityAttributeIndexEx")]
 		public static extern Int32 x86_engiGetEntityAttributeIndexEx(Int32 entity, string attributeName, [param: MarshalAs(UnmanagedType.U1)] bool countedWithParents, [param: MarshalAs(UnmanagedType.U1)] bool countedWithInverse);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityAttributeIndexEx")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityAttributeIndexEx")]
 		public static extern Int64 x64_engiGetEntityAttributeIndexEx(Int64 entity, string attributeName, [param: MarshalAs(UnmanagedType.U1)] bool countedWithParents, [param: MarshalAs(UnmanagedType.U1)] bool countedWithInverse);
 
 		public static Int64 engiGetEntityAttributeIndexEx(Int64 entity, string attributeName, [param: MarshalAs(UnmanagedType.U1)] bool countedWithParents, [param: MarshalAs(UnmanagedType.U1)] bool countedWithInverse)
@@ -12381,10 +12389,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityAttributeIndexEx")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityAttributeIndexEx")]
 		public static extern Int32 x86_engiGetEntityAttributeIndexEx(Int32 entity, byte[] attributeName, [param: MarshalAs(UnmanagedType.U1)] bool countedWithParents, [param: MarshalAs(UnmanagedType.U1)] bool countedWithInverse);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityAttributeIndexEx")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityAttributeIndexEx")]
 		public static extern Int64 x64_engiGetEntityAttributeIndexEx(Int64 entity, byte[] attributeName, [param: MarshalAs(UnmanagedType.U1)] bool countedWithParents, [param: MarshalAs(UnmanagedType.U1)] bool countedWithInverse);
 
 		public static Int64 engiGetEntityAttributeIndexEx(Int64 entity, byte[] attributeName, [param: MarshalAs(UnmanagedType.U1)] bool countedWithParents, [param: MarshalAs(UnmanagedType.U1)] bool countedWithInverse)
@@ -12401,14 +12409,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityArgumentName                               (https://rdf.bg/cis2doc/CS64/engiGetEntityArgumentName.html)
+		///		engiGetEntityArgumentName                               (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityArgumentName&lang=CS64)
 		///
 		///	This call is deprecated, use engiGetEntityAttributeByIterator, engiGetAttrName.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityArgumentName")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityArgumentName")]
 		public static extern IntPtr x86_engiGetEntityArgumentName(Int32 entity, Int32 index, Int32 valueType, out IntPtr attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityArgumentName")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityArgumentName")]
 		public static extern IntPtr x64_engiGetEntityArgumentName(Int64 entity, Int64 index, Int64 valueType, out IntPtr attributeName);
 
 		public static IntPtr engiGetEntityArgumentName(Int64 entity, Int64 index, Int64 valueType, out IntPtr attributeName)
@@ -12426,14 +12434,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityArgumentType                               (https://rdf.bg/cis2doc/CS64/engiGetEntityArgumentType.html)
+		///		engiGetEntityArgumentType                               (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityArgumentType&lang=CS64)
 		///
 		///	This call is deprecated, use engiGetEntityAttributeByIterator, engiGetAttrType.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityArgumentType")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityArgumentType")]
 		public static extern void x86_engiGetEntityArgumentType(Int32 entity, Int32 index, out Int32 attributeType);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityArgumentType")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityArgumentType")]
 		public static extern void x64_engiGetEntityArgumentType(Int64 entity, Int64 index, out Int64 attributeType);
 
 		public static void engiGetEntityArgumentType(Int64 entity, Int64 index, out Int64 attributeType)
@@ -12450,14 +12458,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAttrOptional                                     (https://rdf.bg/cis2doc/CS64/engiGetAttrOptional.html)
+		///		engiGetAttrOptional                                     (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrOptional&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiIsAttrOptional(..) instead.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrOptional")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrOptional")]
 		public static extern Int32 x86_engiGetAttrOptional(Int32 attribute);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrOptional")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrOptional")]
 		public static extern Int64 x64_engiGetAttrOptional(Int64 attribute);
 
 		public static Int64 engiGetAttrOptional(Int64 attribute)
@@ -12474,7 +12482,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAttrOptionalBN                                   (https://rdf.bg/cis2doc/CS64/engiGetAttrOptionalBN.html)
+		///		engiGetAttrOptionalBN                                   (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrOptionalBN&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiIsAttrOptionalBN(..) instead.
 		///
@@ -12486,10 +12494,10 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrOptionalBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrOptionalBN")]
 		public static extern Int32 x86_engiGetAttrOptionalBN(Int32 entity, string attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrOptionalBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrOptionalBN")]
 		public static extern Int64 x64_engiGetAttrOptionalBN(Int64 entity, string attributeName);
 
 		public static Int64 engiGetAttrOptionalBN(Int64 entity, string attributeName)
@@ -12505,10 +12513,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrOptionalBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrOptionalBN")]
 		public static extern Int32 x86_engiGetAttrOptionalBN(Int32 entity, byte[] attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrOptionalBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrOptionalBN")]
 		public static extern Int64 x64_engiGetAttrOptionalBN(Int64 entity, byte[] attributeName);
 
 		public static Int64 engiGetAttrOptionalBN(Int64 entity, byte[] attributeName)
@@ -12525,14 +12533,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAttrInverse                                      (https://rdf.bg/cis2doc/CS64/engiGetAttrInverse.html)
+		///		engiGetAttrInverse                                      (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrInverse&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiIsAttrInverse(..) instead.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrInverse")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrInverse")]
 		public static extern Int32 x86_engiGetAttrInverse(Int32 attribute);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrInverse")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrInverse")]
 		public static extern Int64 x64_engiGetAttrInverse(Int64 attribute);
 
 		public static Int64 engiGetAttrInverse(Int64 attribute)
@@ -12549,7 +12557,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAttrInverseBN                                    (https://rdf.bg/cis2doc/CS64/engiGetAttrInverseBN.html)
+		///		engiGetAttrInverseBN                                    (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrInverseBN&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiIsAttrInverseBN(..) instead.
 		///
@@ -12561,10 +12569,10 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrInverseBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrInverseBN")]
 		public static extern Int32 x86_engiGetAttrInverseBN(Int32 entity, string attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrInverseBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrInverseBN")]
 		public static extern Int64 x64_engiGetAttrInverseBN(Int64 entity, string attributeName);
 
 		public static Int64 engiGetAttrInverseBN(Int64 entity, string attributeName)
@@ -12580,10 +12588,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrInverseBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrInverseBN")]
 		public static extern Int32 x86_engiGetAttrInverseBN(Int32 entity, byte[] attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrInverseBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrInverseBN")]
 		public static extern Int64 x64_engiGetAttrInverseBN(Int64 entity, byte[] attributeName);
 
 		public static Int64 engiGetAttrInverseBN(Int64 entity, byte[] attributeName)
@@ -12600,14 +12608,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiAttrIsInverse                                       (https://rdf.bg/cis2doc/CS64/engiAttrIsInverse.html)
+		///		engiAttrIsInverse                                       (https://rdf.bg/cis2doc/index.html?topic=engiAttrIsInverse&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiIsAttrInverse(..) instead.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiAttrIsInverse")]
+		[DllImport(libcis2engine, EntryPoint = "engiAttrIsInverse")]
 		public static extern Int32 x86_engiAttrIsInverse(Int32 attribute);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiAttrIsInverse")]
+		[DllImport(libcis2engine, EntryPoint = "engiAttrIsInverse")]
 		public static extern Int64 x64_engiAttrIsInverse(Int64 attribute);
 
 		public static Int64 engiAttrIsInverse(Int64 attribute)
@@ -12624,14 +12632,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAttrDomain                                       (https://rdf.bg/cis2doc/CS64/engiGetAttrDomain.html)
+		///		engiGetAttrDomain                                       (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrDomain&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiGetAttrDomainName(..) instead.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrDomain")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDomain")]
 		public static extern IntPtr x86_engiGetAttrDomain(Int32 attribute, out IntPtr domainName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrDomain")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDomain")]
 		public static extern IntPtr x64_engiGetAttrDomain(Int64 attribute, out IntPtr domainName);
 
 		public static IntPtr engiGetAttrDomain(Int64 attribute, out IntPtr domainName)
@@ -12649,7 +12657,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAttrDomainBN                                     (https://rdf.bg/cis2doc/CS64/engiGetAttrDomainBN.html)
+		///		engiGetAttrDomainBN                                     (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrDomainBN&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiGetAttrDomainNameBN(..) instead.
 		///
@@ -12662,10 +12670,10 @@ namespace RDF
 		///				domainName
 		///			);
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrDomainBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDomainBN")]
 		public static extern IntPtr x86_engiGetAttrDomainBN(Int32 entity, string attributeName, out IntPtr domainName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrDomainBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDomainBN")]
 		public static extern IntPtr x64_engiGetAttrDomainBN(Int64 entity, string attributeName, out IntPtr domainName);
 
 		public static IntPtr engiGetAttrDomainBN(Int64 entity, string attributeName, out IntPtr domainName)
@@ -12682,10 +12690,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrDomainBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDomainBN")]
 		public static extern IntPtr x86_engiGetAttrDomainBN(Int32 entity, byte[] attributeName, out IntPtr domainName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrDomainBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDomainBN")]
 		public static extern IntPtr x64_engiGetAttrDomainBN(Int64 entity, byte[] attributeName, out IntPtr domainName);
 
 		public static IntPtr engiGetAttrDomainBN(Int64 entity, byte[] attributeName, out IntPtr domainName)
@@ -12703,14 +12711,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityIsAbstract                                 (https://rdf.bg/cis2doc/CS64/engiGetEntityIsAbstract.html)
+		///		engiGetEntityIsAbstract                                 (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityIsAbstract&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiIsEntityAbstract(..) instead.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityIsAbstract")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityIsAbstract")]
 		public static extern Int32 x86_engiGetEntityIsAbstract(Int32 entity);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityIsAbstract")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityIsAbstract")]
 		public static extern Int64 x64_engiGetEntityIsAbstract(Int64 entity);
 
 		public static Int64 engiGetEntityIsAbstract(Int64 entity)
@@ -12727,7 +12735,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityIsAbstractBN                               (https://rdf.bg/cis2doc/CS64/engiGetEntityIsAbstractBN.html)
+		///		engiGetEntityIsAbstractBN                               (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityIsAbstractBN&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiIsEntityAbstractBN(..) instead.
 		///
@@ -12739,10 +12747,10 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityIsAbstractBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityIsAbstractBN")]
 		public static extern Int32 x86_engiGetEntityIsAbstractBN(Int32 model, string entityName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityIsAbstractBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityIsAbstractBN")]
 		public static extern Int64 x64_engiGetEntityIsAbstractBN(Int64 model, string entityName);
 
 		public static Int64 engiGetEntityIsAbstractBN(Int64 model, string entityName)
@@ -12758,10 +12766,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityIsAbstractBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityIsAbstractBN")]
 		public static extern Int32 x86_engiGetEntityIsAbstractBN(Int32 model, byte[] entityName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityIsAbstractBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityIsAbstractBN")]
 		public static extern Int64 x64_engiGetEntityIsAbstractBN(Int64 model, byte[] entityName);
 
 		public static Int64 engiGetEntityIsAbstractBN(Int64 model, byte[] entityName)
@@ -12778,14 +12786,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAttributeTraits                                  (https://rdf.bg/cis2doc/CS64/engiGetAttributeTraits.html)
+		///		engiGetAttributeTraits                                  (https://rdf.bg/cis2doc/index.html?topic=engiGetAttributeTraits&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiGetAttrTraits(..) instead.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttributeTraits")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttributeTraits")]
 		public static extern void x86_engiGetAttributeTraits(Int32 attribute, out IntPtr name, out Int32 definingEntity, [param: MarshalAs(UnmanagedType.U1)] out bool isExplicit, [param: MarshalAs(UnmanagedType.U1)] out bool isInverse, out enum_express_data_type attrType, out Int32 domainEntity, out Int32 aggregationDefinition, [param: MarshalAs(UnmanagedType.U1)] out bool isOptional);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttributeTraits")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttributeTraits")]
 		public static extern void x64_engiGetAttributeTraits(Int64 attribute, out IntPtr name, out Int64 definingEntity, [param: MarshalAs(UnmanagedType.U1)] out bool isExplicit, [param: MarshalAs(UnmanagedType.U1)] out bool isInverse, out enum_express_data_type attrType, out Int64 domainEntity, out Int64 aggregationDefinition, [param: MarshalAs(UnmanagedType.U1)] out bool isOptional);
 
 		public static void engiGetAttributeTraits(Int64 attribute, out IntPtr name, out Int64 definingEntity, [param: MarshalAs(UnmanagedType.U1)] out bool isExplicit, [param: MarshalAs(UnmanagedType.U1)] out bool isInverse, out enum_express_data_type attrType, out Int64 domainEntity, out Int64 aggregationDefinition, [param: MarshalAs(UnmanagedType.U1)] out bool isOptional)
@@ -12809,14 +12817,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityNoArguments                                (https://rdf.bg/cis2doc/CS64/engiGetEntityNoArguments.html)
+		///		engiGetEntityNoArguments                                (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityNoArguments&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiGetEntityNoAttributes(..) instead.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityNoArguments")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityNoArguments")]
 		public static extern Int32 x86_engiGetEntityNoArguments(Int32 entity);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityNoArguments")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityNoArguments")]
 		public static extern Int64 x64_engiGetEntityNoArguments(Int64 entity);
 
 		public static Int64 engiGetEntityNoArguments(Int64 entity)
@@ -12833,14 +12841,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetArgumentType                                     (https://rdf.bg/cis2doc/CS64/engiGetArgumentType.html)
+		///		engiGetArgumentType                                     (https://rdf.bg/cis2doc/index.html?topic=engiGetArgumentType&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiGetAttrType(..) instead.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetArgumentType")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetArgumentType")]
 		public static extern Int32 x86_engiGetArgumentType(Int32 attribute);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetArgumentType")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetArgumentType")]
 		public static extern Int64 x64_engiGetArgumentType(Int64 attribute);
 
 		public static Int64 engiGetArgumentType(Int64 attribute)
@@ -12857,14 +12865,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAttributeType                                    (https://rdf.bg/cis2doc/CS64/engiGetAttributeType.html)
+		///		engiGetAttributeType                                    (https://rdf.bg/cis2doc/index.html?topic=engiGetAttributeType&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiGetAttrType(..) instead.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttributeType")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttributeType")]
 		public static extern Int32 x86_engiGetAttributeType(Int32 attribute);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttributeType")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttributeType")]
 		public static extern Int64 x64_engiGetAttributeType(Int64 attribute);
 
 		public static Int64 engiGetAttributeType(Int64 attribute)
@@ -12881,14 +12889,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityArgumentIndex                              (https://rdf.bg/cis2doc/CS64/engiGetEntityArgumentIndex.html)
+		///		engiGetEntityArgumentIndex                              (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityArgumentIndex&lang=CS64)
 		///
 		///	This call is deprecated, use engiGetEntityAttributePosition instead.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityArgumentIndex")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityArgumentIndex")]
 		public static extern Int32 x86_engiGetEntityArgumentIndex(Int32 entity, string argumentName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityArgumentIndex")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityArgumentIndex")]
 		public static extern Int64 x64_engiGetEntityArgumentIndex(Int64 entity, string argumentName);
 
 		public static Int64 engiGetEntityArgumentIndex(Int64 entity, string argumentName)
@@ -12904,10 +12912,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityArgumentIndex")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityArgumentIndex")]
 		public static extern Int32 x86_engiGetEntityArgumentIndex(Int32 entity, byte[] argumentName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityArgumentIndex")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityArgumentIndex")]
 		public static extern Int64 x64_engiGetEntityArgumentIndex(Int64 entity, byte[] argumentName);
 
 		public static Int64 engiGetEntityArgumentIndex(Int64 entity, byte[] argumentName)
@@ -12924,14 +12932,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAggrElement                                      (https://rdf.bg/cis2doc/CS64/engiGetAggrElement.html)
+		///		engiGetAggrElement                                      (https://rdf.bg/cis2doc/index.html?topic=engiGetAggrElement&lang=CS64)
 		///
 		///	This call is deprecated, please use call sdaiGetAggrByIndex(..) instead.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAggrElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrElement")]
 		public static extern Int32 x86_engiGetAggrElement(Int32 aggregate, Int32 index, Int32 valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAggrElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrElement")]
 		public static extern Int64 x64_engiGetAggrElement(Int64 aggregate, Int64 index, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value);
 
 		public static Int64 engiGetAggrElement(Int64 aggregate, Int64 index, Int64 valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value)
@@ -12948,10 +12956,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAggrElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrElement")]
 		public static extern Int32 x86_engiGetAggrElement(Int32 aggregate, Int32 index, Int32 valueType, out Int32 value);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAggrElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrElement")]
 		public static extern Int64 x64_engiGetAggrElement(Int64 aggregate, Int64 index, Int64 valueType, out Int64 value);
 
 		public static Int64 engiGetAggrElement(Int64 aggregate, Int64 index, Int64 valueType, out Int64 value)
@@ -12968,10 +12976,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAggrElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrElement")]
 		public static extern Int32 x86_engiGetAggrElement(Int32 aggregate, Int32 index, Int32 valueType, out double value);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAggrElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrElement")]
 		public static extern Int64 x64_engiGetAggrElement(Int64 aggregate, Int64 index, Int64 valueType, out double value);
 
 		public static Int64 engiGetAggrElement(Int64 aggregate, Int64 index, Int64 valueType, out double value)
@@ -12988,10 +12996,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAggrElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrElement")]
 		public static extern Int32 x86_engiGetAggrElement(Int32 aggregate, Int32 index, Int32 valueType, out IntPtr value);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAggrElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrElement")]
 		public static extern Int64 x64_engiGetAggrElement(Int64 aggregate, Int64 index, Int64 valueType, out IntPtr value);
 
 		public static Int64 engiGetAggrElement(Int64 aggregate, Int64 index, Int64 valueType, out IntPtr value)
@@ -13026,14 +13034,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityArgument                                   (https://rdf.bg/cis2doc/CS64/engiGetEntityArgument.html)
+		///		engiGetEntityArgument                                   (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityArgument&lang=CS64)
 		///
 		///	This call is deprecated, please use call sdaiGetAttrDefinition(..) instead.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityArgument")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityArgument")]
 		public static extern Int32 x86_engiGetEntityArgument(Int32 entity, string argumentName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityArgument")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityArgument")]
 		public static extern Int64 x64_engiGetEntityArgument(Int64 entity, string argumentName);
 
 		public static Int64 engiGetEntityArgument(Int64 entity, string argumentName)
@@ -13049,10 +13057,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityArgument")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityArgument")]
 		public static extern Int32 x86_engiGetEntityArgument(Int32 entity, byte[] argumentName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetEntityArgument")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityArgument")]
 		public static extern Int64 x64_engiGetEntityArgument(Int64 entity, byte[] argumentName);
 
 		public static Int64 engiGetEntityArgument(Int64 entity, byte[] argumentName)
@@ -13069,14 +13077,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetADBTypePathx                                     (https://rdf.bg/cis2doc/CS64/sdaiGetADBTypePathx.html)
+		///		sdaiGetADBTypePathx                                     (https://rdf.bg/cis2doc/index.html?topic=sdaiGetADBTypePathx&lang=CS64)
 		///
 		///	This call is deprecated, please use call sdaiGetADBTypePath(..) instead.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetADBTypePathx")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetADBTypePathx")]
 		public static extern IntPtr x86_sdaiGetADBTypePathx(Int32 ADB, Int32 typeNameNumber, out IntPtr path);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiGetADBTypePathx")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetADBTypePathx")]
 		public static extern IntPtr x64_sdaiGetADBTypePathx(Int64 ADB, Int64 typeNameNumber, out IntPtr path);
 
 		public static IntPtr sdaiGetADBTypePathx(Int64 ADB, Int64 typeNameNumber, out IntPtr path)
@@ -13103,14 +13111,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		xxxxOpenModelByStream                                   (https://rdf.bg/cis2doc/CS64/xxxxOpenModelByStream.html)
+		///		xxxxOpenModelByStream                                   (https://rdf.bg/cis2doc/index.html?topic=xxxxOpenModelByStream&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiOpenModelByStream(..) instead.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "xxxxOpenModelByStream")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxOpenModelByStream")]
 		public static extern Int32 x86_xxxxOpenModelByStream(Int32 repository, [MarshalAs(UnmanagedType.FunctionPtr)] ReadCallBackFunction callback, string schemaName);
 
-		[DllImport(cis2enginedll, EntryPoint = "xxxxOpenModelByStream")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxOpenModelByStream")]
 		public static extern Int64 x64_xxxxOpenModelByStream(Int64 repository, [MarshalAs(UnmanagedType.FunctionPtr)] ReadCallBackFunction callback, string schemaName);
 
 		public static Int64 xxxxOpenModelByStream(Int64 repository, [MarshalAs(UnmanagedType.FunctionPtr)] ReadCallBackFunction callback, string schemaName)
@@ -13126,10 +13134,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "xxxxOpenModelByStream")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxOpenModelByStream")]
 		public static extern Int32 x86_xxxxOpenModelByStream(Int32 repository, [MarshalAs(UnmanagedType.FunctionPtr)] ReadCallBackFunction callback, byte[] schemaName);
 
-		[DllImport(cis2enginedll, EntryPoint = "xxxxOpenModelByStream")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxOpenModelByStream")]
 		public static extern Int64 x64_xxxxOpenModelByStream(Int64 repository, [MarshalAs(UnmanagedType.FunctionPtr)] ReadCallBackFunction callback, byte[] schemaName);
 
 		public static Int64 xxxxOpenModelByStream(Int64 repository, [MarshalAs(UnmanagedType.FunctionPtr)] ReadCallBackFunction callback, byte[] schemaName)
@@ -13146,14 +13154,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiplusGetAggregationType                              (https://rdf.bg/cis2doc/CS64/sdaiplusGetAggregationType.html)
+		///		sdaiplusGetAggregationType                              (https://rdf.bg/cis2doc/index.html?topic=sdaiplusGetAggregationType&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiGetAttrType(..) instead.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "sdaiplusGetAggregationType")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiplusGetAggregationType")]
 		public static extern Int32 x86_sdaiplusGetAggregationType(Int32 instance, Int32 aggregate);
 
-		[DllImport(cis2enginedll, EntryPoint = "sdaiplusGetAggregationType")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiplusGetAggregationType")]
 		public static extern Int64 x64_sdaiplusGetAggregationType(Int64 instance, Int64 aggregate);
 
 		public static Int64 sdaiplusGetAggregationType(Int64 instance, Int64 aggregate)
@@ -13170,14 +13178,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		xxxxGetAttrType                                         (https://rdf.bg/cis2doc/CS64/xxxxGetAttrType.html)
+		///		xxxxGetAttrType                                         (https://rdf.bg/cis2doc/index.html?topic=xxxxGetAttrType&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiGetAttrType(..) instead.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "xxxxGetAttrType")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetAttrType")]
 		public static extern Int32 x86_xxxxGetAttrType(Int32 instance, Int32 attribute, out IntPtr attributeType);
 
-		[DllImport(cis2enginedll, EntryPoint = "xxxxGetAttrType")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetAttrType")]
 		public static extern Int64 x64_xxxxGetAttrType(Int64 instance, Int64 attribute, out IntPtr attributeType);
 
 		public static Int64 xxxxGetAttrType(Int64 instance, Int64 attribute, out IntPtr attributeType)
@@ -13195,7 +13203,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		xxxxGetAttrTypeBN                                       (https://rdf.bg/cis2doc/CS64/xxxxGetAttrTypeBN.html)
+		///		xxxxGetAttrTypeBN                                       (https://rdf.bg/cis2doc/index.html?topic=xxxxGetAttrTypeBN&lang=CS64)
 		///
 		///	This call is deprecated, please use calls engiGetAttrTypeBN(..) instead.
 		///
@@ -13211,10 +13219,10 @@ namespace RDF
 		///				attributeType
 		///			);
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "xxxxGetAttrTypeBN")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetAttrTypeBN")]
 		public static extern Int32 x86_xxxxGetAttrTypeBN(Int32 instance, string attributeName, out IntPtr attributeType);
 
-		[DllImport(cis2enginedll, EntryPoint = "xxxxGetAttrTypeBN")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetAttrTypeBN")]
 		public static extern Int64 x64_xxxxGetAttrTypeBN(Int64 instance, string attributeName, out IntPtr attributeType);
 
 		public static Int64 xxxxGetAttrTypeBN(Int64 instance, string attributeName, out IntPtr attributeType)
@@ -13231,10 +13239,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "xxxxGetAttrTypeBN")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetAttrTypeBN")]
 		public static extern Int32 x86_xxxxGetAttrTypeBN(Int32 instance, byte[] attributeName, out IntPtr attributeType);
 
-		[DllImport(cis2enginedll, EntryPoint = "xxxxGetAttrTypeBN")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetAttrTypeBN")]
 		public static extern Int64 x64_xxxxGetAttrTypeBN(Int64 instance, byte[] attributeName, out IntPtr attributeType);
 
 		public static Int64 xxxxGetAttrTypeBN(Int64 instance, byte[] attributeName, out IntPtr attributeType)
@@ -13252,14 +13260,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetSPFFHeaderItemUnicode                                (https://rdf.bg/cis2doc/CS64/GetSPFFHeaderItemUnicode.html)
+		///		GetSPFFHeaderItemUnicode                                (https://rdf.bg/cis2doc/index.html?topic=GetSPFFHeaderItemUnicode&lang=CS64)
 		///
 		///	This call is deprecated, please use call GetSPFFHeaderItem instead
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "GetSPFFHeaderItemUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "GetSPFFHeaderItemUnicode")]
 		public static extern Int32 x86_GetSPFFHeaderItemUnicode(Int32 model, Int32 itemIndex, Int32 itemSubIndex, byte[] buffer, Int32 bufferLength);
 
-		[DllImport(cis2enginedll, EntryPoint = "GetSPFFHeaderItemUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "GetSPFFHeaderItemUnicode")]
 		public static extern Int64 x64_GetSPFFHeaderItemUnicode(Int64 model, Int64 itemIndex, Int64 itemSubIndex, byte[] buffer, Int64 bufferLength);
 
 		public static Int64 GetSPFFHeaderItemUnicode(Int64 model, Int64 itemIndex, Int64 itemSubIndex, byte[] buffer, Int64 bufferLength)
@@ -13276,17 +13284,17 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAttrIndex                                        (https://rdf.bg/cis2doc/CS64/engiGetAttrIndex.html)
+		///		engiGetAttrIndex                                        (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrIndex&lang=CS64)
 		///
 		///	This call works for non-complex entities and entities without multiple inheritance,
 		///	it is advised not to use this call for other schemas.
 		///
 		///	This call is deprecated, use call engiGetEntityAttributePosition instead.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrIndex")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrIndex")]
 		public static extern Int32 x86_engiGetAttrIndex(Int32 attribute);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrIndex")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrIndex")]
 		public static extern Int64 x64_engiGetAttrIndex(Int64 attribute);
 
 		public static Int64 engiGetAttrIndex(Int64 attribute)
@@ -13303,7 +13311,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAttrIndexBN                                      (https://rdf.bg/cis2doc/CS64/engiGetAttrIndexBN.html)
+		///		engiGetAttrIndexBN                                      (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrIndexBN&lang=CS64)
 		///
 		///	This call works for non-complex entities and entities without multiple inheritance,
 		///	it is advised not to use this call for other schemas.
@@ -13318,10 +13326,10 @@ namespace RDF
 		///
 		///	This call is deprecated, use call engiGetEntityAttributePosition instead.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrIndexBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrIndexBN")]
 		public static extern Int32 x86_engiGetAttrIndexBN(Int32 entity, string attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrIndexBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrIndexBN")]
 		public static extern Int64 x64_engiGetAttrIndexBN(Int64 entity, string attributeName);
 
 		public static Int64 engiGetAttrIndexBN(Int64 entity, string attributeName)
@@ -13337,10 +13345,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrIndexBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrIndexBN")]
 		public static extern Int32 x86_engiGetAttrIndexBN(Int32 entity, byte[] attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrIndexBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrIndexBN")]
 		public static extern Int64 x64_engiGetAttrIndexBN(Int64 entity, byte[] attributeName);
 
 		public static Int64 engiGetAttrIndexBN(Int64 entity, byte[] attributeName)
@@ -13357,17 +13365,17 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAttrIndexEx                                      (https://rdf.bg/cis2doc/CS64/engiGetAttrIndexEx.html)
+		///		engiGetAttrIndexEx                                      (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrIndexEx&lang=CS64)
 		///
 		///	This call works for non-complex entities and entities without multiple inheritance,
 		///	it is advised not to use this call for other schemas.
 		///
 		///	This call is deprecated, use call engiGetEntityAttributePosition instead.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrIndexEx")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrIndexEx")]
 		public static extern Int32 x86_engiGetAttrIndexEx(Int32 attribute, [param: MarshalAs(UnmanagedType.U1)] bool countedWithParents, [param: MarshalAs(UnmanagedType.U1)] bool countedWithInverse);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrIndexEx")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrIndexEx")]
 		public static extern Int64 x64_engiGetAttrIndexEx(Int64 attribute, [param: MarshalAs(UnmanagedType.U1)] bool countedWithParents, [param: MarshalAs(UnmanagedType.U1)] bool countedWithInverse);
 
 		public static Int64 engiGetAttrIndexEx(Int64 attribute, [param: MarshalAs(UnmanagedType.U1)] bool countedWithParents, [param: MarshalAs(UnmanagedType.U1)] bool countedWithInverse)
@@ -13384,7 +13392,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAttrIndexExBN                                    (https://rdf.bg/cis2doc/CS64/engiGetAttrIndexExBN.html)
+		///		engiGetAttrIndexExBN                                    (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrIndexExBN&lang=CS64)
 		///
 		///	This call works for non-complex entities and entities without multiple inheritance,
 		///	it is advised not to use this call for other schemas.
@@ -13401,10 +13409,10 @@ namespace RDF
 		///
 		///	This call is deprecated, use call engiGetEntityAttributePosition instead.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrIndexExBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrIndexExBN")]
 		public static extern Int32 x86_engiGetAttrIndexExBN(Int32 entity, string attributeName, [param: MarshalAs(UnmanagedType.U1)] bool countedWithParents, [param: MarshalAs(UnmanagedType.U1)] bool countedWithInverse);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrIndexExBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrIndexExBN")]
 		public static extern Int64 x64_engiGetAttrIndexExBN(Int64 entity, string attributeName, [param: MarshalAs(UnmanagedType.U1)] bool countedWithParents, [param: MarshalAs(UnmanagedType.U1)] bool countedWithInverse);
 
 		public static Int64 engiGetAttrIndexExBN(Int64 entity, string attributeName, [param: MarshalAs(UnmanagedType.U1)] bool countedWithParents, [param: MarshalAs(UnmanagedType.U1)] bool countedWithInverse)
@@ -13420,10 +13428,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrIndexExBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrIndexExBN")]
 		public static extern Int32 x86_engiGetAttrIndexExBN(Int32 entity, byte[] attributeName, [param: MarshalAs(UnmanagedType.U1)] bool countedWithParents, [param: MarshalAs(UnmanagedType.U1)] bool countedWithInverse);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrIndexExBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrIndexExBN")]
 		public static extern Int64 x64_engiGetAttrIndexExBN(Int64 entity, byte[] attributeName, [param: MarshalAs(UnmanagedType.U1)] bool countedWithParents, [param: MarshalAs(UnmanagedType.U1)] bool countedWithInverse);
 
 		public static Int64 engiGetAttrIndexExBN(Int64 entity, byte[] attributeName, [param: MarshalAs(UnmanagedType.U1)] bool countedWithParents, [param: MarshalAs(UnmanagedType.U1)] bool countedWithInverse)
@@ -13440,16 +13448,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAttrNameByIndex                                  (https://rdf.bg/cis2doc/CS64/engiGetAttrNameByIndex.html)
+		///		engiGetAttrNameByIndex                                  (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrNameByIndex&lang=CS64)
 		///
 		///	This call can be used to retrieve the name of the n-th argument of the given entity. Arguments of parent entities are included in the index. Both explicit and inverse attributes are included.
 		///
 		///	This call is deprecated, use SdaiAttr or attribute name as primary data and engiGetEntityAttributePosition.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrNameByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrNameByIndex")]
 		public static extern IntPtr x86_engiGetAttrNameByIndex(Int32 entity, Int32 index, Int32 valueType, out IntPtr attributeName);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrNameByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrNameByIndex")]
 		public static extern IntPtr x64_engiGetAttrNameByIndex(Int64 entity, Int64 index, Int64 valueType, out IntPtr attributeName);
 
 		public static IntPtr engiGetAttrNameByIndex(Int64 entity, Int64 index, Int64 valueType, out IntPtr attributeName)
@@ -13476,17 +13484,17 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAttrTypeByIndex                                  (https://rdf.bg/cis2doc/CS64/engiGetAttrTypeByIndex.html)
+		///		engiGetAttrTypeByIndex                                  (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrTypeByIndex&lang=CS64)
 		///
 		///	This call can be used to retrieve the type of the n-th argument of the given entity. In case of a select argument no relevant information is given by this call as it depends on the instance.
 		///	Arguments of parent entities are included in the index. Both explicit and inverse attributes are included.
 		///
 		///	This call is deprecated, use engiGetEntityAttributePosition, engiGetEntityAttributeByIterator, engiGetAttrType.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrTypeByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrTypeByIndex")]
 		public static extern void x86_engiGetAttrTypeByIndex(Int32 entity, Int32 index, out Int32 attributeType);
 
-		[DllImport(cis2enginedll, EntryPoint = "engiGetAttrTypeByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrTypeByIndex")]
 		public static extern void x64_engiGetAttrTypeByIndex(Int64 entity, Int64 index, out Int64 attributeType);
 
 		public static void engiGetAttrTypeByIndex(Int64 entity, Int64 index, out Int64 attributeType)
@@ -13503,14 +13511,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		xxxxGetAttrNameByIndex                                  (https://rdf.bg/cis2doc/CS64/xxxxGetAttrNameByIndex.html)
+		///		xxxxGetAttrNameByIndex                                  (https://rdf.bg/cis2doc/index.html?topic=xxxxGetAttrNameByIndex&lang=CS64)
 		///
 		///	This call is deprecated, use SdaiAttr or attribute name as primary data and engiGetEntityAttributePosition, engiGetEntityAttributeByIterator, engiGetAttrName.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "xxxxGetAttrNameByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetAttrNameByIndex")]
 		public static extern IntPtr x86_xxxxGetAttrNameByIndex(Int32 instance, Int32 index, out IntPtr name);
 
-		[DllImport(cis2enginedll, EntryPoint = "xxxxGetAttrNameByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetAttrNameByIndex")]
 		public static extern IntPtr x64_xxxxGetAttrNameByIndex(Int64 instance, Int64 index, out IntPtr name);
 
 		public static IntPtr xxxxGetAttrNameByIndex(Int64 instance, Int64 index, out IntPtr name)
@@ -13532,7 +13540,7 @@ namespace RDF
 		//
 
 		/// <summary>
-		///		validateSetOptions                                      (https://rdf.bg/cis2doc/CS64/validateSetOptions.html)
+		///		validateSetOptions                                      (https://rdf.bg/cis2doc/index.html?topic=validateSetOptions&lang=CS64)
 		///
 		///	Allows to set a time limit in seconds, setting to 0 means no time limit.
 		///	Allows to set a count limit, setting to 0 means no count limit.
@@ -13556,10 +13564,10 @@ namespace RDF
 		///		bit 15:	(__CALL_ARGUMENT)					validateModel/validateInstance function argument should be model/instance
 		///		bit 63:	(__INTERNAL_ERROR)					unspecified error
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "validateSetOptions")]
+		[DllImport(libcis2engine, EntryPoint = "validateSetOptions")]
 		public static extern void x86_validateSetOptions(Int32 timeLimitSeconds, Int32 issueCntLimit, [param: MarshalAs(UnmanagedType.U1)] bool showEachIssueOnce, UInt64 issueTypes, UInt64 mask);
 
-		[DllImport(cis2enginedll, EntryPoint = "validateSetOptions")]
+		[DllImport(libcis2engine, EntryPoint = "validateSetOptions")]
 		public static extern void x64_validateSetOptions(Int64 timeLimitSeconds, Int64 issueCntLimit, [param: MarshalAs(UnmanagedType.U1)] bool showEachIssueOnce, UInt64 issueTypes, UInt64 mask);
 
 		public static void validateSetOptions(Int64 timeLimitSeconds, Int64 issueCntLimit, [param: MarshalAs(UnmanagedType.U1)] bool showEachIssueOnce, UInt64 issueTypes, UInt64 mask)
@@ -13575,7 +13583,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		validateGetOptions                                      (https://rdf.bg/cis2doc/CS64/validateGetOptions.html)
+		///		validateGetOptions                                      (https://rdf.bg/cis2doc/index.html?topic=validateGetOptions&lang=CS64)
 		///
 		///	Allows to get the time limit in seconds, value 0 means no time limit, input can be left to NULL if not relevant.
 		///	Allows to get the count limit, value 0 means no count limit, input can be left to NULL if not relevant.
@@ -13600,10 +13608,10 @@ namespace RDF
 		///		bit 15:	(__CALL_ARGUMENT)					validateModel/validateInstance function argument should be model/instance
 		///		bit 63:	(__INTERNAL_ERROR)					unspecified error
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "validateGetOptions")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetOptions")]
 		public static extern UInt64 x86_validateGetOptions(out Int32 timeLimitSeconds, out Int32 issueCntLimit, [param: MarshalAs(UnmanagedType.U1)] out bool showEachIssueOnce, UInt64 mask);
 
-		[DllImport(cis2enginedll, EntryPoint = "validateGetOptions")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetOptions")]
 		public static extern UInt64 x64_validateGetOptions(out Int64 timeLimitSeconds, out Int64 issueCntLimit, [param: MarshalAs(UnmanagedType.U1)] out bool showEachIssueOnce, UInt64 mask);
 
 		public static UInt64 validateGetOptions(out Int64 timeLimitSeconds, out Int64 issueCntLimit, [param: MarshalAs(UnmanagedType.U1)] out bool showEachIssueOnce, UInt64 mask)
@@ -13623,14 +13631,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		validateModel                                           (https://rdf.bg/cis2doc/CS64/validateModel.html)
+		///		validateModel                                           (https://rdf.bg/cis2doc/index.html?topic=validateModel&lang=CS64)
 		///
 		///	Apply validation of a model
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "validateModel")]
+		[DllImport(libcis2engine, EntryPoint = "validateModel")]
 		public static extern Int32 x86_validateModel(Int32 model);
 
-		[DllImport(cis2enginedll, EntryPoint = "validateModel")]
+		[DllImport(libcis2engine, EntryPoint = "validateModel")]
 		public static extern Int64 x64_validateModel(Int64 model);
 
 		public static Int64 validateModel(Int64 model)
@@ -13647,14 +13655,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		validateInstance                                        (https://rdf.bg/cis2doc/CS64/validateInstance.html)
+		///		validateInstance                                        (https://rdf.bg/cis2doc/index.html?topic=validateInstance&lang=CS64)
 		///
 		///	Apply validation of an instance
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "validateInstance")]
+		[DllImport(libcis2engine, EntryPoint = "validateInstance")]
 		public static extern Int32 x86_validateInstance(Int32 instance);
 
-		[DllImport(cis2enginedll, EntryPoint = "validateInstance")]
+		[DllImport(libcis2engine, EntryPoint = "validateInstance")]
 		public static extern Int64 x64_validateInstance(Int64 instance);
 
 		public static Int64 validateInstance(Int64 instance)
@@ -13671,14 +13679,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		validateFreeResults                                     (https://rdf.bg/cis2doc/CS64/validateFreeResults.html)
+		///		validateFreeResults                                     (https://rdf.bg/cis2doc/index.html?topic=validateFreeResults&lang=CS64)
 		///
 		///	Clean validation results
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "validateFreeResults")]
+		[DllImport(libcis2engine, EntryPoint = "validateFreeResults")]
 		public static extern void x86_validateFreeResults(Int32 results);
 
-		[DllImport(cis2enginedll, EntryPoint = "validateFreeResults")]
+		[DllImport(libcis2engine, EntryPoint = "validateFreeResults")]
 		public static extern void x64_validateFreeResults(Int64 results);
 
 		public static void validateFreeResults(Int64 results)
@@ -13694,15 +13702,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		validateGetFirstIssue                                   (https://rdf.bg/cis2doc/CS64/validateGetFirstIssue.html)
+		///		validateGetFirstIssue                                   (https://rdf.bg/cis2doc/index.html?topic=validateGetFirstIssue&lang=CS64)
 		///
 		///	Get first issue from validation results.
 		///	If no issues inside validation results or validation results is NULL it will return NULL.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "validateGetFirstIssue")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetFirstIssue")]
 		public static extern Int32 x86_validateGetFirstIssue(Int32 results);
 
-		[DllImport(cis2enginedll, EntryPoint = "validateGetFirstIssue")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetFirstIssue")]
 		public static extern Int64 x64_validateGetFirstIssue(Int64 results);
 
 		public static Int64 validateGetFirstIssue(Int64 results)
@@ -13719,15 +13727,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		validateGetNextIssue                                    (https://rdf.bg/cis2doc/CS64/validateGetNextIssue.html)
+		///		validateGetNextIssue                                    (https://rdf.bg/cis2doc/index.html?topic=validateGetNextIssue&lang=CS64)
 		///
 		///	Get next issue based on a given issue.
 		///	If no issues left or validation issue is NULL it will return NULL.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "validateGetNextIssue")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetNextIssue")]
 		public static extern Int32 x86_validateGetNextIssue(Int32 issue);
 
-		[DllImport(cis2enginedll, EntryPoint = "validateGetNextIssue")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetNextIssue")]
 		public static extern Int64 x64_validateGetNextIssue(Int64 issue);
 
 		public static Int64 validateGetNextIssue(Int64 issue)
@@ -13744,7 +13752,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		validateGetStatus                                       (https://rdf.bg/cis2doc/CS64/validateGetStatus.html)
+		///		validateGetStatus                                       (https://rdf.bg/cis2doc/index.html?topic=validateGetStatus&lang=CS64)
 		///
 		///	Return value is the issueStatus (enum_validation_status):
 		///
@@ -13754,10 +13762,10 @@ namespace RDF
 		///		value 3:	(__TIME_EXCEED)					validation was finished because of reach time limit
 		///		value 4:	(__COUNT_EXCEED)				validation was finished because of reach of issue's numbers limit
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "validateGetStatus")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetStatus")]
 		public static extern enum_validation_status x86_validateGetStatus(Int32 results);
 
-		[DllImport(cis2enginedll, EntryPoint = "validateGetStatus")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetStatus")]
 		public static extern enum_validation_status x64_validateGetStatus(Int64 results);
 
 		public static enum_validation_status validateGetStatus(Int64 results)
@@ -13774,7 +13782,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		validateGetIssueType                                    (https://rdf.bg/cis2doc/CS64/validateGetIssueType.html)
+		///		validateGetIssueType                                    (https://rdf.bg/cis2doc/index.html?topic=validateGetIssueType&lang=CS64)
 		///
 		///	Return value is the issueType (enum_validation_type):
 		///
@@ -13796,10 +13804,10 @@ namespace RDF
 		///		bit 15:	(__CALL_ARGUMENT)					validateModel/validateInstance function argument should be model/instance
 		///		bit 63:	(__INTERNAL_ERROR)					unspecified error
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "validateGetIssueType")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetIssueType")]
 		public static extern enum_validation_type x86_validateGetIssueType(Int32 issue);
 
-		[DllImport(cis2enginedll, EntryPoint = "validateGetIssueType")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetIssueType")]
 		public static extern enum_validation_type x64_validateGetIssueType(Int64 issue);
 
 		public static enum_validation_type validateGetIssueType(Int64 issue)
@@ -13816,14 +13824,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		validateGetInstance                                     (https://rdf.bg/cis2doc/CS64/validateGetInstance.html)
+		///		validateGetInstance                                     (https://rdf.bg/cis2doc/index.html?topic=validateGetInstance&lang=CS64)
 		///
 		///	Returns the (first) instance related to the given issue.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "validateGetInstance")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetInstance")]
 		public static extern Int32 x86_validateGetInstance(Int32 issue);
 
-		[DllImport(cis2enginedll, EntryPoint = "validateGetInstance")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetInstance")]
 		public static extern Int64 x64_validateGetInstance(Int64 issue);
 
 		public static Int64 validateGetInstance(Int64 issue)
@@ -13840,14 +13848,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		validateGetInstanceRelated                              (https://rdf.bg/cis2doc/CS64/validateGetInstanceRelated.html)
+		///		validateGetInstanceRelated                              (https://rdf.bg/cis2doc/index.html?topic=validateGetInstanceRelated&lang=CS64)
 		///
 		///	Returns the second instance related to the given issue (if relevant).
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "validateGetInstanceRelated")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetInstanceRelated")]
 		public static extern Int32 x86_validateGetInstanceRelated(Int32 issue);
 
-		[DllImport(cis2enginedll, EntryPoint = "validateGetInstanceRelated")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetInstanceRelated")]
 		public static extern Int64 x64_validateGetInstanceRelated(Int64 issue);
 
 		public static Int64 validateGetInstanceRelated(Int64 issue)
@@ -13864,14 +13872,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		validateGetEntity                                       (https://rdf.bg/cis2doc/CS64/validateGetEntity.html)
+		///		validateGetEntity                                       (https://rdf.bg/cis2doc/index.html?topic=validateGetEntity&lang=CS64)
 		///
 		///	Returns the entity handle related to the given issue (if relevant).
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "validateGetEntity")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetEntity")]
 		public static extern Int32 x86_validateGetEntity(Int32 issue);
 
-		[DllImport(cis2enginedll, EntryPoint = "validateGetEntity")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetEntity")]
 		public static extern Int64 x64_validateGetEntity(Int64 issue);
 
 		public static Int64 validateGetEntity(Int64 issue)
@@ -13888,14 +13896,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		validateGetAttr                                         (https://rdf.bg/cis2doc/CS64/validateGetAttr.html)
+		///		validateGetAttr                                         (https://rdf.bg/cis2doc/index.html?topic=validateGetAttr&lang=CS64)
 		///
 		///	Returns the attribute handle related to the given issue (if relevant).
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "validateGetAttr")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetAttr")]
 		public static extern Int32 x86_validateGetAttr(Int32 issue);
 
-		[DllImport(cis2enginedll, EntryPoint = "validateGetAttr")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetAttr")]
 		public static extern Int64 x64_validateGetAttr(Int64 issue);
 
 		public static Int64 validateGetAttr(Int64 issue)
@@ -13912,14 +13920,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		validateGetAggrLevel                                    (https://rdf.bg/cis2doc/CS64/validateGetAggrLevel.html)
+		///		validateGetAggrLevel                                    (https://rdf.bg/cis2doc/index.html?topic=validateGetAggrLevel&lang=CS64)
 		///
 		///	Specifies nesting level of aggregation or 0.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "validateGetAggrLevel")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetAggrLevel")]
 		public static extern Int32 x86_validateGetAggrLevel(Int32 issue);
 
-		[DllImport(cis2enginedll, EntryPoint = "validateGetAggrLevel")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetAggrLevel")]
 		public static extern Int64 x64_validateGetAggrLevel(Int64 issue);
 
 		public static Int64 validateGetAggrLevel(Int64 issue)
@@ -13936,14 +13944,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		validateGetAggrIndArray                                 (https://rdf.bg/cis2doc/CS64/validateGetAggrIndArray.html)
+		///		validateGetAggrIndArray                                 (https://rdf.bg/cis2doc/index.html?topic=validateGetAggrIndArray&lang=CS64)
 		///
 		///	Array of indices for each aggregation size is aggrLevel.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "validateGetAggrIndArray")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetAggrIndArray")]
 		public static extern Int32 x86_validateGetAggrIndArray(Int32 issue);
 
-		[DllImport(cis2enginedll, EntryPoint = "validateGetAggrIndArray")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetAggrIndArray")]
 		public static extern Int64 x64_validateGetAggrIndArray(Int64 issue);
 
 		public static Int64 validateGetAggrIndArray(Int64 issue)
@@ -13960,14 +13968,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		validateGetIssueLevel                                   (https://rdf.bg/cis2doc/CS64/validateGetIssueLevel.html)
+		///		validateGetIssueLevel                                   (https://rdf.bg/cis2doc/index.html?topic=validateGetIssueLevel&lang=CS64)
 		///
 		///	Returns the issue level (i.e. severity of the issue) of the issue given as input.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "validateGetIssueLevel")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetIssueLevel")]
 		public static extern Int32 x86_validateGetIssueLevel(Int32 issue);
 
-		[DllImport(cis2enginedll, EntryPoint = "validateGetIssueLevel")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetIssueLevel")]
 		public static extern Int64 x64_validateGetIssueLevel(Int64 issue);
 
 		public static Int64 validateGetIssueLevel(Int64 issue)
@@ -13984,14 +13992,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		validateGetDescription                                  (https://rdf.bg/cis2doc/CS64/validateGetDescription.html)
+		///		validateGetDescription                                  (https://rdf.bg/cis2doc/index.html?topic=validateGetDescription&lang=CS64)
 		///
 		///	Returns the description text of the issue given as input.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "validateGetDescription")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetDescription")]
 		public static extern IntPtr x86_validateGetDescription(Int32 issue);
 
-		[DllImport(cis2enginedll, EntryPoint = "validateGetDescription")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetDescription")]
 		public static extern IntPtr x64_validateGetDescription(Int64 issue);
 
 		public static IntPtr validateGetDescription(Int64 issue)
@@ -14018,14 +14026,14 @@ namespace RDF
 		//
 
 		/// <summary>
-		///		initializeModellingInstance                             (https://rdf.bg/cis2doc/CS64/initializeModellingInstance.html)
+		///		initializeModellingInstance                             (https://rdf.bg/cis2doc/index.html?topic=initializeModellingInstance&lang=CS64)
 		///
 		///	This call is deprecated, please use call CalculateInstance().
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "initializeModellingInstance")]
+		[DllImport(libcis2engine, EntryPoint = "initializeModellingInstance")]
 		public static extern Int32 x86_initializeModellingInstance(Int32 model, out Int32 noVertices, out Int32 noIndices, double scale, Int32 instance);
 
-		[DllImport(cis2enginedll, EntryPoint = "initializeModellingInstance")]
+		[DllImport(libcis2engine, EntryPoint = "initializeModellingInstance")]
 		public static extern Int64 x64_initializeModellingInstance(Int64 model, out Int64 noVertices, out Int64 noIndices, double scale, Int64 instance);
 
 		public static Int64 initializeModellingInstance(Int64 model, out Int64 noVertices, out Int64 noIndices, double scale, Int64 instance)
@@ -14044,14 +14052,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		finalizeModelling                                       (https://rdf.bg/cis2doc/CS64/finalizeModelling.html)
+		///		finalizeModelling                                       (https://rdf.bg/cis2doc/index.html?topic=finalizeModelling&lang=CS64)
 		///
 		///	This call is deprecated, please use call UpdateInstanceVertexBuffer() and UpdateInstanceIndexBuffer().
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "finalizeModelling")]
+		[DllImport(libcis2engine, EntryPoint = "finalizeModelling")]
 		public static extern Int32 x86_finalizeModelling(Int32 model, out float vertices, out Int32 indices, Int32 FVF);
 
-		[DllImport(cis2enginedll, EntryPoint = "finalizeModelling")]
+		[DllImport(libcis2engine, EntryPoint = "finalizeModelling")]
 		public static extern Int64 x64_finalizeModelling(Int64 model, out float vertices, out Int64 indices, Int64 FVF);
 
 		public static Int64 finalizeModelling(Int64 model, out float vertices, out Int64 indices, Int64 FVF)
@@ -14070,14 +14078,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		getInstanceInModelling                                  (https://rdf.bg/cis2doc/CS64/getInstanceInModelling.html)
+		///		getInstanceInModelling                                  (https://rdf.bg/cis2doc/index.html?topic=getInstanceInModelling&lang=CS64)
 		///
 		///	This call is deprecated, there is no direct/easy replacement although the functionality is present. If you still use this call please contact RDF to find a solution together.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "getInstanceInModelling")]
+		[DllImport(libcis2engine, EntryPoint = "getInstanceInModelling")]
 		public static extern Int32 x86_getInstanceInModelling(Int32 model, Int32 instance, Int32 mode, out Int32 startVertex, out Int32 startIndex, out Int32 primitiveCount);
 
-		[DllImport(cis2enginedll, EntryPoint = "getInstanceInModelling")]
+		[DllImport(libcis2engine, EntryPoint = "getInstanceInModelling")]
 		public static extern Int64 x64_getInstanceInModelling(Int64 model, Int64 instance, Int64 mode, out Int64 startVertex, out Int64 startIndex, out Int64 primitiveCount);
 
 		public static Int64 getInstanceInModelling(Int64 model, Int64 instance, Int64 mode, out Int64 startVertex, out Int64 startIndex, out Int64 primitiveCount)
@@ -14097,14 +14105,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		setVertexOffset                                         (https://rdf.bg/cis2doc/CS64/setVertexOffset.html)
+		///		setVertexOffset                                         (https://rdf.bg/cis2doc/index.html?topic=setVertexOffset&lang=CS64)
 		///
 		///	This call is deprecated, please use call SetVertexBufferOffset().
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "setVertexOffset")]
+		[DllImport(libcis2engine, EntryPoint = "setVertexOffset")]
 		public static extern void x86_setVertexOffset(Int32 model, double x, double y, double z);
 
-		[DllImport(cis2enginedll, EntryPoint = "setVertexOffset")]
+		[DllImport(libcis2engine, EntryPoint = "setVertexOffset")]
 		public static extern void x64_setVertexOffset(Int64 model, double x, double y, double z);
 
 		public static void setVertexOffset(Int64 model, double x, double y, double z)
@@ -14120,14 +14128,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		setFormat                                               (https://rdf.bg/cis2doc/CS64/setFormat.html)
+		///		setFormat                                               (https://rdf.bg/cis2doc/index.html?topic=setFormat&lang=CS64)
 		///
 		///	This call is deprecated, please use call SetFormat().
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "setFormat")]
+		[DllImport(libcis2engine, EntryPoint = "setFormat")]
 		public static extern void x86_setFormat(Int32 model, Int32 setting, Int32 mask);
 
-		[DllImport(cis2enginedll, EntryPoint = "setFormat")]
+		[DllImport(libcis2engine, EntryPoint = "setFormat")]
 		public static extern void x64_setFormat(Int64 model, Int64 setting, Int64 mask);
 
 		public static void setFormat(Int64 model, Int64 setting, Int64 mask)
@@ -14143,14 +14151,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		getConceptualFaceCnt                                    (https://rdf.bg/cis2doc/CS64/getConceptualFaceCnt.html)
+		///		getConceptualFaceCnt                                    (https://rdf.bg/cis2doc/index.html?topic=getConceptualFaceCnt&lang=CS64)
 		///
 		///	This call is deprecated, please use call GetConceptualFaceCnt().
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "getConceptualFaceCnt")]
+		[DllImport(libcis2engine, EntryPoint = "getConceptualFaceCnt")]
 		public static extern Int32 x86_getConceptualFaceCnt(Int32 instance);
 
-		[DllImport(cis2enginedll, EntryPoint = "getConceptualFaceCnt")]
+		[DllImport(libcis2engine, EntryPoint = "getConceptualFaceCnt")]
 		public static extern Int64 x64_getConceptualFaceCnt(Int64 instance);
 
 		public static Int64 getConceptualFaceCnt(Int64 instance)
@@ -14167,14 +14175,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		getConceptualFaceEx                                     (https://rdf.bg/cis2doc/CS64/getConceptualFaceEx.html)
+		///		getConceptualFaceEx                                     (https://rdf.bg/cis2doc/index.html?topic=getConceptualFaceEx&lang=CS64)
 		///
 		///	This call is deprecated, please use call GetConceptualFaceEx().
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "getConceptualFaceEx")]
+		[DllImport(libcis2engine, EntryPoint = "getConceptualFaceEx")]
 		public static extern Int32 x86_getConceptualFaceEx(Int32 instance, Int32 index, out Int32 startIndexTriangles, out Int32 noIndicesTriangles, out Int32 startIndexLines, out Int32 noIndicesLines, out Int32 startIndexPoints, out Int32 noIndicesPoints, out Int32 startIndexFacePolygons, out Int32 noIndicesFacePolygons, out Int32 startIndexConceptualFacePolygons, out Int32 noIndicesConceptualFacePolygons);
 
-		[DllImport(cis2enginedll, EntryPoint = "getConceptualFaceEx")]
+		[DllImport(libcis2engine, EntryPoint = "getConceptualFaceEx")]
 		public static extern Int64 x64_getConceptualFaceEx(Int64 instance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 getConceptualFaceEx(Int64 instance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -14201,14 +14209,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		createGeometryConversion                                (https://rdf.bg/cis2doc/CS64/createGeometryConversion.html)
+		///		createGeometryConversion                                (https://rdf.bg/cis2doc/index.html?topic=createGeometryConversion&lang=CS64)
 		///
 		///	This call is deprecated, please use call owlBuildInstance.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "createGeometryConversion")]
+		[DllImport(libcis2engine, EntryPoint = "createGeometryConversion")]
 		public static extern void x86_createGeometryConversion(Int32 instance, out Int64 owlInstance);
 
-		[DllImport(cis2enginedll, EntryPoint = "createGeometryConversion")]
+		[DllImport(libcis2engine, EntryPoint = "createGeometryConversion")]
 		public static extern void x64_createGeometryConversion(Int64 instance, out Int64 owlInstance);
 
 		public static void createGeometryConversion(Int64 instance, out Int64 owlInstance)
@@ -14225,14 +14233,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		convertInstance                                         (https://rdf.bg/cis2doc/CS64/convertInstance.html)
+		///		convertInstance                                         (https://rdf.bg/cis2doc/index.html?topic=convertInstance&lang=CS64)
 		///
 		///	This call is deprecated, please use call owlBuildInstance.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "convertInstance")]
+		[DllImport(libcis2engine, EntryPoint = "convertInstance")]
 		public static extern void x86_convertInstance(Int32 instance);
 
-		[DllImport(cis2enginedll, EntryPoint = "convertInstance")]
+		[DllImport(libcis2engine, EntryPoint = "convertInstance")]
 		public static extern void x64_convertInstance(Int64 instance);
 
 		public static void convertInstance(Int64 instance)
@@ -14248,14 +14256,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		initializeModellingInstanceEx                           (https://rdf.bg/cis2doc/CS64/initializeModellingInstanceEx.html)
+		///		initializeModellingInstanceEx                           (https://rdf.bg/cis2doc/index.html?topic=initializeModellingInstanceEx&lang=CS64)
 		///
 		///	This call is deprecated, please use call CalculateInstance().
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "initializeModellingInstanceEx")]
+		[DllImport(libcis2engine, EntryPoint = "initializeModellingInstanceEx")]
 		public static extern Int32 x86_initializeModellingInstanceEx(Int32 model, out Int32 noVertices, out Int32 noIndices, double scale, Int32 instance, Int32 instanceList);
 
-		[DllImport(cis2enginedll, EntryPoint = "initializeModellingInstanceEx")]
+		[DllImport(libcis2engine, EntryPoint = "initializeModellingInstanceEx")]
 		public static extern Int64 x64_initializeModellingInstanceEx(Int64 model, out Int64 noVertices, out Int64 noIndices, double scale, Int64 instance, Int64 instanceList);
 
 		public static Int64 initializeModellingInstanceEx(Int64 model, out Int64 noVertices, out Int64 noIndices, double scale, Int64 instance, Int64 instanceList)
@@ -14274,14 +14282,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		exportModellingAsOWL                                    (https://rdf.bg/cis2doc/CS64/exportModellingAsOWL.html)
+		///		exportModellingAsOWL                                    (https://rdf.bg/cis2doc/index.html?topic=exportModellingAsOWL&lang=CS64)
 		///
 		///	This call is deprecated, please contact us if you use this call.
 		/// </summary>
-		[DllImport(cis2enginedll, EntryPoint = "exportModellingAsOWL")]
+		[DllImport(libcis2engine, EntryPoint = "exportModellingAsOWL")]
 		public static extern void x86_exportModellingAsOWL(Int32 model, string fileName);
 
-		[DllImport(cis2enginedll, EntryPoint = "exportModellingAsOWL")]
+		[DllImport(libcis2engine, EntryPoint = "exportModellingAsOWL")]
 		public static extern void x64_exportModellingAsOWL(Int64 model, string fileName);
 
 		public static void exportModellingAsOWL(Int64 model, string fileName)
@@ -14296,10 +14304,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(cis2enginedll, EntryPoint = "exportModellingAsOWL")]
+		[DllImport(libcis2engine, EntryPoint = "exportModellingAsOWL")]
 		public static extern void x86_exportModellingAsOWL(Int32 model, byte[] fileName);
 
-		[DllImport(cis2enginedll, EntryPoint = "exportModellingAsOWL")]
+		[DllImport(libcis2engine, EntryPoint = "exportModellingAsOWL")]
 		public static extern void x64_exportModellingAsOWL(Int64 model, byte[] fileName);
 
 		public static void exportModellingAsOWL(Int64 model, byte[] fileName)
@@ -14397,7 +14405,7 @@ namespace RDF
 		}
     }
 
-	class Engine
+	public class Engine
 	{
 		public const Int64 OBJECTPROPERTY_TYPE             = 1;
 		public const Int64 DATATYPEPROPERTY_TYPE_BOOLEAN   = 2;
@@ -14447,16 +14455,16 @@ namespace RDF
 		public const UInt64 flagbit31 = 2147483648;		// 2^^31   1000.0000..0000.0000  0000.0000..0000.0000
 
 #if ANDROID
-		public const string enginedll = @"libengine.so";
+		public const string libengine = @"libcis2engine.so";
 #elif IOS
-		public const string enginedll = @"__Internal";
+		public const string libengine = @"__Internal";
 #elif WINDOWS || NET6_0_WINDOWS || NETCOREAPP || NET
-		public const string enginedll = @"Resources\lib\Windows\engine.dll";
+		public const string libengine = @"Resources\lib\Windows\cis2engine.dll";
 #else
-		public const string enginedll = 
-			DeviceInfo.Platform == DevicePlatform.Android ? @"libengine.so" :
+		public const string libengine = 
+			DeviceInfo.Platform == DevicePlatform.Android ? @"libcis2engine.so" :
 			DeviceInfo.Platform == DevicePlatform.iOS ? @"__Internal" :
-			@"Resources\lib\Windows\engine.dll";
+			@"Resources\lib\Windows\cis2engine.dll";
 #endif
 
 		//
@@ -14464,15 +14472,15 @@ namespace RDF
 		//
 
 		/// <summary>
-		///		GetRevision                                             (https://rdf.bg/gkdoc/CS64/GetRevision.html)
+		///		GetRevision                                             (https://rdf.bg/gkdoc/index.html?topic=GetRevision&lang=CS64)
 		///
 		///	Returns the revision number.
 		///	The timeStamp is generated by the SVN system used during development.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetRevision")]
+		[DllImport(libengine, EntryPoint = "GetRevision")]
 		public static extern Int64 x86_GetRevision(out IntPtr timeStamp);
 
-		[DllImport(enginedll, EntryPoint = "GetRevision")]
+		[DllImport(libengine, EntryPoint = "GetRevision")]
 		public static extern Int64 x64_GetRevision(out IntPtr timeStamp);
 
 		public static Int64 GetRevision(out IntPtr timeStamp)
@@ -14496,15 +14504,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetRevisionW                                            (https://rdf.bg/gkdoc/CS64/GetRevisionW.html)
+		///		GetRevisionW                                            (https://rdf.bg/gkdoc/index.html?topic=GetRevisionW&lang=CS64)
 		///
 		///	Returns the revision number.
 		///	The timeStamp is generated by the SVN system used during development.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetRevisionW")]
+		[DllImport(libengine, EntryPoint = "GetRevisionW")]
 		public static extern Int64 x86_GetRevisionW(out IntPtr timeStamp);
 
-		[DllImport(enginedll, EntryPoint = "GetRevisionW")]
+		[DllImport(libengine, EntryPoint = "GetRevisionW")]
 		public static extern Int64 x64_GetRevisionW(out IntPtr timeStamp);
 
 		public static Int64 GetRevisionW(out IntPtr timeStamp)
@@ -14528,17 +14536,17 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetProtection                                           (https://rdf.bg/gkdoc/CS64/GetProtection.html)
+		///		GetProtection                                           (https://rdf.bg/gkdoc/index.html?topic=GetProtection&lang=CS64)
 		///
 		///	This call is required to be called to enable the DLL to work if protection is active.
 		///
 		///	Returns the number of days (including this one) that this version is still active or 0 if no protection is embedded.
 		///	In case no days are left and protection is active this call will return -1.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetProtection")]
+		[DllImport(libengine, EntryPoint = "GetProtection")]
 		public static extern Int64 x86_GetProtection();
 
-		[DllImport(enginedll, EntryPoint = "GetProtection")]
+		[DllImport(libengine, EntryPoint = "GetProtection")]
 		public static extern Int64 x64_GetProtection();
 
 		public static Int64 GetProtection()
@@ -14555,7 +14563,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetEnvironment                                          (https://rdf.bg/gkdoc/CS64/GetEnvironment.html)
+		///		GetEnvironment                                          (https://rdf.bg/gkdoc/index.html?topic=GetEnvironment&lang=CS64)
 		///
 		///	Returns the revision number similar to the call GetRevision.
 		///	The environment variables will show known environment variables
@@ -14566,10 +14574,10 @@ namespace RDF
 		///	As an example in windows systems where Visual Studio is used:
 		///		developmentVariables = "...."
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetEnvironment")]
+		[DllImport(libengine, EntryPoint = "GetEnvironment")]
 		public static extern Int64 x86_GetEnvironment(out IntPtr environmentVariables, out IntPtr developmentVariables);
 
-		[DllImport(enginedll, EntryPoint = "GetEnvironment")]
+		[DllImport(libengine, EntryPoint = "GetEnvironment")]
 		public static extern Int64 x64_GetEnvironment(out IntPtr environmentVariables, out IntPtr developmentVariables);
 
 		public static Int64 GetEnvironment(out IntPtr environmentVariables, out IntPtr developmentVariables)
@@ -14588,7 +14596,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetEnvironmentW                                         (https://rdf.bg/gkdoc/CS64/GetEnvironmentW.html)
+		///		GetEnvironmentW                                         (https://rdf.bg/gkdoc/index.html?topic=GetEnvironmentW&lang=CS64)
 		///
 		///	Returns the revision number similar to the call GetRevision[W].
 		///	The environment variables will show known environment variables
@@ -14599,10 +14607,10 @@ namespace RDF
 		///	As an example in windows systems where Visual Studio is used:
 		///		developmentVariables = "...."
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetEnvironmentW")]
+		[DllImport(libengine, EntryPoint = "GetEnvironmentW")]
 		public static extern Int64 x86_GetEnvironmentW(out IntPtr environmentVariables, out IntPtr developmentVariables);
 
-		[DllImport(enginedll, EntryPoint = "GetEnvironmentW")]
+		[DllImport(libengine, EntryPoint = "GetEnvironmentW")]
 		public static extern Int64 x64_GetEnvironmentW(out IntPtr environmentVariables, out IntPtr developmentVariables);
 
 		public static Int64 GetEnvironmentW(out IntPtr environmentVariables, out IntPtr developmentVariables)
@@ -14621,41 +14629,41 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetAssertionFile                                        (https://rdf.bg/gkdoc/CS64/SetAssertionFile.html)
+		///		SetAssertionFile                                        (https://rdf.bg/gkdoc/index.html?topic=SetAssertionFile&lang=CS64)
 		///
 		///	This function sets the file location where internal assertions should be written to.
 		///	If the file name is not set (default) many internal control procedures are not executed
 		///	and the code will be faster.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetAssertionFile")]
+		[DllImport(libengine, EntryPoint = "SetAssertionFile")]
 		public static extern void SetAssertionFile(string fileName);
 
-		[DllImport(enginedll, EntryPoint = "SetAssertionFile")]
+		[DllImport(libengine, EntryPoint = "SetAssertionFile")]
 		public static extern void SetAssertionFile(byte[] fileName);
 
 		/// <summary>
-		///		SetAssertionFileW                                       (https://rdf.bg/gkdoc/CS64/SetAssertionFileW.html)
+		///		SetAssertionFileW                                       (https://rdf.bg/gkdoc/index.html?topic=SetAssertionFileW&lang=CS64)
 		///
 		///	This function sets the file location where internal assertions should be written to.
 		///	If the file name is not set (default) many internal control procedures are not executed
 		///	and the code will be faster.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetAssertionFileW")]
+		[DllImport(libengine, EntryPoint = "SetAssertionFileW")]
 		public static extern void SetAssertionFileW(string fileName);
 
-		[DllImport(enginedll, EntryPoint = "SetAssertionFileW")]
+		[DllImport(libengine, EntryPoint = "SetAssertionFileW")]
 		public static extern void SetAssertionFileW(byte[] fileName);
 
 		/// <summary>
-		///		GetAssertionFile                                        (https://rdf.bg/gkdoc/CS64/GetAssertionFile.html)
+		///		GetAssertionFile                                        (https://rdf.bg/gkdoc/index.html?topic=GetAssertionFile&lang=CS64)
 		///
 		///	This function gets the file location as stored/set internally where internal assertions should be written to.
 		///	It works independent if the file location is set through SetAssertionFile() or SetAssertionFileW().
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetAssertionFile")]
+		[DllImport(libengine, EntryPoint = "GetAssertionFile")]
 		public static extern IntPtr x86_GetAssertionFile(out IntPtr fileName);
 
-		[DllImport(enginedll, EntryPoint = "GetAssertionFile")]
+		[DllImport(libengine, EntryPoint = "GetAssertionFile")]
 		public static extern IntPtr x64_GetAssertionFile(out IntPtr fileName);
 
 		public static IntPtr GetAssertionFile(out IntPtr fileName)
@@ -14680,15 +14688,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetAssertionFileW                                       (https://rdf.bg/gkdoc/CS64/GetAssertionFileW.html)
+		///		GetAssertionFileW                                       (https://rdf.bg/gkdoc/index.html?topic=GetAssertionFileW&lang=CS64)
 		///
 		///	This function gets the file location as stored/set internally where internal assertions should be written to.
 		///	It works independent if the file location is set through SetAssertionFile() or SetAssertionFileW().
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetAssertionFileW")]
+		[DllImport(libengine, EntryPoint = "GetAssertionFileW")]
 		public static extern IntPtr x86_GetAssertionFileW(out IntPtr fileName);
 
-		[DllImport(enginedll, EntryPoint = "GetAssertionFileW")]
+		[DllImport(libengine, EntryPoint = "GetAssertionFileW")]
 		public static extern IntPtr x64_GetAssertionFileW(out IntPtr fileName);
 
 		public static IntPtr GetAssertionFileW(out IntPtr fileName)
@@ -14713,7 +14721,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetCharacterSerialization                               (https://rdf.bg/gkdoc/CS64/SetCharacterSerialization.html)
+		///		SetCharacterSerialization                               (https://rdf.bg/gkdoc/index.html?topic=SetCharacterSerialization&lang=CS64)
 		///
 		///	This call defines how characters for names, strings will be serialized and how
 		///	they are expected to be serialized. An exception are the Open/Import/Save calls,
@@ -14763,10 +14771,10 @@ namespace RDF
 		///
 		///	The return value is the size of a single character in bits, i.e. 1 byte is 8 bits, the value for a wchar_t can be 16 or 32 depending on settings and operating system
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetCharacterSerialization")]
+		[DllImport(libengine, EntryPoint = "SetCharacterSerialization")]
 		public static extern Int64 x86_SetCharacterSerialization(Int64 model, Int64 encoding, Int64 wcharBitSizeOverride, [param: MarshalAs(UnmanagedType.U1)] bool ascii);
 
-		[DllImport(enginedll, EntryPoint = "SetCharacterSerialization")]
+		[DllImport(libengine, EntryPoint = "SetCharacterSerialization")]
 		public static extern Int64 x64_SetCharacterSerialization(Int64 model, Int64 encoding, Int64 wcharBitSizeOverride, [param: MarshalAs(UnmanagedType.U1)] bool ascii);
 
 		public static Int64 SetCharacterSerialization(Int64 model, Int64 encoding, Int64 wcharBitSizeOverride, [param: MarshalAs(UnmanagedType.U1)] bool ascii)
@@ -14783,16 +14791,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetCharacterSerialization                               (https://rdf.bg/gkdoc/CS64/GetCharacterSerialization.html)
+		///		GetCharacterSerialization                               (https://rdf.bg/gkdoc/index.html?topic=GetCharacterSerialization&lang=CS64)
 		///
 		///	This call retrieves the values as set by 
 		///
 		///	The returns the size of a single character in bits, i.e. 1 byte is 8 bits, this can be 8, 16 or 32 depending on settings and operating system
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetCharacterSerialization")]
+		[DllImport(libengine, EntryPoint = "GetCharacterSerialization")]
 		public static extern Int64 x86_GetCharacterSerialization(Int64 model, out Int64 encoding, [param: MarshalAs(UnmanagedType.U1)] out bool ascii);
 
-		[DllImport(enginedll, EntryPoint = "GetCharacterSerialization")]
+		[DllImport(libengine, EntryPoint = "GetCharacterSerialization")]
 		public static extern Int64 x64_GetCharacterSerialization(Int64 model, out Int64 encoding, [param: MarshalAs(UnmanagedType.U1)] out bool ascii);
 
 		public static Int64 GetCharacterSerialization(Int64 model, out Int64 encoding, [param: MarshalAs(UnmanagedType.U1)] out bool ascii)
@@ -14811,22 +14819,22 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetModellingStyle                                       (https://rdf.bg/gkdoc/CS64/SetModellingStyle.html)
+		///		SetModellingStyle                                       (https://rdf.bg/gkdoc/index.html?topic=SetModellingStyle&lang=CS64)
 		///
 		///	This call sets the modelling style.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetModellingStyle")]
+		[DllImport(libengine, EntryPoint = "SetModellingStyle")]
 		public static extern void SetModellingStyle(Int64 model, UInt64 setting, UInt64 mask);
 
 		/// <summary>
-		///		GetModellingStyle                                       (https://rdf.bg/gkdoc/CS64/GetModellingStyle.html)
+		///		GetModellingStyle                                       (https://rdf.bg/gkdoc/index.html?topic=GetModellingStyle&lang=CS64)
 		///
 		///	This call gets the modelling style.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetModellingStyle")]
+		[DllImport(libengine, EntryPoint = "GetModellingStyle")]
 		public static extern UInt64 x86_GetModellingStyle(Int64 model, UInt64 mask);
 
-		[DllImport(enginedll, EntryPoint = "GetModellingStyle")]
+		[DllImport(libengine, EntryPoint = "GetModellingStyle")]
 		public static extern UInt64 x64_GetModellingStyle(Int64 model, UInt64 mask);
 
 		public static UInt64 GetModellingStyle(Int64 model, UInt64 mask)
@@ -14843,15 +14851,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		AbortModel                                              (https://rdf.bg/gkdoc/CS64/AbortModel.html)
+		///		AbortModel                                              (https://rdf.bg/gkdoc/index.html?topic=AbortModel&lang=CS64)
 		///
 		///	This function abort running processes for a model. It can be used when a task takes more time than
 		///	expected/available, or in case the requested results are not relevant anymore.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "AbortModel")]
+		[DllImport(libengine, EntryPoint = "AbortModel")]
 		public static extern Int64 x86_AbortModel(Int64 model, Int64 setting);
 
-		[DllImport(enginedll, EntryPoint = "AbortModel")]
+		[DllImport(libengine, EntryPoint = "AbortModel")]
 		public static extern Int64 x64_AbortModel(Int64 model, Int64 setting);
 
 		public static Int64 AbortModel(Int64 model, Int64 setting)
@@ -14868,15 +14876,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetSessionMetaInfo                                      (https://rdf.bg/gkdoc/CS64/GetSessionMetaInfo.html)
+		///		GetSessionMetaInfo                                      (https://rdf.bg/gkdoc/index.html?topic=GetSessionMetaInfo&lang=CS64)
 		///
 		///	This function is meant for debugging purposes and return statistics during processing.
 		///	The return value represents the number of active models within the session (or zero if the model was not recognized).
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetSessionMetaInfo")]
+		[DllImport(libengine, EntryPoint = "GetSessionMetaInfo")]
 		public static extern Int64 x86_GetSessionMetaInfo(out Int64 allocatedBlocks, out Int64 allocatedBytes, out Int64 nonUsedBlocks, out Int64 nonUsedBytes);
 
-		[DllImport(enginedll, EntryPoint = "GetSessionMetaInfo")]
+		[DllImport(libengine, EntryPoint = "GetSessionMetaInfo")]
 		public static extern Int64 x64_GetSessionMetaInfo(out Int64 allocatedBlocks, out Int64 allocatedBytes, out Int64 nonUsedBlocks, out Int64 nonUsedBytes);
 
 		public static Int64 GetSessionMetaInfo(out Int64 allocatedBlocks, out Int64 allocatedBytes, out Int64 nonUsedBlocks, out Int64 nonUsedBytes)
@@ -14897,15 +14905,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetModelMetaInfo                                        (https://rdf.bg/gkdoc/CS64/GetModelMetaInfo.html)
+		///		GetModelMetaInfo                                        (https://rdf.bg/gkdoc/index.html?topic=GetModelMetaInfo&lang=CS64)
 		///
 		///	This function is meant for debugging purposes and return statistics during processing.
 		///	The return value represents the number of active models within the session (or zero if the model was not recognized).
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetModelMetaInfo")]
+		[DllImport(libengine, EntryPoint = "GetModelMetaInfo")]
 		public static extern Int64 x86_GetModelMetaInfo(Int64 model, out Int64 activeClasses, out Int64 removedClasses, out Int64 activeProperties, out Int64 removedProperties, out Int64 activeInstances, out Int64 removedInstances, out Int64 inactiveInstances);
 
-		[DllImport(enginedll, EntryPoint = "GetModelMetaInfo")]
+		[DllImport(libengine, EntryPoint = "GetModelMetaInfo")]
 		public static extern Int64 x64_GetModelMetaInfo(Int64 model, out Int64 activeClasses, out Int64 removedClasses, out Int64 activeProperties, out Int64 removedProperties, out Int64 activeInstances, out Int64 removedInstances, out Int64 inactiveInstances);
 
 		public static Int64 GetModelMetaInfo(Int64 model, out Int64 activeClasses, out Int64 removedClasses, out Int64 activeProperties, out Int64 removedProperties, out Int64 activeInstances, out Int64 removedInstances, out Int64 inactiveInstances)
@@ -14928,10 +14936,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetModelMetaInfo")]
+		[DllImport(libengine, EntryPoint = "GetModelMetaInfo")]
 		public static extern Int64 x86_GetModelMetaInfo(Int64 model, out Int64 activeClasses, out Int64 removedClasses, out Int64 activeProperties, out Int64 removedProperties, IntPtr activeInstances, IntPtr removedInstances, IntPtr inactiveInstances);
 
-		[DllImport(enginedll, EntryPoint = "GetModelMetaInfo")]
+		[DllImport(libengine, EntryPoint = "GetModelMetaInfo")]
 		public static extern Int64 x64_GetModelMetaInfo(Int64 model, out Int64 activeClasses, out Int64 removedClasses, out Int64 activeProperties, out Int64 removedProperties, IntPtr activeInstances, IntPtr removedInstances, IntPtr inactiveInstances);
 
 		public static Int64 GetModelMetaInfo(Int64 model, out Int64 activeClasses, out Int64 removedClasses, out Int64 activeProperties, out Int64 removedProperties, IntPtr activeInstances, IntPtr removedInstances, IntPtr inactiveInstances)
@@ -14951,10 +14959,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetModelMetaInfo")]
+		[DllImport(libengine, EntryPoint = "GetModelMetaInfo")]
 		public static extern Int64 x86_GetModelMetaInfo(Int64 model, out Int64 activeClasses, out Int64 removedClasses, IntPtr activeProperties, IntPtr removedProperties, out Int64 activeInstances, out Int64 removedInstances, out Int64 inactiveInstances);
 
-		[DllImport(enginedll, EntryPoint = "GetModelMetaInfo")]
+		[DllImport(libengine, EntryPoint = "GetModelMetaInfo")]
 		public static extern Int64 x64_GetModelMetaInfo(Int64 model, out Int64 activeClasses, out Int64 removedClasses, IntPtr activeProperties, IntPtr removedProperties, out Int64 activeInstances, out Int64 removedInstances, out Int64 inactiveInstances);
 
 		public static Int64 GetModelMetaInfo(Int64 model, out Int64 activeClasses, out Int64 removedClasses, IntPtr activeProperties, IntPtr removedProperties, out Int64 activeInstances, out Int64 removedInstances, out Int64 inactiveInstances)
@@ -14975,10 +14983,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetModelMetaInfo")]
+		[DllImport(libengine, EntryPoint = "GetModelMetaInfo")]
 		public static extern Int64 x86_GetModelMetaInfo(Int64 model, out Int64 activeClasses, out Int64 removedClasses, IntPtr activeProperties, IntPtr removedProperties, IntPtr activeInstances, IntPtr removedInstances, IntPtr inactiveInstances);
 
-		[DllImport(enginedll, EntryPoint = "GetModelMetaInfo")]
+		[DllImport(libengine, EntryPoint = "GetModelMetaInfo")]
 		public static extern Int64 x64_GetModelMetaInfo(Int64 model, out Int64 activeClasses, out Int64 removedClasses, IntPtr activeProperties, IntPtr removedProperties, IntPtr activeInstances, IntPtr removedInstances, IntPtr inactiveInstances);
 
 		public static Int64 GetModelMetaInfo(Int64 model, out Int64 activeClasses, out Int64 removedClasses, IntPtr activeProperties, IntPtr removedProperties, IntPtr activeInstances, IntPtr removedInstances, IntPtr inactiveInstances)
@@ -14996,10 +15004,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetModelMetaInfo")]
+		[DllImport(libengine, EntryPoint = "GetModelMetaInfo")]
 		public static extern Int64 x86_GetModelMetaInfo(Int64 model, IntPtr activeClasses, IntPtr removedClasses, out Int64 activeProperties, out Int64 removedProperties, out Int64 activeInstances, out Int64 removedInstances, out Int64 inactiveInstances);
 
-		[DllImport(enginedll, EntryPoint = "GetModelMetaInfo")]
+		[DllImport(libengine, EntryPoint = "GetModelMetaInfo")]
 		public static extern Int64 x64_GetModelMetaInfo(Int64 model, IntPtr activeClasses, IntPtr removedClasses, out Int64 activeProperties, out Int64 removedProperties, out Int64 activeInstances, out Int64 removedInstances, out Int64 inactiveInstances);
 
 		public static Int64 GetModelMetaInfo(Int64 model, IntPtr activeClasses, IntPtr removedClasses, out Int64 activeProperties, out Int64 removedProperties, out Int64 activeInstances, out Int64 removedInstances, out Int64 inactiveInstances)
@@ -15020,10 +15028,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetModelMetaInfo")]
+		[DllImport(libengine, EntryPoint = "GetModelMetaInfo")]
 		public static extern Int64 x86_GetModelMetaInfo(Int64 model, IntPtr activeClasses, IntPtr removedClasses, out Int64 activeProperties, out Int64 removedProperties, IntPtr activeInstances, IntPtr removedInstances, IntPtr inactiveInstances);
 
-		[DllImport(enginedll, EntryPoint = "GetModelMetaInfo")]
+		[DllImport(libengine, EntryPoint = "GetModelMetaInfo")]
 		public static extern Int64 x64_GetModelMetaInfo(Int64 model, IntPtr activeClasses, IntPtr removedClasses, out Int64 activeProperties, out Int64 removedProperties, IntPtr activeInstances, IntPtr removedInstances, IntPtr inactiveInstances);
 
 		public static Int64 GetModelMetaInfo(Int64 model, IntPtr activeClasses, IntPtr removedClasses, out Int64 activeProperties, out Int64 removedProperties, IntPtr activeInstances, IntPtr removedInstances, IntPtr inactiveInstances)
@@ -15041,10 +15049,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetModelMetaInfo")]
+		[DllImport(libengine, EntryPoint = "GetModelMetaInfo")]
 		public static extern Int64 x86_GetModelMetaInfo(Int64 model, IntPtr activeClasses, IntPtr removedClasses, IntPtr activeProperties, IntPtr removedProperties, out Int64 activeInstances, out Int64 removedInstances, out Int64 inactiveInstances);
 
-		[DllImport(enginedll, EntryPoint = "GetModelMetaInfo")]
+		[DllImport(libengine, EntryPoint = "GetModelMetaInfo")]
 		public static extern Int64 x64_GetModelMetaInfo(Int64 model, IntPtr activeClasses, IntPtr removedClasses, IntPtr activeProperties, IntPtr removedProperties, out Int64 activeInstances, out Int64 removedInstances, out Int64 inactiveInstances);
 
 		public static Int64 GetModelMetaInfo(Int64 model, IntPtr activeClasses, IntPtr removedClasses, IntPtr activeProperties, IntPtr removedProperties, out Int64 activeInstances, out Int64 removedInstances, out Int64 inactiveInstances)
@@ -15063,10 +15071,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetModelMetaInfo")]
+		[DllImport(libengine, EntryPoint = "GetModelMetaInfo")]
 		public static extern Int64 x86_GetModelMetaInfo(Int64 model, IntPtr activeClasses, IntPtr removedClasses, IntPtr activeProperties, IntPtr removedProperties, IntPtr activeInstances, IntPtr removedInstances, IntPtr inactiveInstances);
 
-		[DllImport(enginedll, EntryPoint = "GetModelMetaInfo")]
+		[DllImport(libengine, EntryPoint = "GetModelMetaInfo")]
 		public static extern Int64 x64_GetModelMetaInfo(Int64 model, IntPtr activeClasses, IntPtr removedClasses, IntPtr activeProperties, IntPtr removedProperties, IntPtr activeInstances, IntPtr removedInstances, IntPtr inactiveInstances);
 
 		public static Int64 GetModelMetaInfo(Int64 model, IntPtr activeClasses, IntPtr removedClasses, IntPtr activeProperties, IntPtr removedProperties, IntPtr activeInstances, IntPtr removedInstances, IntPtr inactiveInstances)
@@ -15083,15 +15091,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetInstanceMetaInfo                                     (https://rdf.bg/gkdoc/CS64/GetInstanceMetaInfo.html)
+		///		GetInstanceMetaInfo                                     (https://rdf.bg/gkdoc/index.html?topic=GetInstanceMetaInfo&lang=CS64)
 		///
 		///	This function is meant for debugging purposes and return statistics during processing.
 		///	The return value represents the number of active instances within the model (or zero if the instance was not recognized).
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetInstanceMetaInfo")]
+		[DllImport(libengine, EntryPoint = "GetInstanceMetaInfo")]
 		public static extern Int64 x86_GetInstanceMetaInfo(Int64 owlInstance, out Int64 allocatedBlocks, out Int64 allocatedBytes);
 
-		[DllImport(enginedll, EntryPoint = "GetInstanceMetaInfo")]
+		[DllImport(libengine, EntryPoint = "GetInstanceMetaInfo")]
 		public static extern Int64 x64_GetInstanceMetaInfo(Int64 owlInstance, out Int64 allocatedBlocks, out Int64 allocatedBytes);
 
 		public static Int64 GetInstanceMetaInfo(Int64 owlInstance, out Int64 allocatedBlocks, out Int64 allocatedBytes)
@@ -15109,10 +15117,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetInstanceMetaInfo")]
+		[DllImport(libengine, EntryPoint = "GetInstanceMetaInfo")]
 		public static extern Int64 x86_GetInstanceMetaInfo(Int64 owlInstance, out Int64 allocatedBlocks, IntPtr allocatedBytes);
 
-		[DllImport(enginedll, EntryPoint = "GetInstanceMetaInfo")]
+		[DllImport(libengine, EntryPoint = "GetInstanceMetaInfo")]
 		public static extern Int64 x64_GetInstanceMetaInfo(Int64 owlInstance, out Int64 allocatedBlocks, IntPtr allocatedBytes);
 
 		public static Int64 GetInstanceMetaInfo(Int64 owlInstance, out Int64 allocatedBlocks, IntPtr allocatedBytes)
@@ -15129,10 +15137,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetInstanceMetaInfo")]
+		[DllImport(libengine, EntryPoint = "GetInstanceMetaInfo")]
 		public static extern Int64 x86_GetInstanceMetaInfo(Int64 owlInstance, IntPtr allocatedBlocks, out Int64 allocatedBytes);
 
-		[DllImport(enginedll, EntryPoint = "GetInstanceMetaInfo")]
+		[DllImport(libengine, EntryPoint = "GetInstanceMetaInfo")]
 		public static extern Int64 x64_GetInstanceMetaInfo(Int64 owlInstance, IntPtr allocatedBlocks, out Int64 allocatedBytes);
 
 		public static Int64 GetInstanceMetaInfo(Int64 owlInstance, IntPtr allocatedBlocks, out Int64 allocatedBytes)
@@ -15149,10 +15157,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetInstanceMetaInfo")]
+		[DllImport(libengine, EntryPoint = "GetInstanceMetaInfo")]
 		public static extern Int64 x86_GetInstanceMetaInfo(Int64 owlInstance, IntPtr allocatedBlocks, IntPtr allocatedBytes);
 
-		[DllImport(enginedll, EntryPoint = "GetInstanceMetaInfo")]
+		[DllImport(libengine, EntryPoint = "GetInstanceMetaInfo")]
 		public static extern Int64 x64_GetInstanceMetaInfo(Int64 owlInstance, IntPtr allocatedBlocks, IntPtr allocatedBytes);
 
 		public static Int64 GetInstanceMetaInfo(Int64 owlInstance, IntPtr allocatedBlocks, IntPtr allocatedBytes)
@@ -15169,7 +15177,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetSmoothness                                           (https://rdf.bg/gkdoc/CS64/GetSmoothness.html)
+		///		GetSmoothness                                           (https://rdf.bg/gkdoc/index.html?topic=GetSmoothness&lang=CS64)
 		///
 		///	This function returns the smoothness of a line or surface.
 		///	In case the smoothness can be defined the degree will get assigned either
@@ -15181,10 +15189,10 @@ namespace RDF
 		///		1 - found the smoothness of a curve
 		///		2 - found the smoothness of a surface
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetSmoothness")]
+		[DllImport(libengine, EntryPoint = "GetSmoothness")]
 		public static extern Int64 x86_GetSmoothness(Int64 owlInstance, out Int64 degree);
 
-		[DllImport(enginedll, EntryPoint = "GetSmoothness")]
+		[DllImport(libengine, EntryPoint = "GetSmoothness")]
 		public static extern Int64 x64_GetSmoothness(Int64 owlInstance, out Int64 degree);
 
 		public static Int64 GetSmoothness(Int64 owlInstance, out Int64 degree)
@@ -15202,7 +15210,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		AddState                                                (https://rdf.bg/gkdoc/CS64/AddState.html)
+		///		AddState                                                (https://rdf.bg/gkdoc/index.html?topic=AddState&lang=CS64)
 		///
 		///	This call will integrate the current state information into the model.
 		///
@@ -15211,18 +15219,18 @@ namespace RDF
 		///	If owlInstance is given the state is only applied on the owlInstance and all its children.
 		///	If owlInstance is zero the state is applied on all owlInstances within a model.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "AddState")]
+		[DllImport(libengine, EntryPoint = "AddState")]
 		public static extern void AddState(Int64 model, Int64 owlInstance);
 
 		/// <summary>
-		///		GetModel                                                (https://rdf.bg/gkdoc/CS64/GetModel.html)
+		///		GetModel                                                (https://rdf.bg/gkdoc/index.html?topic=GetModel&lang=CS64)
 		///
 		///	Returns model for any resource, i.e. class, property, instance
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetModel")]
+		[DllImport(libengine, EntryPoint = "GetModel")]
 		public static extern Int64 x86_GetModel(Int64 rdfsResource);
 
-		[DllImport(enginedll, EntryPoint = "GetModel")]
+		[DllImport(libengine, EntryPoint = "GetModel")]
 		public static extern Int64 x64_GetModel(Int64 rdfsResource);
 
 		public static Int64 GetModel(Int64 rdfsResource)
@@ -15239,7 +15247,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		OrderedHandles                                          (https://rdf.bg/gkdoc/CS64/OrderedHandles.html)
+		///		OrderedHandles                                          (https://rdf.bg/gkdoc/index.html?topic=OrderedHandles&lang=CS64)
 		///
 		///	This call can be used in two ways. The optional arguments classCnt,
 		///	propertyCnt and instanceCnt can be used to get the total amount of active classes,
@@ -15260,42 +15268,42 @@ namespace RDF
 		///	Note: use in combination with other libraries is not advised, i.e. when combined with the
 		///		  IFC generation from the IFC Engine component for example
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "OrderedHandles")]
+		[DllImport(libengine, EntryPoint = "OrderedHandles")]
 		public static extern void OrderedHandles(Int64 model, out Int64 classCnt, out Int64 propertyCnt, out Int64 instanceCnt, UInt64 setting, UInt64 mask);
 
-		[DllImport(enginedll, EntryPoint = "OrderedHandles")]
+		[DllImport(libengine, EntryPoint = "OrderedHandles")]
 		public static extern void OrderedHandles(Int64 model, out Int64 classCnt, out Int64 propertyCnt, IntPtr instanceCnt, UInt64 setting, UInt64 mask);
 
-		[DllImport(enginedll, EntryPoint = "OrderedHandles")]
+		[DllImport(libengine, EntryPoint = "OrderedHandles")]
 		public static extern void OrderedHandles(Int64 model, out Int64 classCnt, IntPtr propertyCnt, out Int64 instanceCnt, UInt64 setting, UInt64 mask);
 
-		[DllImport(enginedll, EntryPoint = "OrderedHandles")]
+		[DllImport(libengine, EntryPoint = "OrderedHandles")]
 		public static extern void OrderedHandles(Int64 model, out Int64 classCnt, IntPtr propertyCnt, IntPtr instanceCnt, UInt64 setting, UInt64 mask);
 
-		[DllImport(enginedll, EntryPoint = "OrderedHandles")]
+		[DllImport(libengine, EntryPoint = "OrderedHandles")]
 		public static extern void OrderedHandles(Int64 model, IntPtr classCnt, out Int64 propertyCnt, out Int64 instanceCnt, UInt64 setting, UInt64 mask);
 
-		[DllImport(enginedll, EntryPoint = "OrderedHandles")]
+		[DllImport(libengine, EntryPoint = "OrderedHandles")]
 		public static extern void OrderedHandles(Int64 model, IntPtr classCnt, out Int64 propertyCnt, IntPtr instanceCnt, UInt64 setting, UInt64 mask);
 
-		[DllImport(enginedll, EntryPoint = "OrderedHandles")]
+		[DllImport(libengine, EntryPoint = "OrderedHandles")]
 		public static extern void OrderedHandles(Int64 model, IntPtr classCnt, IntPtr propertyCnt, out Int64 instanceCnt, UInt64 setting, UInt64 mask);
 
-		[DllImport(enginedll, EntryPoint = "OrderedHandles")]
+		[DllImport(libengine, EntryPoint = "OrderedHandles")]
 		public static extern void OrderedHandles(Int64 model, IntPtr classCnt, IntPtr propertyCnt, IntPtr instanceCnt, UInt64 setting, UInt64 mask);
 
 		/// <summary>
-		///		PeelArray                                               (https://rdf.bg/gkdoc/CS64/PeelArray.html)
+		///		PeelArray                                               (https://rdf.bg/gkdoc/index.html?topic=PeelArray&lang=CS64)
 		///
 		///	This function introduces functionality that is missing or complicated in some programming languages.
 		///	The attribute inValue is a reference to an array of references. The attribute outValue is a reference to the same array,
 		///	however a number of elements earlier or further, i.e. number of elements being attribute elementSize. Be aware that as
 		///	we are talking about references the offset is depending on 32 bit/64 bit compilation.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "PeelArray")]
+		[DllImport(libengine, EntryPoint = "PeelArray")]
 		public static extern void x86_PeelArray(ref IntPtr inValue, out IntPtr outValue, Int64 elementSize);
 
-		[DllImport(enginedll, EntryPoint = "PeelArray")]
+		[DllImport(libengine, EntryPoint = "PeelArray")]
 		public static extern void x64_PeelArray(ref IntPtr inValue, out IntPtr outValue, Int64 elementSize);
 
 		public static void PeelArray(ref IntPtr inValue, out IntPtr outValue, Int64 elementSize)
@@ -15314,26 +15322,26 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetInternalCheck                                        (https://rdf.bg/gkdoc/CS64/SetInternalCheck.html)
+		///		SetInternalCheck                                        (https://rdf.bg/gkdoc/index.html?topic=SetInternalCheck&lang=CS64)
 		///
 		///	This function allows to enable or disable several active consistency checks. Enabling the checks can 
 		///	introduce performance effects; it is helpful for and meant for debugging on client side.
 		///	If model is zero the consistency checks are set for all open and to be created models.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetInternalCheck")]
+		[DllImport(libengine, EntryPoint = "SetInternalCheck")]
 		public static extern void SetInternalCheck(Int64 model, UInt64 setting, UInt64 mask);
 
 		/// <summary>
-		///		GetInternalCheck                                        (https://rdf.bg/gkdoc/CS64/GetInternalCheck.html)
+		///		GetInternalCheck                                        (https://rdf.bg/gkdoc/index.html?topic=GetInternalCheck&lang=CS64)
 		///
 		///	This function returns all current enabled active consistency checks given the mask the function is 
 		///	called for.
 		///	When leaving mask and setting zero it will return all bits that can be set.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetInternalCheck")]
+		[DllImport(libengine, EntryPoint = "GetInternalCheck")]
 		public static extern UInt64 x86_GetInternalCheck(Int64 model, UInt64 mask);
 
-		[DllImport(enginedll, EntryPoint = "GetInternalCheck")]
+		[DllImport(libengine, EntryPoint = "GetInternalCheck")]
 		public static extern UInt64 x64_GetInternalCheck(Int64 model, UInt64 mask);
 
 		public static UInt64 GetInternalCheck(Int64 model, UInt64 mask)
@@ -15350,15 +15358,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetInternalCheckIssueCnt                                (https://rdf.bg/gkdoc/CS64/GetInternalCheckIssueCnt.html)
+		///		GetInternalCheckIssueCnt                                (https://rdf.bg/gkdoc/index.html?topic=GetInternalCheckIssueCnt&lang=CS64)
 		///
 		///	This function returns all issues found and not retrieved by the hosting application through 
 		///	GetInternalCheckIssue()/GetInternalCheckIssueW().
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetInternalCheckIssueCnt")]
+		[DllImport(libengine, EntryPoint = "GetInternalCheckIssueCnt")]
 		public static extern Int64 x86_GetInternalCheckIssueCnt(Int64 model);
 
-		[DllImport(enginedll, EntryPoint = "GetInternalCheckIssueCnt")]
+		[DllImport(libengine, EntryPoint = "GetInternalCheckIssueCnt")]
 		public static extern Int64 x64_GetInternalCheckIssueCnt(Int64 model);
 
 		public static Int64 GetInternalCheckIssueCnt(Int64 model)
@@ -15375,37 +15383,37 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetInternalCheckIssue                                   (https://rdf.bg/gkdoc/CS64/GetInternalCheckIssue.html)
+		///		GetInternalCheckIssue                                   (https://rdf.bg/gkdoc/index.html?topic=GetInternalCheckIssue&lang=CS64)
 		///
 		///	This function returns the oldest issues in the list of issues and reduces the list of issues with 1.
 		///	The name and description represent the issue as ASCII string, if relevant the relating owlInstance
 		///	will be returned through relatedOwlInstance.
 		///	Name, Description and relatedOwlInstance are optional.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetInternalCheckIssue")]
+		[DllImport(libengine, EntryPoint = "GetInternalCheckIssue")]
 		public static extern void GetInternalCheckIssue(Int64 model, out IntPtr name, out IntPtr description, out Int64 relatedOwlInstance);
 
 		/// <summary>
-		///		GetInternalCheckIssueW                                  (https://rdf.bg/gkdoc/CS64/GetInternalCheckIssueW.html)
+		///		GetInternalCheckIssueW                                  (https://rdf.bg/gkdoc/index.html?topic=GetInternalCheckIssueW&lang=CS64)
 		///
 		///	This function returns the oldest issues in the list of issues and reduces the list of issues with 1.
 		///	The name and description represent the issue as Unicode string, if relevant the relating owlInstance
 		///	will be returned through relatedOwlInstance.
 		///	Name, Description and relatedOwlInstance are optional.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetInternalCheckIssueW")]
+		[DllImport(libengine, EntryPoint = "GetInternalCheckIssueW")]
 		public static extern void GetInternalCheckIssueW(Int64 model, out IntPtr name, out IntPtr description, out Int64 relatedOwlInstance);
 
 		/// <summary>
-		///		ValidateResource                                        (https://rdf.bg/gkdoc/CS64/ValidateResource.html)
+		///		ValidateResource                                        (https://rdf.bg/gkdoc/index.html?topic=ValidateResource&lang=CS64)
 		///
 		///	This function starts an internal validation on a resource. Any rdfsResource can be used as input.
 		///	If nothing unexpected is found the return value is 0.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "ValidateResource")]
+		[DllImport(libengine, EntryPoint = "ValidateResource")]
 		public static extern Int64 x86_ValidateResource(Int64 rdfsResource);
 
-		[DllImport(enginedll, EntryPoint = "ValidateResource")]
+		[DllImport(libengine, EntryPoint = "ValidateResource")]
 		public static extern Int64 x64_ValidateResource(Int64 rdfsResource);
 
 		public static Int64 ValidateResource(Int64 rdfsResource)
@@ -15422,14 +15430,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		CloseSession                                            (https://rdf.bg/gkdoc/CS64/CloseSession.html)
+		///		CloseSession                                            (https://rdf.bg/gkdoc/index.html?topic=CloseSession&lang=CS64)
 		///
 		///	This function closes the session, after this call the geometry kernel cannot be used anymore.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "CloseSession")]
+		[DllImport(libengine, EntryPoint = "CloseSession")]
 		public static extern Int64 x86_CloseSession();
 
-		[DllImport(enginedll, EntryPoint = "CloseSession")]
+		[DllImport(libengine, EntryPoint = "CloseSession")]
 		public static extern Int64 x64_CloseSession();
 
 		public static Int64 CloseSession()
@@ -15446,31 +15454,31 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		CleanMemory                                             (https://rdf.bg/gkdoc/CS64/CleanMemory.html)
+		///		CleanMemory                                             (https://rdf.bg/gkdoc/index.html?topic=CleanMemory&lang=CS64)
 		///
 		///		This function ..
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "CleanMemory")]
+		[DllImport(libengine, EntryPoint = "CleanMemory")]
 		public static extern void CleanMemory();
 
 		/// <summary>
-		///		ClearCache                                              (https://rdf.bg/gkdoc/CS64/ClearCache.html)
+		///		ClearCache                                              (https://rdf.bg/gkdoc/index.html?topic=ClearCache&lang=CS64)
 		///
 		///		This function ..
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "ClearCache")]
+		[DllImport(libengine, EntryPoint = "ClearCache")]
 		public static extern void ClearCache(Int64 model);
 
 		/// <summary>
-		///		AllocModelMemory                                        (https://rdf.bg/gkdoc/CS64/AllocModelMemory.html)
+		///		AllocModelMemory                                        (https://rdf.bg/gkdoc/index.html?topic=AllocModelMemory&lang=CS64)
 		///
 		///	Allocates model associated memory.
 		///	Memory is disposed when model is closed
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "AllocModelMemory")]
+		[DllImport(libengine, EntryPoint = "AllocModelMemory")]
 		public static extern Int64 x86_AllocModelMemory(Int64 model, Int64 size);
 
-		[DllImport(enginedll, EntryPoint = "AllocModelMemory")]
+		[DllImport(libengine, EntryPoint = "AllocModelMemory")]
 		public static extern Int64 x64_AllocModelMemory(Int64 model, Int64 size);
 
 		public static Int64 AllocModelMemory(Int64 model, Int64 size)
@@ -15487,15 +15495,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetExternalReferenceData                                (https://rdf.bg/gkdoc/CS64/SetExternalReferenceData.html)
+		///		SetExternalReferenceData                                (https://rdf.bg/gkdoc/index.html?topic=SetExternalReferenceData&lang=CS64)
 		///
 		///	Sets application data on model, class, property, instance
 		///	Returns 0 on error, 1 on success
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetExternalReferenceData")]
+		[DllImport(libengine, EntryPoint = "SetExternalReferenceData")]
 		public static extern Int64 x86_SetExternalReferenceData(Int64 rdfsResource, Int64 identifier, out IntPtr data);
 
-		[DllImport(enginedll, EntryPoint = "SetExternalReferenceData")]
+		[DllImport(libengine, EntryPoint = "SetExternalReferenceData")]
 		public static extern Int64 x64_SetExternalReferenceData(Int64 rdfsResource, Int64 identifier, out IntPtr data);
 
 		public static Int64 SetExternalReferenceData(Int64 rdfsResource, Int64 identifier, out IntPtr data)
@@ -15513,15 +15521,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetExternalReferenceData                                (https://rdf.bg/gkdoc/CS64/GetExternalReferenceData.html)
+		///		GetExternalReferenceData                                (https://rdf.bg/gkdoc/index.html?topic=GetExternalReferenceData&lang=CS64)
 		///
 		///	Gets application data from model, class, property, instance that were previously set by SetExternalReferenceData
 		///	Returns 0 on error, 1 on success
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetExternalReferenceData")]
+		[DllImport(libengine, EntryPoint = "GetExternalReferenceData")]
 		public static extern Int64 x86_GetExternalReferenceData(Int64 rdfsResource, Int64 identifier);
 
-		[DllImport(enginedll, EntryPoint = "GetExternalReferenceData")]
+		[DllImport(libengine, EntryPoint = "GetExternalReferenceData")]
 		public static extern Int64 x64_GetExternalReferenceData(Int64 rdfsResource, Int64 identifier);
 
 		public static Int64 GetExternalReferenceData(Int64 rdfsResource, Int64 identifier)
@@ -15538,16 +15546,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetExternalReferenceDataId                              (https://rdf.bg/gkdoc/CS64/GetExternalReferenceDataId.html)
+		///		GetExternalReferenceDataId                              (https://rdf.bg/gkdoc/index.html?topic=GetExternalReferenceDataId&lang=CS64)
 		///
 		///	Returns a key id can be used in calls to Get/SetExternalReferenceData to keep application data on GK entities
 		///	During model lifetime the id is the same for given string and different for different strings
 		///	Returns 0 on error
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetExternalReferenceDataId")]
+		[DllImport(libengine, EntryPoint = "GetExternalReferenceDataId")]
 		public static extern Int64 x86_GetExternalReferenceDataId(Int64 model, string uniqueAppName);
 
-		[DllImport(enginedll, EntryPoint = "GetExternalReferenceDataId")]
+		[DllImport(libengine, EntryPoint = "GetExternalReferenceDataId")]
 		public static extern Int64 x64_GetExternalReferenceDataId(Int64 model, string uniqueAppName);
 
 		public static Int64 GetExternalReferenceDataId(Int64 model, string uniqueAppName)
@@ -15563,10 +15571,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetExternalReferenceDataId")]
+		[DllImport(libengine, EntryPoint = "GetExternalReferenceDataId")]
 		public static extern Int64 x86_GetExternalReferenceDataId(Int64 model, byte[] uniqueAppName);
 
-		[DllImport(enginedll, EntryPoint = "GetExternalReferenceDataId")]
+		[DllImport(libengine, EntryPoint = "GetExternalReferenceDataId")]
 		public static extern Int64 x64_GetExternalReferenceDataId(Int64 model, byte[] uniqueAppName);
 
 		public static Int64 GetExternalReferenceDataId(Int64 model, byte[] uniqueAppName)
@@ -15593,16 +15601,16 @@ namespace RDF
 		public delegate void WriteCallBackFunction(IntPtr value, Int64 size);
 
 		/// <summary>
-		///		CreateModel                                             (https://rdf.bg/gkdoc/CS64/CreateModel.html)
+		///		CreateModel                                             (https://rdf.bg/gkdoc/index.html?topic=CreateModel&lang=CS64)
 		///
 		///	This function creates and empty model.
 		///	References inside to other ontologies will be included.
 		///	A handle to the model will be returned, or 0 in case something went wrong.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "CreateModel")]
+		[DllImport(libengine, EntryPoint = "CreateModel")]
 		public static extern Int64 x86_CreateModel();
 
-		[DllImport(enginedll, EntryPoint = "CreateModel")]
+		[DllImport(libengine, EntryPoint = "CreateModel")]
 		public static extern Int64 x64_CreateModel();
 
 		public static Int64 CreateModel()
@@ -15619,16 +15627,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		OpenModel                                               (https://rdf.bg/gkdoc/CS64/OpenModel.html)
+		///		OpenModel                                               (https://rdf.bg/gkdoc/index.html?topic=OpenModel&lang=CS64)
 		///
 		///	This function opens the model on location file name.
 		///	References inside to other ontologies will be included.
 		///	A handle to the model will be returned, or 0 in case something went wrong.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "OpenModel")]
+		[DllImport(libengine, EntryPoint = "OpenModel")]
 		public static extern Int64 x86_OpenModel(string fileName);
 
-		[DllImport(enginedll, EntryPoint = "OpenModel")]
+		[DllImport(libengine, EntryPoint = "OpenModel")]
 		public static extern Int64 x64_OpenModel(string fileName);
 
 		public static Int64 OpenModel(string fileName)
@@ -15644,10 +15652,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "OpenModel")]
+		[DllImport(libengine, EntryPoint = "OpenModel")]
 		public static extern Int64 x86_OpenModel(byte[] fileName);
 
-		[DllImport(enginedll, EntryPoint = "OpenModel")]
+		[DllImport(libengine, EntryPoint = "OpenModel")]
 		public static extern Int64 x64_OpenModel(byte[] fileName);
 
 		public static Int64 OpenModel(byte[] fileName)
@@ -15664,16 +15672,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		OpenModelW                                              (https://rdf.bg/gkdoc/CS64/OpenModelW.html)
+		///		OpenModelW                                              (https://rdf.bg/gkdoc/index.html?topic=OpenModelW&lang=CS64)
 		///
 		///	This function opens the model on location file name.
 		///	References inside to other ontologies will be included.
 		///	A handle to the model will be returned, or 0 in case something went wrong.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "OpenModelW")]
+		[DllImport(libengine, EntryPoint = "OpenModelW")]
 		public static extern Int64 x86_OpenModelW(string fileName);
 
-		[DllImport(enginedll, EntryPoint = "OpenModelW")]
+		[DllImport(libengine, EntryPoint = "OpenModelW")]
 		public static extern Int64 x64_OpenModelW(string fileName);
 
 		public static Int64 OpenModelW(string fileName)
@@ -15689,10 +15697,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "OpenModelW")]
+		[DllImport(libengine, EntryPoint = "OpenModelW")]
 		public static extern Int64 x86_OpenModelW(byte[] fileName);
 
-		[DllImport(enginedll, EntryPoint = "OpenModelW")]
+		[DllImport(libengine, EntryPoint = "OpenModelW")]
 		public static extern Int64 x64_OpenModelW(byte[] fileName);
 
 		public static Int64 OpenModelW(byte[] fileName)
@@ -15709,16 +15717,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		OpenModelS                                              (https://rdf.bg/gkdoc/CS64/OpenModelS.html)
+		///		OpenModelS                                              (https://rdf.bg/gkdoc/index.html?topic=OpenModelS&lang=CS64)
 		///
 		///	This function opens the model via a stream.
 		///	References inside to other ontologies will be included.
 		///	A handle to the model will be returned, or 0 in case something went wrong.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "OpenModelS")]
+		[DllImport(libengine, EntryPoint = "OpenModelS")]
 		public static extern Int64 x86_OpenModelS([MarshalAs(UnmanagedType.FunctionPtr)] ReadCallBackFunction callback);
 
-		[DllImport(enginedll, EntryPoint = "OpenModelS")]
+		[DllImport(libengine, EntryPoint = "OpenModelS")]
 		public static extern Int64 x64_OpenModelS([MarshalAs(UnmanagedType.FunctionPtr)] ReadCallBackFunction callback);
 
 		public static Int64 OpenModelS([MarshalAs(UnmanagedType.FunctionPtr)] ReadCallBackFunction callback)
@@ -15735,16 +15743,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		OpenModelA                                              (https://rdf.bg/gkdoc/CS64/OpenModelA.html)
+		///		OpenModelA                                              (https://rdf.bg/gkdoc/index.html?topic=OpenModelA&lang=CS64)
 		///
 		///	This function opens the model via an array.
 		///	References inside to other ontologies will be included.
 		///	A handle to the model will be returned, or 0 in case something went wrong.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "OpenModelA")]
+		[DllImport(libengine, EntryPoint = "OpenModelA")]
 		public static extern Int64 x86_OpenModelA(byte[] content, Int64 size);
 
-		[DllImport(enginedll, EntryPoint = "OpenModelA")]
+		[DllImport(libengine, EntryPoint = "OpenModelA")]
 		public static extern Int64 x64_OpenModelA(byte[] content, Int64 size);
 
 		public static Int64 OpenModelA(byte[] content, Int64 size)
@@ -15761,7 +15769,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		ImportModel                                             (https://rdf.bg/gkdoc/CS64/ImportModel.html)
+		///		ImportModel                                             (https://rdf.bg/gkdoc/index.html?topic=ImportModel&lang=CS64)
 		///
 		///	This function imports a design tree on location file name.
 		///	The design tree will be added to the given existing model.
@@ -15769,10 +15777,10 @@ namespace RDF
 		///	if it does not exist. In case the imported model is created with SaveInstanceTree() this instance is 
 		///	unique and equal to the instance used within the call SaveInstanceTree().
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "ImportModel")]
+		[DllImport(libengine, EntryPoint = "ImportModel")]
 		public static extern Int64 x86_ImportModel(Int64 model, string fileName);
 
-		[DllImport(enginedll, EntryPoint = "ImportModel")]
+		[DllImport(libengine, EntryPoint = "ImportModel")]
 		public static extern Int64 x64_ImportModel(Int64 model, string fileName);
 
 		public static Int64 ImportModel(Int64 model, string fileName)
@@ -15788,10 +15796,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "ImportModel")]
+		[DllImport(libengine, EntryPoint = "ImportModel")]
 		public static extern Int64 x86_ImportModel(Int64 model, byte[] fileName);
 
-		[DllImport(enginedll, EntryPoint = "ImportModel")]
+		[DllImport(libengine, EntryPoint = "ImportModel")]
 		public static extern Int64 x64_ImportModel(Int64 model, byte[] fileName);
 
 		public static Int64 ImportModel(Int64 model, byte[] fileName)
@@ -15808,7 +15816,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		ImportModelW                                            (https://rdf.bg/gkdoc/CS64/ImportModelW.html)
+		///		ImportModelW                                            (https://rdf.bg/gkdoc/index.html?topic=ImportModelW&lang=CS64)
 		///
 		///	This function imports a design tree on location file name.
 		///	The design tree will be added to the given existing model.
@@ -15816,10 +15824,10 @@ namespace RDF
 		///	if it does not exist. In case the imported model is created with SaveInstanceTree() this instance is 
 		///	unique and equal to the instance used within the call SaveInstanceTree().
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "ImportModelW")]
+		[DllImport(libengine, EntryPoint = "ImportModelW")]
 		public static extern Int64 x86_ImportModelW(Int64 model, string fileName);
 
-		[DllImport(enginedll, EntryPoint = "ImportModelW")]
+		[DllImport(libengine, EntryPoint = "ImportModelW")]
 		public static extern Int64 x64_ImportModelW(Int64 model, string fileName);
 
 		public static Int64 ImportModelW(Int64 model, string fileName)
@@ -15835,10 +15843,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "ImportModelW")]
+		[DllImport(libengine, EntryPoint = "ImportModelW")]
 		public static extern Int64 x86_ImportModelW(Int64 model, byte[] fileName);
 
-		[DllImport(enginedll, EntryPoint = "ImportModelW")]
+		[DllImport(libengine, EntryPoint = "ImportModelW")]
 		public static extern Int64 x64_ImportModelW(Int64 model, byte[] fileName);
 
 		public static Int64 ImportModelW(Int64 model, byte[] fileName)
@@ -15855,7 +15863,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		ImportModelS                                            (https://rdf.bg/gkdoc/CS64/ImportModelS.html)
+		///		ImportModelS                                            (https://rdf.bg/gkdoc/index.html?topic=ImportModelS&lang=CS64)
 		///
 		///	This function imports a design tree via a stream.
 		///	The design tree will be added to the given existing model.
@@ -15863,10 +15871,10 @@ namespace RDF
 		///	if it does not exist. In case the imported model is created with SaveInstanceTree() this instance is 
 		///	unique and equal to the instance used within the call SaveInstanceTree().
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "ImportModelS")]
+		[DllImport(libengine, EntryPoint = "ImportModelS")]
 		public static extern Int64 x86_ImportModelS(Int64 model, [MarshalAs(UnmanagedType.FunctionPtr)] ReadCallBackFunction callback);
 
-		[DllImport(enginedll, EntryPoint = "ImportModelS")]
+		[DllImport(libengine, EntryPoint = "ImportModelS")]
 		public static extern Int64 x64_ImportModelS(Int64 model, [MarshalAs(UnmanagedType.FunctionPtr)] ReadCallBackFunction callback);
 
 		public static Int64 ImportModelS(Int64 model, [MarshalAs(UnmanagedType.FunctionPtr)] ReadCallBackFunction callback)
@@ -15883,7 +15891,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		ImportModelA                                            (https://rdf.bg/gkdoc/CS64/ImportModelA.html)
+		///		ImportModelA                                            (https://rdf.bg/gkdoc/index.html?topic=ImportModelA&lang=CS64)
 		///
 		///	This function imports a design tree via an array.
 		///	The design tree will be added to the given existing model.
@@ -15891,10 +15899,10 @@ namespace RDF
 		///	if it does not exist. In case the imported model is created with SaveInstanceTree() this instance is 
 		///	unique and equal to the instance used within the call SaveInstanceTree().
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "ImportModelA")]
+		[DllImport(libengine, EntryPoint = "ImportModelA")]
 		public static extern Int64 x86_ImportModelA(Int64 model, byte[] content, Int64 size);
 
-		[DllImport(enginedll, EntryPoint = "ImportModelA")]
+		[DllImport(libengine, EntryPoint = "ImportModelA")]
 		public static extern Int64 x64_ImportModelA(Int64 model, byte[] content, Int64 size);
 
 		public static Int64 ImportModelA(Int64 model, byte[] content, Int64 size)
@@ -15911,7 +15919,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SaveInstanceTree                                        (https://rdf.bg/gkdoc/CS64/SaveInstanceTree.html)
+		///		SaveInstanceTree                                        (https://rdf.bg/gkdoc/index.html?topic=SaveInstanceTree&lang=CS64)
 		///
 		///	This function saves the selected instance and its dependencies on location file name.
 		///
@@ -15919,10 +15927,10 @@ namespace RDF
 		///		1 - owlInstance is NULL or not recognized as an instance handle
 		///		2 - file at path location cannot be created/overwritten
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SaveInstanceTree")]
+		[DllImport(libengine, EntryPoint = "SaveInstanceTree")]
 		public static extern Int64 x86_SaveInstanceTree(Int64 owlInstance, string fileName);
 
-		[DllImport(enginedll, EntryPoint = "SaveInstanceTree")]
+		[DllImport(libengine, EntryPoint = "SaveInstanceTree")]
 		public static extern Int64 x64_SaveInstanceTree(Int64 owlInstance, string fileName);
 
 		public static Int64 SaveInstanceTree(Int64 owlInstance, string fileName)
@@ -15938,10 +15946,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SaveInstanceTree")]
+		[DllImport(libengine, EntryPoint = "SaveInstanceTree")]
 		public static extern Int64 x86_SaveInstanceTree(Int64 owlInstance, byte[] fileName);
 
-		[DllImport(enginedll, EntryPoint = "SaveInstanceTree")]
+		[DllImport(libengine, EntryPoint = "SaveInstanceTree")]
 		public static extern Int64 x64_SaveInstanceTree(Int64 owlInstance, byte[] fileName);
 
 		public static Int64 SaveInstanceTree(Int64 owlInstance, byte[] fileName)
@@ -15958,7 +15966,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SaveInstanceTreeW                                       (https://rdf.bg/gkdoc/CS64/SaveInstanceTreeW.html)
+		///		SaveInstanceTreeW                                       (https://rdf.bg/gkdoc/index.html?topic=SaveInstanceTreeW&lang=CS64)
 		///
 		///	This function saves the selected instance and its dependencies on location file name.
 		///
@@ -15966,10 +15974,10 @@ namespace RDF
 		///		1 - owlInstance is NULL or not recognized as an instance handle
 		///		2 - file at path location cannot be created/overwritten
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SaveInstanceTreeW")]
+		[DllImport(libengine, EntryPoint = "SaveInstanceTreeW")]
 		public static extern Int64 x86_SaveInstanceTreeW(Int64 owlInstance, string fileName);
 
-		[DllImport(enginedll, EntryPoint = "SaveInstanceTreeW")]
+		[DllImport(libengine, EntryPoint = "SaveInstanceTreeW")]
 		public static extern Int64 x64_SaveInstanceTreeW(Int64 owlInstance, string fileName);
 
 		public static Int64 SaveInstanceTreeW(Int64 owlInstance, string fileName)
@@ -15985,10 +15993,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SaveInstanceTreeW")]
+		[DllImport(libengine, EntryPoint = "SaveInstanceTreeW")]
 		public static extern Int64 x86_SaveInstanceTreeW(Int64 owlInstance, byte[] fileName);
 
-		[DllImport(enginedll, EntryPoint = "SaveInstanceTreeW")]
+		[DllImport(libengine, EntryPoint = "SaveInstanceTreeW")]
 		public static extern Int64 x64_SaveInstanceTreeW(Int64 owlInstance, byte[] fileName);
 
 		public static Int64 SaveInstanceTreeW(Int64 owlInstance, byte[] fileName)
@@ -16005,7 +16013,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SaveInstanceTreeS                                       (https://rdf.bg/gkdoc/CS64/SaveInstanceTreeS.html)
+		///		SaveInstanceTreeS                                       (https://rdf.bg/gkdoc/index.html?topic=SaveInstanceTreeS&lang=CS64)
 		///
 		///	This function saves the selected instance and its dependencies in a stream.
 		///
@@ -16013,10 +16021,10 @@ namespace RDF
 		///		1 - owlInstance is NULL or not recognized as an instance handle
 		///		2 - callback unknown or size is zero
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SaveInstanceTreeS")]
+		[DllImport(libengine, EntryPoint = "SaveInstanceTreeS")]
 		public static extern Int64 x86_SaveInstanceTreeS(Int64 owlInstance, [MarshalAs(UnmanagedType.FunctionPtr)] WriteCallBackFunction callback, Int64 size);
 
-		[DllImport(enginedll, EntryPoint = "SaveInstanceTreeS")]
+		[DllImport(libengine, EntryPoint = "SaveInstanceTreeS")]
 		public static extern Int64 x64_SaveInstanceTreeS(Int64 owlInstance, [MarshalAs(UnmanagedType.FunctionPtr)] WriteCallBackFunction callback, Int64 size);
 
 		public static Int64 SaveInstanceTreeS(Int64 owlInstance, [MarshalAs(UnmanagedType.FunctionPtr)] WriteCallBackFunction callback, Int64 size)
@@ -16033,7 +16041,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SaveInstanceTreeA                                       (https://rdf.bg/gkdoc/CS64/SaveInstanceTreeA.html)
+		///		SaveInstanceTreeA                                       (https://rdf.bg/gkdoc/index.html?topic=SaveInstanceTreeA&lang=CS64)
 		///
 		///	This function saves the selected instance and its dependencies in an array.
 		///
@@ -16041,10 +16049,10 @@ namespace RDF
 		///		1 - owlInstance is NULL or not recognized as an instance handle
 		///		2 - content or size is zero
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SaveInstanceTreeA")]
+		[DllImport(libengine, EntryPoint = "SaveInstanceTreeA")]
 		public static extern Int64 x86_SaveInstanceTreeA(Int64 owlInstance, byte[] content, out Int64 size);
 
-		[DllImport(enginedll, EntryPoint = "SaveInstanceTreeA")]
+		[DllImport(libengine, EntryPoint = "SaveInstanceTreeA")]
 		public static extern Int64 x64_SaveInstanceTreeA(Int64 owlInstance, byte[] content, out Int64 size);
 
 		public static Int64 SaveInstanceTreeA(Int64 owlInstance, byte[] content, out Int64 size)
@@ -16062,7 +16070,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SaveInstanceNetwork                                     (https://rdf.bg/gkdoc/CS64/SaveInstanceNetwork.html)
+		///		SaveInstanceNetwork                                     (https://rdf.bg/gkdoc/index.html?topic=SaveInstanceNetwork&lang=CS64)
 		///
 		///	This function saves the selected instance and its dependencies on location file name.
 		///
@@ -16070,10 +16078,10 @@ namespace RDF
 		///		1 - owlInstance is NULL or not recognized as an instance handle
 		///		2 - file at path location cannot be created/overwritten
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SaveInstanceNetwork")]
+		[DllImport(libengine, EntryPoint = "SaveInstanceNetwork")]
 		public static extern Int64 x86_SaveInstanceNetwork(Int64 owlInstance, [param: MarshalAs(UnmanagedType.U1)] bool includeInverseRelations, string fileName);
 
-		[DllImport(enginedll, EntryPoint = "SaveInstanceNetwork")]
+		[DllImport(libengine, EntryPoint = "SaveInstanceNetwork")]
 		public static extern Int64 x64_SaveInstanceNetwork(Int64 owlInstance, [param: MarshalAs(UnmanagedType.U1)] bool includeInverseRelations, string fileName);
 
 		public static Int64 SaveInstanceNetwork(Int64 owlInstance, [param: MarshalAs(UnmanagedType.U1)] bool includeInverseRelations, string fileName)
@@ -16089,10 +16097,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SaveInstanceNetwork")]
+		[DllImport(libengine, EntryPoint = "SaveInstanceNetwork")]
 		public static extern Int64 x86_SaveInstanceNetwork(Int64 owlInstance, [param: MarshalAs(UnmanagedType.U1)] bool includeInverseRelations, byte[] fileName);
 
-		[DllImport(enginedll, EntryPoint = "SaveInstanceNetwork")]
+		[DllImport(libengine, EntryPoint = "SaveInstanceNetwork")]
 		public static extern Int64 x64_SaveInstanceNetwork(Int64 owlInstance, [param: MarshalAs(UnmanagedType.U1)] bool includeInverseRelations, byte[] fileName);
 
 		public static Int64 SaveInstanceNetwork(Int64 owlInstance, [param: MarshalAs(UnmanagedType.U1)] bool includeInverseRelations, byte[] fileName)
@@ -16109,7 +16117,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SaveInstanceNetworkW                                    (https://rdf.bg/gkdoc/CS64/SaveInstanceNetworkW.html)
+		///		SaveInstanceNetworkW                                    (https://rdf.bg/gkdoc/index.html?topic=SaveInstanceNetworkW&lang=CS64)
 		///
 		///	This function saves the selected instance and its dependencies on location file name.
 		///
@@ -16117,10 +16125,10 @@ namespace RDF
 		///		1 - owlInstance is NULL or not recognized as an instance handle
 		///		2 - file at path location cannot be created/overwritten
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SaveInstanceNetworkW")]
+		[DllImport(libengine, EntryPoint = "SaveInstanceNetworkW")]
 		public static extern Int64 x86_SaveInstanceNetworkW(Int64 owlInstance, [param: MarshalAs(UnmanagedType.U1)] bool includeInverseRelations, string fileName);
 
-		[DllImport(enginedll, EntryPoint = "SaveInstanceNetworkW")]
+		[DllImport(libengine, EntryPoint = "SaveInstanceNetworkW")]
 		public static extern Int64 x64_SaveInstanceNetworkW(Int64 owlInstance, [param: MarshalAs(UnmanagedType.U1)] bool includeInverseRelations, string fileName);
 
 		public static Int64 SaveInstanceNetworkW(Int64 owlInstance, [param: MarshalAs(UnmanagedType.U1)] bool includeInverseRelations, string fileName)
@@ -16136,10 +16144,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SaveInstanceNetworkW")]
+		[DllImport(libengine, EntryPoint = "SaveInstanceNetworkW")]
 		public static extern Int64 x86_SaveInstanceNetworkW(Int64 owlInstance, [param: MarshalAs(UnmanagedType.U1)] bool includeInverseRelations, byte[] fileName);
 
-		[DllImport(enginedll, EntryPoint = "SaveInstanceNetworkW")]
+		[DllImport(libengine, EntryPoint = "SaveInstanceNetworkW")]
 		public static extern Int64 x64_SaveInstanceNetworkW(Int64 owlInstance, [param: MarshalAs(UnmanagedType.U1)] bool includeInverseRelations, byte[] fileName);
 
 		public static Int64 SaveInstanceNetworkW(Int64 owlInstance, [param: MarshalAs(UnmanagedType.U1)] bool includeInverseRelations, byte[] fileName)
@@ -16156,7 +16164,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SaveInstanceNetworkS                                    (https://rdf.bg/gkdoc/CS64/SaveInstanceNetworkS.html)
+		///		SaveInstanceNetworkS                                    (https://rdf.bg/gkdoc/index.html?topic=SaveInstanceNetworkS&lang=CS64)
 		///
 		///	This function saves the selected instance and its dependencies in a stream.
 		///
@@ -16164,10 +16172,10 @@ namespace RDF
 		///		1 - owlInstance is NULL or not recognized as an instance handle
 		///		2 - callback unknown or size is zero
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SaveInstanceNetworkS")]
+		[DllImport(libengine, EntryPoint = "SaveInstanceNetworkS")]
 		public static extern Int64 x86_SaveInstanceNetworkS(Int64 owlInstance, [param: MarshalAs(UnmanagedType.U1)] bool includeInverseRelations, [MarshalAs(UnmanagedType.FunctionPtr)] WriteCallBackFunction callback, Int64 size);
 
-		[DllImport(enginedll, EntryPoint = "SaveInstanceNetworkS")]
+		[DllImport(libengine, EntryPoint = "SaveInstanceNetworkS")]
 		public static extern Int64 x64_SaveInstanceNetworkS(Int64 owlInstance, [param: MarshalAs(UnmanagedType.U1)] bool includeInverseRelations, [MarshalAs(UnmanagedType.FunctionPtr)] WriteCallBackFunction callback, Int64 size);
 
 		public static Int64 SaveInstanceNetworkS(Int64 owlInstance, [param: MarshalAs(UnmanagedType.U1)] bool includeInverseRelations, [MarshalAs(UnmanagedType.FunctionPtr)] WriteCallBackFunction callback, Int64 size)
@@ -16184,7 +16192,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SaveInstanceNetworkA                                    (https://rdf.bg/gkdoc/CS64/SaveInstanceNetworkA.html)
+		///		SaveInstanceNetworkA                                    (https://rdf.bg/gkdoc/index.html?topic=SaveInstanceNetworkA&lang=CS64)
 		///
 		///	This function saves the selected instance and its dependencies in an array.
 		///
@@ -16192,10 +16200,10 @@ namespace RDF
 		///		1 - owlInstance is NULL or not recognized as an instance handle
 		///		2 - content or size is zero
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SaveInstanceNetworkA")]
+		[DllImport(libengine, EntryPoint = "SaveInstanceNetworkA")]
 		public static extern Int64 x86_SaveInstanceNetworkA(Int64 owlInstance, [param: MarshalAs(UnmanagedType.U1)] bool includeInverseRelations, byte[] content, out Int64 size);
 
-		[DllImport(enginedll, EntryPoint = "SaveInstanceNetworkA")]
+		[DllImport(libengine, EntryPoint = "SaveInstanceNetworkA")]
 		public static extern Int64 x64_SaveInstanceNetworkA(Int64 owlInstance, [param: MarshalAs(UnmanagedType.U1)] bool includeInverseRelations, byte[] content, out Int64 size);
 
 		public static Int64 SaveInstanceNetworkA(Int64 owlInstance, [param: MarshalAs(UnmanagedType.U1)] bool includeInverseRelations, byte[] content, out Int64 size)
@@ -16213,7 +16221,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SaveModel                                               (https://rdf.bg/gkdoc/CS64/SaveModel.html)
+		///		SaveModel                                               (https://rdf.bg/gkdoc/index.html?topic=SaveModel&lang=CS64)
 		///
 		///	This function saves the current model on location file name.
 		///
@@ -16223,10 +16231,10 @@ namespace RDF
 		///		1 - model is NULL or not recognized as an model (or class/property/instance) handle
 		///		2 - content or size is zero
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SaveModel")]
+		[DllImport(libengine, EntryPoint = "SaveModel")]
 		public static extern Int64 x86_SaveModel(Int64 model, string fileName);
 
-		[DllImport(enginedll, EntryPoint = "SaveModel")]
+		[DllImport(libengine, EntryPoint = "SaveModel")]
 		public static extern Int64 x64_SaveModel(Int64 model, string fileName);
 
 		public static Int64 SaveModel(Int64 model, string fileName)
@@ -16242,10 +16250,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SaveModel")]
+		[DllImport(libengine, EntryPoint = "SaveModel")]
 		public static extern Int64 x86_SaveModel(Int64 model, byte[] fileName);
 
-		[DllImport(enginedll, EntryPoint = "SaveModel")]
+		[DllImport(libengine, EntryPoint = "SaveModel")]
 		public static extern Int64 x64_SaveModel(Int64 model, byte[] fileName);
 
 		public static Int64 SaveModel(Int64 model, byte[] fileName)
@@ -16262,7 +16270,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SaveModelW                                              (https://rdf.bg/gkdoc/CS64/SaveModelW.html)
+		///		SaveModelW                                              (https://rdf.bg/gkdoc/index.html?topic=SaveModelW&lang=CS64)
 		///
 		///	This function saves the current model on location file name.
 		///
@@ -16272,10 +16280,10 @@ namespace RDF
 		///		1 - model is NULL or not recognized as an model (or class/property/instance) handle
 		///		2 - content or size is zero
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SaveModelW")]
+		[DllImport(libengine, EntryPoint = "SaveModelW")]
 		public static extern Int64 x86_SaveModelW(Int64 model, string fileName);
 
-		[DllImport(enginedll, EntryPoint = "SaveModelW")]
+		[DllImport(libengine, EntryPoint = "SaveModelW")]
 		public static extern Int64 x64_SaveModelW(Int64 model, string fileName);
 
 		public static Int64 SaveModelW(Int64 model, string fileName)
@@ -16291,10 +16299,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SaveModelW")]
+		[DllImport(libengine, EntryPoint = "SaveModelW")]
 		public static extern Int64 x86_SaveModelW(Int64 model, byte[] fileName);
 
-		[DllImport(enginedll, EntryPoint = "SaveModelW")]
+		[DllImport(libengine, EntryPoint = "SaveModelW")]
 		public static extern Int64 x64_SaveModelW(Int64 model, byte[] fileName);
 
 		public static Int64 SaveModelW(Int64 model, byte[] fileName)
@@ -16311,7 +16319,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SaveModelS                                              (https://rdf.bg/gkdoc/CS64/SaveModelS.html)
+		///		SaveModelS                                              (https://rdf.bg/gkdoc/index.html?topic=SaveModelS&lang=CS64)
 		///
 		///	This function saves the current model in a stream.
 		///
@@ -16321,10 +16329,10 @@ namespace RDF
 		///		1 - owlInstance is NULL or not recognized as an instance handle
 		///		2 - callback unknown or size is zero
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SaveModelS")]
+		[DllImport(libengine, EntryPoint = "SaveModelS")]
 		public static extern Int64 x86_SaveModelS(Int64 model, [MarshalAs(UnmanagedType.FunctionPtr)] WriteCallBackFunction callback, Int64 size);
 
-		[DllImport(enginedll, EntryPoint = "SaveModelS")]
+		[DllImport(libengine, EntryPoint = "SaveModelS")]
 		public static extern Int64 x64_SaveModelS(Int64 model, [MarshalAs(UnmanagedType.FunctionPtr)] WriteCallBackFunction callback, Int64 size);
 
 		public static Int64 SaveModelS(Int64 model, [MarshalAs(UnmanagedType.FunctionPtr)] WriteCallBackFunction callback, Int64 size)
@@ -16341,7 +16349,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SaveModelA                                              (https://rdf.bg/gkdoc/CS64/SaveModelA.html)
+		///		SaveModelA                                              (https://rdf.bg/gkdoc/index.html?topic=SaveModelA&lang=CS64)
 		///
 		///	This function saves the current model in an array.
 		///
@@ -16351,10 +16359,10 @@ namespace RDF
 		///		1 - owlInstance is NULL or not recognized as an instance handle
 		///		2 - content or size is zero
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SaveModelA")]
+		[DllImport(libengine, EntryPoint = "SaveModelA")]
 		public static extern Int64 x86_SaveModelA(Int64 model, byte[] content, out Int64 size);
 
-		[DllImport(enginedll, EntryPoint = "SaveModelA")]
+		[DllImport(libengine, EntryPoint = "SaveModelA")]
 		public static extern Int64 x64_SaveModelA(Int64 model, byte[] content, out Int64 size);
 
 		public static Int64 SaveModelA(Int64 model, byte[] content, out Int64 size)
@@ -16372,7 +16380,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetOverrideFileIO                                       (https://rdf.bg/gkdoc/CS64/SetOverrideFileIO.html)
+		///		SetOverrideFileIO                                       (https://rdf.bg/gkdoc/index.html?topic=SetOverrideFileIO&lang=CS64)
 		///
 		///	This function overrides the type of file saved/exported independent of the extension given.
 		///	By default the extension of the file name will define the type saved/exported:
@@ -16403,11 +16411,11 @@ namespace RDF
 		///		  0		do not use Base64
 		///		  1		use Base64 (only works for BIN/S and BIN/X), on other formats no effect
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetOverrideFileIO")]
+		[DllImport(libengine, EntryPoint = "SetOverrideFileIO")]
 		public static extern void SetOverrideFileIO(Int64 model, UInt64 setting, UInt64 mask);
 
 		/// <summary>
-		///		GetOverrideFileIO                                       (https://rdf.bg/gkdoc/CS64/GetOverrideFileIO.html)
+		///		GetOverrideFileIO                                       (https://rdf.bg/gkdoc/index.html?topic=GetOverrideFileIO&lang=CS64)
 		///
 		///	This function get the current overrides for type of file saved/exported independent of the extension given.
 		///	By default the extension of the file name will define the type saved/exported:
@@ -16438,10 +16446,10 @@ namespace RDF
 		///		  0		do not use Base64
 		///		  1		use Base64 (only works for BIN/S and BIN/X), on other formats no effect
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetOverrideFileIO")]
+		[DllImport(libengine, EntryPoint = "GetOverrideFileIO")]
 		public static extern UInt64 x86_GetOverrideFileIO(Int64 model, UInt64 mask);
 
-		[DllImport(enginedll, EntryPoint = "GetOverrideFileIO")]
+		[DllImport(libengine, EntryPoint = "GetOverrideFileIO")]
 		public static extern UInt64 x64_GetOverrideFileIO(Int64 model, UInt64 mask);
 
 		public static UInt64 GetOverrideFileIO(Int64 model, UInt64 mask)
@@ -16458,7 +16466,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		CopyInstanceTree                                        (https://rdf.bg/gkdoc/CS64/CopyInstanceTree.html)
+		///		CopyInstanceTree                                        (https://rdf.bg/gkdoc/index.html?topic=CopyInstanceTree&lang=CS64)
 		///
 		///	This function copies the instance tree towards a new model.
 		///	In case model is empty a new model will be created (the handle to this new model can be retrieved through
@@ -16469,10 +16477,10 @@ namespace RDF
 		///
 		///	The return value is the handle to the copied owlInstance in the model of choice.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "CopyInstanceTree")]
+		[DllImport(libengine, EntryPoint = "CopyInstanceTree")]
 		public static extern Int64 x86_CopyInstanceTree(Int64 owlInstance, Int64 targetModel);
 
-		[DllImport(enginedll, EntryPoint = "CopyInstanceTree")]
+		[DllImport(libengine, EntryPoint = "CopyInstanceTree")]
 		public static extern Int64 x64_CopyInstanceTree(Int64 owlInstance, Int64 targetModel);
 
 		public static Int64 CopyInstanceTree(Int64 owlInstance, Int64 targetModel)
@@ -16489,7 +16497,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		CopyInstanceNetwork                                     (https://rdf.bg/gkdoc/CS64/CopyInstanceNetwork.html)
+		///		CopyInstanceNetwork                                     (https://rdf.bg/gkdoc/index.html?topic=CopyInstanceNetwork&lang=CS64)
 		///
 		///	This function copies the instance network towards a new model.
 		///	An instance network is different from an instance tree in that it can contain 'loops', the performance
@@ -16505,10 +16513,10 @@ namespace RDF
 		///
 		///	The return value is the handle to the copied owlInstance in the model of choice.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "CopyInstanceNetwork")]
+		[DllImport(libengine, EntryPoint = "CopyInstanceNetwork")]
 		public static extern Int64 x86_CopyInstanceNetwork(Int64 owlInstance, [param: MarshalAs(UnmanagedType.U1)] bool includeInverseRelations, Int64 targetModel);
 
-		[DllImport(enginedll, EntryPoint = "CopyInstanceNetwork")]
+		[DllImport(libengine, EntryPoint = "CopyInstanceNetwork")]
 		public static extern Int64 x64_CopyInstanceNetwork(Int64 owlInstance, [param: MarshalAs(UnmanagedType.U1)] bool includeInverseRelations, Int64 targetModel);
 
 		public static Int64 CopyInstanceNetwork(Int64 owlInstance, [param: MarshalAs(UnmanagedType.U1)] bool includeInverseRelations, Int64 targetModel)
@@ -16525,7 +16533,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		EncodeBase64                                            (https://rdf.bg/gkdoc/CS64/EncodeBase64.html)
+		///		EncodeBase64                                            (https://rdf.bg/gkdoc/index.html?topic=EncodeBase64&lang=CS64)
 		///
 		///	Function to encode any data input array into a BASE64 string.
 		///
@@ -16535,10 +16543,10 @@ namespace RDF
 		///
 		///	If output is nullptr the length will be calculated but the string itself will not be generated.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "EncodeBase64")]
+		[DllImport(libengine, EntryPoint = "EncodeBase64")]
 		public static extern Int64 x86_EncodeBase64(string output, byte[] input, Int64 size, [param: MarshalAs(UnmanagedType.U1)] bool terminator);
 
-		[DllImport(enginedll, EntryPoint = "EncodeBase64")]
+		[DllImport(libengine, EntryPoint = "EncodeBase64")]
 		public static extern Int64 x64_EncodeBase64(string output, byte[] input, Int64 size, [param: MarshalAs(UnmanagedType.U1)] bool terminator);
 
 		public static Int64 EncodeBase64(string output, byte[] input, Int64 size, [param: MarshalAs(UnmanagedType.U1)] bool terminator)
@@ -16554,10 +16562,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "EncodeBase64")]
+		[DllImport(libengine, EntryPoint = "EncodeBase64")]
 		public static extern Int64 x86_EncodeBase64(byte[] output, byte[] input, Int64 size, [param: MarshalAs(UnmanagedType.U1)] bool terminator);
 
-		[DllImport(enginedll, EntryPoint = "EncodeBase64")]
+		[DllImport(libengine, EntryPoint = "EncodeBase64")]
 		public static extern Int64 x64_EncodeBase64(byte[] output, byte[] input, Int64 size, [param: MarshalAs(UnmanagedType.U1)] bool terminator);
 
 		public static Int64 EncodeBase64(byte[] output, byte[] input, Int64 size, [param: MarshalAs(UnmanagedType.U1)] bool terminator)
@@ -16574,7 +16582,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		EncodeBase64W                                           (https://rdf.bg/gkdoc/CS64/EncodeBase64W.html)
+		///		EncodeBase64W                                           (https://rdf.bg/gkdoc/index.html?topic=EncodeBase64W&lang=CS64)
 		///
 		///	Function to encode any data input array into a BASE64 string.
 		///
@@ -16584,10 +16592,10 @@ namespace RDF
 		///
 		///	If output is nullptr the length will be calculated but the string itself will not be generated.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "EncodeBase64W")]
+		[DllImport(libengine, EntryPoint = "EncodeBase64W")]
 		public static extern Int64 x86_EncodeBase64W(string output, byte[] input, Int64 size, [param: MarshalAs(UnmanagedType.U1)] bool terminator);
 
-		[DllImport(enginedll, EntryPoint = "EncodeBase64W")]
+		[DllImport(libengine, EntryPoint = "EncodeBase64W")]
 		public static extern Int64 x64_EncodeBase64W(string output, byte[] input, Int64 size, [param: MarshalAs(UnmanagedType.U1)] bool terminator);
 
 		public static Int64 EncodeBase64W(string output, byte[] input, Int64 size, [param: MarshalAs(UnmanagedType.U1)] bool terminator)
@@ -16603,10 +16611,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "EncodeBase64W")]
+		[DllImport(libengine, EntryPoint = "EncodeBase64W")]
 		public static extern Int64 x86_EncodeBase64W(byte[] output, byte[] input, Int64 size, [param: MarshalAs(UnmanagedType.U1)] bool terminator);
 
-		[DllImport(enginedll, EntryPoint = "EncodeBase64W")]
+		[DllImport(libengine, EntryPoint = "EncodeBase64W")]
 		public static extern Int64 x64_EncodeBase64W(byte[] output, byte[] input, Int64 size, [param: MarshalAs(UnmanagedType.U1)] bool terminator);
 
 		public static Int64 EncodeBase64W(byte[] output, byte[] input, Int64 size, [param: MarshalAs(UnmanagedType.U1)] bool terminator)
@@ -16623,7 +16631,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		DecodeBase64                                            (https://rdf.bg/gkdoc/CS64/DecodeBase64.html)
+		///		DecodeBase64                                            (https://rdf.bg/gkdoc/index.html?topic=DecodeBase64&lang=CS64)
 		///
 		///	Function to decode a BASE64 string into any data output array.
 		///
@@ -16631,10 +16639,10 @@ namespace RDF
 		///
 		///	If output is nullptr the length will be calculated but the string itself will not be generated.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "DecodeBase64")]
+		[DllImport(libengine, EntryPoint = "DecodeBase64")]
 		public static extern Int64 x86_DecodeBase64(byte[] output, string input, Int64 size);
 
-		[DllImport(enginedll, EntryPoint = "DecodeBase64")]
+		[DllImport(libengine, EntryPoint = "DecodeBase64")]
 		public static extern Int64 x64_DecodeBase64(byte[] output, string input, Int64 size);
 
 		public static Int64 DecodeBase64(byte[] output, string input, Int64 size)
@@ -16650,10 +16658,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "DecodeBase64")]
+		[DllImport(libengine, EntryPoint = "DecodeBase64")]
 		public static extern Int64 x86_DecodeBase64(byte[] output, byte[] input, Int64 size);
 
-		[DllImport(enginedll, EntryPoint = "DecodeBase64")]
+		[DllImport(libengine, EntryPoint = "DecodeBase64")]
 		public static extern Int64 x64_DecodeBase64(byte[] output, byte[] input, Int64 size);
 
 		public static Int64 DecodeBase64(byte[] output, byte[] input, Int64 size)
@@ -16670,7 +16678,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		DecodeBase64W                                           (https://rdf.bg/gkdoc/CS64/DecodeBase64W.html)
+		///		DecodeBase64W                                           (https://rdf.bg/gkdoc/index.html?topic=DecodeBase64W&lang=CS64)
 		///
 		///	Function to decode a BASE64 string into any data output array.
 		///
@@ -16678,10 +16686,10 @@ namespace RDF
 		///
 		///	If output is nullptr the length will be calculated but the string itself will not be generated.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "DecodeBase64W")]
+		[DllImport(libengine, EntryPoint = "DecodeBase64W")]
 		public static extern Int64 x86_DecodeBase64W(byte[] output, string input, Int64 size);
 
-		[DllImport(enginedll, EntryPoint = "DecodeBase64W")]
+		[DllImport(libengine, EntryPoint = "DecodeBase64W")]
 		public static extern Int64 x64_DecodeBase64W(byte[] output, string input, Int64 size);
 
 		public static Int64 DecodeBase64W(byte[] output, string input, Int64 size)
@@ -16697,10 +16705,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "DecodeBase64W")]
+		[DllImport(libengine, EntryPoint = "DecodeBase64W")]
 		public static extern Int64 x86_DecodeBase64W(byte[] output, byte[] input, Int64 size);
 
-		[DllImport(enginedll, EntryPoint = "DecodeBase64W")]
+		[DllImport(libengine, EntryPoint = "DecodeBase64W")]
 		public static extern Int64 x64_DecodeBase64W(byte[] output, byte[] input, Int64 size);
 
 		public static Int64 DecodeBase64W(byte[] output, byte[] input, Int64 size)
@@ -16717,7 +16725,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		CopyModel                                               (https://rdf.bg/gkdoc/CS64/CopyModel.html)
+		///		CopyModel                                               (https://rdf.bg/gkdoc/index.html?topic=CopyModel&lang=CS64)
 		///
 		///	This function copies the complete structure of a model towards another or new model.
 		///	In case the targetModel is empty a new model will be created.
@@ -16730,10 +16738,10 @@ namespace RDF
 		///
 		///	The return value is the targetModel or in case this value was empty the newly created model.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "CopyModel")]
+		[DllImport(libengine, EntryPoint = "CopyModel")]
 		public static extern Int64 x86_CopyModel(Int64 sourceModel, Int64 targetModel, out Int64 values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "CopyModel")]
+		[DllImport(libengine, EntryPoint = "CopyModel")]
 		public static extern Int64 x64_CopyModel(Int64 sourceModel, Int64 targetModel, out Int64 values, Int64 card);
 
 		public static Int64 CopyModel(Int64 sourceModel, Int64 targetModel, out Int64 values, Int64 card)
@@ -16751,17 +16759,17 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		CloseModel                                              (https://rdf.bg/gkdoc/CS64/CloseModel.html)
+		///		CloseModel                                              (https://rdf.bg/gkdoc/index.html?topic=CloseModel&lang=CS64)
 		///
 		///	This function closes the model. After this call none of the instances and classes within the model
 		///	can be used anymore, also garbage collection is not allowed anymore, in default compilation the
 		///	model itself will be known in the kernel, however known to be disabled. Calls containing the model
 		///	reference will be protected from crashing when called.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "CloseModel")]
+		[DllImport(libengine, EntryPoint = "CloseModel")]
 		public static extern Int64 x86_CloseModel(Int64 model);
 
-		[DllImport(enginedll, EntryPoint = "CloseModel")]
+		[DllImport(libengine, EntryPoint = "CloseModel")]
 		public static extern Int64 x64_CloseModel(Int64 model);
 
 		public static Int64 CloseModel(Int64 model)
@@ -16778,16 +16786,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		IsModel                                                 (https://rdf.bg/gkdoc/CS64/IsModel.html)
+		///		IsModel                                                 (https://rdf.bg/gkdoc/index.html?topic=IsModel&lang=CS64)
 		///
 		///	Returns OwlModel if the argument rdfsResource is an actual active model. It returns 0 in all other cases,
 		///	i.e. this could mean the model is already closed or the session is closed.
 		///	It could also mean it represents a handle to another resource, for example a property, instance or class.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "IsModel")]
+		[DllImport(libengine, EntryPoint = "IsModel")]
 		public static extern Int64 x86_IsModel(Int64 rdfsResource);
 
-		[DllImport(enginedll, EntryPoint = "IsModel")]
+		[DllImport(libengine, EntryPoint = "IsModel")]
 		public static extern Int64 x64_IsModel(Int64 rdfsResource);
 
 		public static Int64 IsModel(Int64 rdfsResource)
@@ -16808,7 +16816,7 @@ namespace RDF
 		//
 
 		/// <summary>
-		///		CreateClass                                             (https://rdf.bg/gkdoc/CS64/CreateClass.html)
+		///		CreateClass                                             (https://rdf.bg/gkdoc/index.html?topic=CreateClass&lang=CS64)
 		///
 		///	Returns a handle to an on the fly created class, however when
 		///	a class with this name already exists the handle of existing class will be returned.
@@ -16820,10 +16828,10 @@ namespace RDF
 		///	Giving the class a name is optional, if a name is not given it will receive an automatically generated name,
 		///	it's automatically generated name can change between sessions.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "CreateClass")]
+		[DllImport(libengine, EntryPoint = "CreateClass")]
 		public static extern Int64 x86_CreateClass(Int64 model, string name);
 
-		[DllImport(enginedll, EntryPoint = "CreateClass")]
+		[DllImport(libengine, EntryPoint = "CreateClass")]
 		public static extern Int64 x64_CreateClass(Int64 model, string name);
 
 		public static Int64 CreateClass(Int64 model, string name)
@@ -16839,10 +16847,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "CreateClass")]
+		[DllImport(libengine, EntryPoint = "CreateClass")]
 		public static extern Int64 x86_CreateClass(Int64 model, byte[] name);
 
-		[DllImport(enginedll, EntryPoint = "CreateClass")]
+		[DllImport(libengine, EntryPoint = "CreateClass")]
 		public static extern Int64 x64_CreateClass(Int64 model, byte[] name);
 
 		public static Int64 CreateClass(Int64 model, byte[] name)
@@ -16859,7 +16867,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		CreateClassW                                            (https://rdf.bg/gkdoc/CS64/CreateClassW.html)
+		///		CreateClassW                                            (https://rdf.bg/gkdoc/index.html?topic=CreateClassW&lang=CS64)
 		///
 		///	Returns a handle to an on the fly created class, however when
 		///	a class with this name already exists the handle of existing class will be returned.
@@ -16871,10 +16879,10 @@ namespace RDF
 		///	Giving the class a name is optional, if a name is not given it will receive an automatically generated name,
 		///	it's automatically generated name can change between sessions.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "CreateClassW")]
+		[DllImport(libengine, EntryPoint = "CreateClassW")]
 		public static extern Int64 x86_CreateClassW(Int64 model, string name);
 
-		[DllImport(enginedll, EntryPoint = "CreateClassW")]
+		[DllImport(libengine, EntryPoint = "CreateClassW")]
 		public static extern Int64 x64_CreateClassW(Int64 model, string name);
 
 		public static Int64 CreateClassW(Int64 model, string name)
@@ -16890,10 +16898,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "CreateClassW")]
+		[DllImport(libengine, EntryPoint = "CreateClassW")]
 		public static extern Int64 x86_CreateClassW(Int64 model, byte[] name);
 
-		[DllImport(enginedll, EntryPoint = "CreateClassW")]
+		[DllImport(libengine, EntryPoint = "CreateClassW")]
 		public static extern Int64 x64_CreateClassW(Int64 model, byte[] name);
 
 		public static Int64 CreateClassW(Int64 model, byte[] name)
@@ -16910,15 +16918,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetClassByName                                          (https://rdf.bg/gkdoc/CS64/GetClassByName.html)
+		///		GetClassByName                                          (https://rdf.bg/gkdoc/index.html?topic=GetClassByName&lang=CS64)
 		///
 		///	Returns a handle to the class as stored inside.
 		///	When there is no class with such a name the return value is 0 (note that GetModellingStyle(..) can change this behavior).
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetClassByName")]
+		[DllImport(libengine, EntryPoint = "GetClassByName")]
 		public static extern Int64 x86_GetClassByName(Int64 model, string name);
 
-		[DllImport(enginedll, EntryPoint = "GetClassByName")]
+		[DllImport(libengine, EntryPoint = "GetClassByName")]
 		public static extern Int64 x64_GetClassByName(Int64 model, string name);
 
 		public static Int64 GetClassByName(Int64 model, string name)
@@ -16934,10 +16942,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetClassByName")]
+		[DllImport(libengine, EntryPoint = "GetClassByName")]
 		public static extern Int64 x86_GetClassByName(Int64 model, byte[] name);
 
-		[DllImport(enginedll, EntryPoint = "GetClassByName")]
+		[DllImport(libengine, EntryPoint = "GetClassByName")]
 		public static extern Int64 x64_GetClassByName(Int64 model, byte[] name);
 
 		public static Int64 GetClassByName(Int64 model, byte[] name)
@@ -16954,15 +16962,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetClassByNameW                                         (https://rdf.bg/gkdoc/CS64/GetClassByNameW.html)
+		///		GetClassByNameW                                         (https://rdf.bg/gkdoc/index.html?topic=GetClassByNameW&lang=CS64)
 		///
 		///	Returns a handle to the class as stored inside.
 		///	When there is no class with such a name the return value is 0 (note that GetModellingStyle(..) can change this behavior).
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetClassByNameW")]
+		[DllImport(libengine, EntryPoint = "GetClassByNameW")]
 		public static extern Int64 x86_GetClassByNameW(Int64 model, string name);
 
-		[DllImport(enginedll, EntryPoint = "GetClassByNameW")]
+		[DllImport(libengine, EntryPoint = "GetClassByNameW")]
 		public static extern Int64 x64_GetClassByNameW(Int64 model, string name);
 
 		public static Int64 GetClassByNameW(Int64 model, string name)
@@ -16978,10 +16986,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetClassByNameW")]
+		[DllImport(libengine, EntryPoint = "GetClassByNameW")]
 		public static extern Int64 x86_GetClassByNameW(Int64 model, byte[] name);
 
-		[DllImport(enginedll, EntryPoint = "GetClassByNameW")]
+		[DllImport(libengine, EntryPoint = "GetClassByNameW")]
 		public static extern Int64 x64_GetClassByNameW(Int64 model, byte[] name);
 
 		public static Int64 GetClassByNameW(Int64 model, byte[] name)
@@ -16998,16 +17006,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetClassesByIterator                                    (https://rdf.bg/gkdoc/CS64/GetClassesByIterator.html)
+		///		GetClassesByIterator                                    (https://rdf.bg/gkdoc/index.html?topic=GetClassesByIterator&lang=CS64)
 		///
 		///	Returns a handle to an class.
 		///	If input class is zero, the handle will point to the first relevant class.
 		///	If all classes are past (or no relevant classes are found), the function will return 0.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetClassesByIterator")]
+		[DllImport(libengine, EntryPoint = "GetClassesByIterator")]
 		public static extern Int64 x86_GetClassesByIterator(Int64 model, Int64 owlClass);
 
-		[DllImport(enginedll, EntryPoint = "GetClassesByIterator")]
+		[DllImport(libengine, EntryPoint = "GetClassesByIterator")]
 		public static extern Int64 x64_GetClassesByIterator(Int64 model, Int64 owlClass);
 
 		public static Int64 GetClassesByIterator(Int64 model, Int64 owlClass)
@@ -17024,7 +17032,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetClassParent                                          (https://rdf.bg/gkdoc/CS64/SetClassParent.html)
+		///		SetClassParent                                          (https://rdf.bg/gkdoc/index.html?topic=SetClassParent&lang=CS64)
 		///
 		///	Defines a parent class relation of a given class. Multiple-inheritance is supported and behavior
 		///	of parent classes is also inherited as well as cardinality restrictions on datatype properties and
@@ -17044,10 +17052,10 @@ namespace RDF
 		///	It will return owlClass in case:
 		///		parentOwlClass became a direct parent of owlClass and they were not related this manner before
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetClassParent")]
+		[DllImport(libengine, EntryPoint = "SetClassParent")]
 		public static extern Int64 x86_SetClassParent(Int64 owlClass, Int64 parentOwlClass);
 
-		[DllImport(enginedll, EntryPoint = "SetClassParent")]
+		[DllImport(libengine, EntryPoint = "SetClassParent")]
 		public static extern Int64 x64_SetClassParent(Int64 owlClass, Int64 parentOwlClass);
 
 		public static Int64 SetClassParent(Int64 owlClass, Int64 parentOwlClass)
@@ -17064,7 +17072,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetClassParentEx                                        (https://rdf.bg/gkdoc/CS64/SetClassParentEx.html)
+		///		SetClassParentEx                                        (https://rdf.bg/gkdoc/index.html?topic=SetClassParentEx&lang=CS64)
 		///
 		///	Defines a parent class relation of a given class. Multiple-inheritance is supported and behavior
 		///	of parent classes is also inherited as well as cardinality restrictions on datatype properties and
@@ -17087,10 +17095,10 @@ namespace RDF
 		///	This call has the same behavior as SetClassParent, however needs to be
 		///	used in case classes are exchanged as a successive series of integers.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetClassParentEx")]
+		[DllImport(libengine, EntryPoint = "SetClassParentEx")]
 		public static extern Int64 x86_SetClassParentEx(Int64 model, Int64 owlClass, Int64 parentOwlClass);
 
-		[DllImport(enginedll, EntryPoint = "SetClassParentEx")]
+		[DllImport(libengine, EntryPoint = "SetClassParentEx")]
 		public static extern Int64 x64_SetClassParentEx(Int64 model, Int64 owlClass, Int64 parentOwlClass);
 
 		public static Int64 SetClassParentEx(Int64 model, Int64 owlClass, Int64 parentOwlClass)
@@ -17107,7 +17115,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		UnsetClassParent                                        (https://rdf.bg/gkdoc/CS64/UnsetClassParent.html)
+		///		UnsetClassParent                                        (https://rdf.bg/gkdoc/index.html?topic=UnsetClassParent&lang=CS64)
 		///
 		///	Defines a parent class relation of a given class. Multiple-inheritance is supported and behavior
 		///	of parent classes is also inherited as well as cardinality restrictions on datatype properties and
@@ -17123,10 +17131,10 @@ namespace RDF
 		///	It will return owlClass in case:
 		///		parentOwlClass was a direct parent of owlClass and is now removed
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "UnsetClassParent")]
+		[DllImport(libengine, EntryPoint = "UnsetClassParent")]
 		public static extern Int64 x86_UnsetClassParent(Int64 owlClass, Int64 parentOwlClass);
 
-		[DllImport(enginedll, EntryPoint = "UnsetClassParent")]
+		[DllImport(libengine, EntryPoint = "UnsetClassParent")]
 		public static extern Int64 x64_UnsetClassParent(Int64 owlClass, Int64 parentOwlClass);
 
 		public static Int64 UnsetClassParent(Int64 owlClass, Int64 parentOwlClass)
@@ -17143,7 +17151,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		UnsetClassParentEx                                      (https://rdf.bg/gkdoc/CS64/UnsetClassParentEx.html)
+		///		UnsetClassParentEx                                      (https://rdf.bg/gkdoc/index.html?topic=UnsetClassParentEx&lang=CS64)
 		///
 		///	Defines a parent class relation of a given class. Multiple-inheritance is supported and behavior
 		///	of parent classes is also inherited as well as cardinality restrictions on datatype properties and
@@ -17162,10 +17170,10 @@ namespace RDF
 		///	This call has the same behavior as SetClassParent, however needs to be
 		///	used in case classes are exchanged as a successive series of integers.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "UnsetClassParentEx")]
+		[DllImport(libengine, EntryPoint = "UnsetClassParentEx")]
 		public static extern Int64 x86_UnsetClassParentEx(Int64 model, Int64 owlClass, Int64 parentOwlClass);
 
-		[DllImport(enginedll, EntryPoint = "UnsetClassParentEx")]
+		[DllImport(libengine, EntryPoint = "UnsetClassParentEx")]
 		public static extern Int64 x64_UnsetClassParentEx(Int64 model, Int64 owlClass, Int64 parentOwlClass);
 
 		public static Int64 UnsetClassParentEx(Int64 model, Int64 owlClass, Int64 parentOwlClass)
@@ -17182,15 +17190,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		IsClassAncestor                                         (https://rdf.bg/gkdoc/CS64/IsClassAncestor.html)
+		///		IsClassAncestor                                         (https://rdf.bg/gkdoc/index.html?topic=IsClassAncestor&lang=CS64)
 		///
 		///	Checks if the class has given ancestor
 		///	Returns 0 if not or minimal generation number (1 for direct parent)
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "IsClassAncestor")]
+		[DllImport(libengine, EntryPoint = "IsClassAncestor")]
 		public static extern Int64 x86_IsClassAncestor(Int64 owlClass, Int64 ancestorOwlClass);
 
-		[DllImport(enginedll, EntryPoint = "IsClassAncestor")]
+		[DllImport(libengine, EntryPoint = "IsClassAncestor")]
 		public static extern Int64 x64_IsClassAncestor(Int64 owlClass, Int64 ancestorOwlClass);
 
 		public static Int64 IsClassAncestor(Int64 owlClass, Int64 ancestorOwlClass)
@@ -17207,16 +17215,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetClassParentsByIterator                               (https://rdf.bg/gkdoc/CS64/GetClassParentsByIterator.html)
+		///		GetClassParentsByIterator                               (https://rdf.bg/gkdoc/index.html?topic=GetClassParentsByIterator&lang=CS64)
 		///
 		///	Returns the next parent of the class.
 		///	If input parent is zero, the handle will point to the first relevant parent.
 		///	If all parent are past (or no relevant parent are found), the function will return 0.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetClassParentsByIterator")]
+		[DllImport(libengine, EntryPoint = "GetClassParentsByIterator")]
 		public static extern Int64 x86_GetClassParentsByIterator(Int64 owlClass, Int64 parentOwlClass);
 
-		[DllImport(enginedll, EntryPoint = "GetClassParentsByIterator")]
+		[DllImport(libengine, EntryPoint = "GetClassParentsByIterator")]
 		public static extern Int64 x64_GetClassParentsByIterator(Int64 owlClass, Int64 parentOwlClass);
 
 		public static Int64 GetClassParentsByIterator(Int64 owlClass, Int64 parentOwlClass)
@@ -17233,7 +17241,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetNameOfClass                                          (https://rdf.bg/gkdoc/CS64/SetNameOfClass.html)
+		///		SetNameOfClass                                          (https://rdf.bg/gkdoc/index.html?topic=SetNameOfClass&lang=CS64)
 		///
 		///	Sets or updates the name of the class, it returns 0 on success.
 		///
@@ -17247,10 +17255,10 @@ namespace RDF
 		///		6	name is already used by an instance
 		///		7	undefined error
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetNameOfClass")]
+		[DllImport(libengine, EntryPoint = "SetNameOfClass")]
 		public static extern Int64 x86_SetNameOfClass(Int64 owlClass, string name);
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfClass")]
+		[DllImport(libengine, EntryPoint = "SetNameOfClass")]
 		public static extern Int64 x64_SetNameOfClass(Int64 owlClass, string name);
 
 		public static Int64 SetNameOfClass(Int64 owlClass, string name)
@@ -17266,10 +17274,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfClass")]
+		[DllImport(libengine, EntryPoint = "SetNameOfClass")]
 		public static extern Int64 x86_SetNameOfClass(Int64 owlClass, byte[] name);
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfClass")]
+		[DllImport(libengine, EntryPoint = "SetNameOfClass")]
 		public static extern Int64 x64_SetNameOfClass(Int64 owlClass, byte[] name);
 
 		public static Int64 SetNameOfClass(Int64 owlClass, byte[] name)
@@ -17286,7 +17294,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetNameOfClassW                                         (https://rdf.bg/gkdoc/CS64/SetNameOfClassW.html)
+		///		SetNameOfClassW                                         (https://rdf.bg/gkdoc/index.html?topic=SetNameOfClassW&lang=CS64)
 		///
 		///	Sets or updates the name of the class, it returns 0 on success.
 		///
@@ -17300,10 +17308,10 @@ namespace RDF
 		///		6	name is already used by an instance
 		///		7	undefined error
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetNameOfClassW")]
+		[DllImport(libengine, EntryPoint = "SetNameOfClassW")]
 		public static extern Int64 x86_SetNameOfClassW(Int64 owlClass, string name);
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfClassW")]
+		[DllImport(libengine, EntryPoint = "SetNameOfClassW")]
 		public static extern Int64 x64_SetNameOfClassW(Int64 owlClass, string name);
 
 		public static Int64 SetNameOfClassW(Int64 owlClass, string name)
@@ -17319,10 +17327,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfClassW")]
+		[DllImport(libengine, EntryPoint = "SetNameOfClassW")]
 		public static extern Int64 x86_SetNameOfClassW(Int64 owlClass, byte[] name);
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfClassW")]
+		[DllImport(libengine, EntryPoint = "SetNameOfClassW")]
 		public static extern Int64 x64_SetNameOfClassW(Int64 owlClass, byte[] name);
 
 		public static Int64 SetNameOfClassW(Int64 owlClass, byte[] name)
@@ -17339,7 +17347,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetNameOfClassEx                                        (https://rdf.bg/gkdoc/CS64/SetNameOfClassEx.html)
+		///		SetNameOfClassEx                                        (https://rdf.bg/gkdoc/index.html?topic=SetNameOfClassEx&lang=CS64)
 		///
 		///	Sets or updates the name of the class, it returns 0 on success.
 		///
@@ -17356,10 +17364,10 @@ namespace RDF
 		///	This call has the same behavior as SetNameOfClass, however needs to be
 		///	used in case classes are exchanged as a successive series of integers.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetNameOfClassEx")]
+		[DllImport(libengine, EntryPoint = "SetNameOfClassEx")]
 		public static extern Int64 x86_SetNameOfClassEx(Int64 model, Int64 owlClass, string name);
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfClassEx")]
+		[DllImport(libengine, EntryPoint = "SetNameOfClassEx")]
 		public static extern Int64 x64_SetNameOfClassEx(Int64 model, Int64 owlClass, string name);
 
 		public static Int64 SetNameOfClassEx(Int64 model, Int64 owlClass, string name)
@@ -17375,10 +17383,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfClassEx")]
+		[DllImport(libengine, EntryPoint = "SetNameOfClassEx")]
 		public static extern Int64 x86_SetNameOfClassEx(Int64 model, Int64 owlClass, byte[] name);
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfClassEx")]
+		[DllImport(libengine, EntryPoint = "SetNameOfClassEx")]
 		public static extern Int64 x64_SetNameOfClassEx(Int64 model, Int64 owlClass, byte[] name);
 
 		public static Int64 SetNameOfClassEx(Int64 model, Int64 owlClass, byte[] name)
@@ -17395,7 +17403,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetNameOfClassWEx                                       (https://rdf.bg/gkdoc/CS64/SetNameOfClassWEx.html)
+		///		SetNameOfClassWEx                                       (https://rdf.bg/gkdoc/index.html?topic=SetNameOfClassWEx&lang=CS64)
 		///
 		///	Sets or updates the name of the class, it returns 0 on success.
 		///
@@ -17412,10 +17420,10 @@ namespace RDF
 		///	This call has the same behavior as SetNameOfClassW, however needs to be
 		///	used in case classes are exchanged as a successive series of integers.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetNameOfClassWEx")]
+		[DllImport(libengine, EntryPoint = "SetNameOfClassWEx")]
 		public static extern Int64 x86_SetNameOfClassWEx(Int64 model, Int64 owlClass, string name);
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfClassWEx")]
+		[DllImport(libengine, EntryPoint = "SetNameOfClassWEx")]
 		public static extern Int64 x64_SetNameOfClassWEx(Int64 model, Int64 owlClass, string name);
 
 		public static Int64 SetNameOfClassWEx(Int64 model, Int64 owlClass, string name)
@@ -17431,10 +17439,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfClassWEx")]
+		[DllImport(libengine, EntryPoint = "SetNameOfClassWEx")]
 		public static extern Int64 x86_SetNameOfClassWEx(Int64 model, Int64 owlClass, byte[] name);
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfClassWEx")]
+		[DllImport(libengine, EntryPoint = "SetNameOfClassWEx")]
 		public static extern Int64 x64_SetNameOfClassWEx(Int64 model, Int64 owlClass, byte[] name);
 
 		public static Int64 SetNameOfClassWEx(Int64 model, Int64 owlClass, byte[] name)
@@ -17451,14 +17459,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetNameOfClass                                          (https://rdf.bg/gkdoc/CS64/GetNameOfClass.html)
+		///		GetNameOfClass                                          (https://rdf.bg/gkdoc/index.html?topic=GetNameOfClass&lang=CS64)
 		///
 		///	Returns the name of the class, if the class does not exist it returns nullptr.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetNameOfClass")]
+		[DllImport(libengine, EntryPoint = "GetNameOfClass")]
 		public static extern IntPtr x86_GetNameOfClass(Int64 owlClass, out IntPtr name);
 
-		[DllImport(enginedll, EntryPoint = "GetNameOfClass")]
+		[DllImport(libengine, EntryPoint = "GetNameOfClass")]
 		public static extern IntPtr x64_GetNameOfClass(Int64 owlClass, out IntPtr name);
 
 		public static IntPtr GetNameOfClass(Int64 owlClass, out IntPtr name)
@@ -17483,14 +17491,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetNameOfClassW                                         (https://rdf.bg/gkdoc/CS64/GetNameOfClassW.html)
+		///		GetNameOfClassW                                         (https://rdf.bg/gkdoc/index.html?topic=GetNameOfClassW&lang=CS64)
 		///
 		///	Returns the name of the class, if the class does not exist it returns nullptr.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetNameOfClassW")]
+		[DllImport(libengine, EntryPoint = "GetNameOfClassW")]
 		public static extern IntPtr x86_GetNameOfClassW(Int64 owlClass, out IntPtr name);
 
-		[DllImport(enginedll, EntryPoint = "GetNameOfClassW")]
+		[DllImport(libengine, EntryPoint = "GetNameOfClassW")]
 		public static extern IntPtr x64_GetNameOfClassW(Int64 owlClass, out IntPtr name);
 
 		public static IntPtr GetNameOfClassW(Int64 owlClass, out IntPtr name)
@@ -17515,17 +17523,17 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetNameOfClassEx                                        (https://rdf.bg/gkdoc/CS64/GetNameOfClassEx.html)
+		///		GetNameOfClassEx                                        (https://rdf.bg/gkdoc/index.html?topic=GetNameOfClassEx&lang=CS64)
 		///
 		///	Returns the name of the class, if the class does not exist it returns nullptr.
 		///
 		///	This call has the same behavior as GetNameOfClass, however needs to be
 		///	used in case properties are exchanged as a successive series of integers.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetNameOfClassEx")]
+		[DllImport(libengine, EntryPoint = "GetNameOfClassEx")]
 		public static extern IntPtr x86_GetNameOfClassEx(Int64 model, Int64 owlClass, out IntPtr name);
 
-		[DllImport(enginedll, EntryPoint = "GetNameOfClassEx")]
+		[DllImport(libengine, EntryPoint = "GetNameOfClassEx")]
 		public static extern IntPtr x64_GetNameOfClassEx(Int64 model, Int64 owlClass, out IntPtr name);
 
 		public static IntPtr GetNameOfClassEx(Int64 model, Int64 owlClass, out IntPtr name)
@@ -17550,17 +17558,17 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetNameOfClassWEx                                       (https://rdf.bg/gkdoc/CS64/GetNameOfClassWEx.html)
+		///		GetNameOfClassWEx                                       (https://rdf.bg/gkdoc/index.html?topic=GetNameOfClassWEx&lang=CS64)
 		///
 		///	Returns the name of the class, if the class does not exist it returns nullptr.
 		///
 		///	This call has the same behavior as GetNameOfClassW, however needs to be
 		///	used in case classes are exchanged as a successive series of integers.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetNameOfClassWEx")]
+		[DllImport(libengine, EntryPoint = "GetNameOfClassWEx")]
 		public static extern IntPtr x86_GetNameOfClassWEx(Int64 model, Int64 owlClass, out IntPtr name);
 
-		[DllImport(enginedll, EntryPoint = "GetNameOfClassWEx")]
+		[DllImport(libengine, EntryPoint = "GetNameOfClassWEx")]
 		public static extern IntPtr x64_GetNameOfClassWEx(Int64 model, Int64 owlClass, out IntPtr name);
 
 		public static IntPtr GetNameOfClassWEx(Int64 model, Int64 owlClass, out IntPtr name)
@@ -17585,7 +17593,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetClassPropertyByIterator                              (https://rdf.bg/gkdoc/CS64/GetClassPropertyByIterator.html)
+		///		GetClassPropertyByIterator                              (https://rdf.bg/gkdoc/index.html?topic=GetClassPropertyByIterator&lang=CS64)
 		///
 		///	Returns a handle to a property.
 		///	If input property is zero, the handle will point to the first property having cardinality restriction to the class.
@@ -17595,10 +17603,10 @@ namespace RDF
 		///
 		///	Note: this function does not return inherited restrictions.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetClassPropertyByIterator")]
+		[DllImport(libengine, EntryPoint = "GetClassPropertyByIterator")]
 		public static extern Int64 x86_GetClassPropertyByIterator(Int64 owlClass, Int64 rdfProperty, out Int64 minCard, out Int64 maxCard);
 
-		[DllImport(enginedll, EntryPoint = "GetClassPropertyByIterator")]
+		[DllImport(libengine, EntryPoint = "GetClassPropertyByIterator")]
 		public static extern Int64 x64_GetClassPropertyByIterator(Int64 owlClass, Int64 rdfProperty, out Int64 minCard, out Int64 maxCard);
 
 		public static Int64 GetClassPropertyByIterator(Int64 owlClass, Int64 rdfProperty, out Int64 minCard, out Int64 maxCard)
@@ -17616,10 +17624,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetClassPropertyByIterator")]
+		[DllImport(libengine, EntryPoint = "GetClassPropertyByIterator")]
 		public static extern Int64 x86_GetClassPropertyByIterator(Int64 owlClass, Int64 rdfProperty, IntPtr minCard, IntPtr maxCard);
 
-		[DllImport(enginedll, EntryPoint = "GetClassPropertyByIterator")]
+		[DllImport(libengine, EntryPoint = "GetClassPropertyByIterator")]
 		public static extern Int64 x64_GetClassPropertyByIterator(Int64 owlClass, Int64 rdfProperty, IntPtr minCard, IntPtr maxCard);
 
 		public static Int64 GetClassPropertyByIterator(Int64 owlClass, Int64 rdfProperty, IntPtr minCard, IntPtr maxCard)
@@ -17641,7 +17649,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetClassPropertyByIteratorEx                            (https://rdf.bg/gkdoc/CS64/GetClassPropertyByIteratorEx.html)
+		///		GetClassPropertyByIteratorEx                            (https://rdf.bg/gkdoc/index.html?topic=GetClassPropertyByIteratorEx&lang=CS64)
 		///
 		///	Returns a handle to a property.
 		///	If input property is zero, the handle will point to the first property having cardinality restriction to the class.
@@ -17654,10 +17662,10 @@ namespace RDF
 		///	This call has the same behavior as GetClassPropertyByIterator, however needs to be
 		///	used in case classes and/or properties are exchanged as a successive series of integers.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetClassPropertyByIteratorEx")]
+		[DllImport(libengine, EntryPoint = "GetClassPropertyByIteratorEx")]
 		public static extern Int64 x86_GetClassPropertyByIteratorEx(Int64 model, Int64 owlClass, Int64 rdfProperty, out Int64 minCard, out Int64 maxCard);
 
-		[DllImport(enginedll, EntryPoint = "GetClassPropertyByIteratorEx")]
+		[DllImport(libengine, EntryPoint = "GetClassPropertyByIteratorEx")]
 		public static extern Int64 x64_GetClassPropertyByIteratorEx(Int64 model, Int64 owlClass, Int64 rdfProperty, out Int64 minCard, out Int64 maxCard);
 
 		public static Int64 GetClassPropertyByIteratorEx(Int64 model, Int64 owlClass, Int64 rdfProperty, out Int64 minCard, out Int64 maxCard)
@@ -17675,10 +17683,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetClassPropertyByIteratorEx")]
+		[DllImport(libengine, EntryPoint = "GetClassPropertyByIteratorEx")]
 		public static extern Int64 x86_GetClassPropertyByIteratorEx(Int64 model, Int64 owlClass, Int64 rdfProperty, IntPtr minCard, IntPtr maxCard);
 
-		[DllImport(enginedll, EntryPoint = "GetClassPropertyByIteratorEx")]
+		[DllImport(libengine, EntryPoint = "GetClassPropertyByIteratorEx")]
 		public static extern Int64 x64_GetClassPropertyByIteratorEx(Int64 model, Int64 owlClass, Int64 rdfProperty, IntPtr minCard, IntPtr maxCard);
 
 		public static Int64 GetClassPropertyByIteratorEx(Int64 model, Int64 owlClass, Int64 rdfProperty, IntPtr minCard, IntPtr maxCard)
@@ -17700,7 +17708,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetClassPropertyCardinalityRestriction                  (https://rdf.bg/gkdoc/CS64/SetClassPropertyCardinalityRestriction.html)
+		///		SetClassPropertyCardinalityRestriction                  (https://rdf.bg/gkdoc/index.html?topic=SetClassPropertyCardinalityRestriction&lang=CS64)
 		///
 		///	This function sets the minCard and maxCard of a certain property in the context of a class.
 		///	The cardinality of a property in an instance has to be between minCard and maxCard (as well 
@@ -17709,11 +17717,11 @@ namespace RDF
 		///	If undefined minCard and/or maxCard will be of value -1, this means
 		///	for minCard that it is 0 and for maxCard it means infinity.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetClassPropertyCardinalityRestriction")]
+		[DllImport(libengine, EntryPoint = "SetClassPropertyCardinalityRestriction")]
 		public static extern void SetClassPropertyCardinalityRestriction(Int64 owlClass, Int64 rdfProperty, Int64 minCard, Int64 maxCard);
 
 		/// <summary>
-		///		SetClassPropertyCardinalityRestrictionEx                (https://rdf.bg/gkdoc/CS64/SetClassPropertyCardinalityRestrictionEx.html)
+		///		SetClassPropertyCardinalityRestrictionEx                (https://rdf.bg/gkdoc/index.html?topic=SetClassPropertyCardinalityRestrictionEx&lang=CS64)
 		///
 		///	This function sets the minCard and maxCard of a certain property in the context of a class.
 		///	The cardinality of a property in an instance has to be between minCard and maxCard (as well 
@@ -17725,11 +17733,11 @@ namespace RDF
 		///	This call has the same behavior as SetClassPropertyCardinalityRestriction, however needs to be
 		///	used in case classes or properties are exchanged as a successive series of integers.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetClassPropertyCardinalityRestrictionEx")]
+		[DllImport(libengine, EntryPoint = "SetClassPropertyCardinalityRestrictionEx")]
 		public static extern void SetClassPropertyCardinalityRestrictionEx(Int64 model, Int64 owlClass, Int64 rdfProperty, Int64 minCard, Int64 maxCard);
 
 		/// <summary>
-		///		GetClassPropertyCardinalityRestriction                  (https://rdf.bg/gkdoc/CS64/GetClassPropertyCardinalityRestriction.html)
+		///		GetClassPropertyCardinalityRestriction                  (https://rdf.bg/gkdoc/index.html?topic=GetClassPropertyCardinalityRestriction&lang=CS64)
 		///
 		///	This function returns the minCard and maxCard of a certain
 		///	property in the context of a class. The cardinality of a property in 
@@ -17741,14 +17749,14 @@ namespace RDF
 		///	Note: this function does not return inherited restrictions. The example shows how to retrieve
 		///	this knowledge, as it is derived knowledge the call that used to be available is removed.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetClassPropertyCardinalityRestriction")]
+		[DllImport(libengine, EntryPoint = "GetClassPropertyCardinalityRestriction")]
 		public static extern void GetClassPropertyCardinalityRestriction(Int64 owlClass, Int64 rdfProperty, out Int64 minCard, out Int64 maxCard);
 
-		[DllImport(enginedll, EntryPoint = "GetClassPropertyCardinalityRestriction")]
+		[DllImport(libengine, EntryPoint = "GetClassPropertyCardinalityRestriction")]
 		public static extern void GetClassPropertyCardinalityRestriction(Int64 owlClass, Int64 rdfProperty, IntPtr minCard, IntPtr maxCard);
 
 		/// <summary>
-		///		GetClassPropertyCardinalityRestrictionEx                (https://rdf.bg/gkdoc/CS64/GetClassPropertyCardinalityRestrictionEx.html)
+		///		GetClassPropertyCardinalityRestrictionEx                (https://rdf.bg/gkdoc/index.html?topic=GetClassPropertyCardinalityRestrictionEx&lang=CS64)
 		///
 		///	This function returns the minCard and maxCard of a certain
 		///	property in the context of a class. The cardinality of a property in 
@@ -17763,28 +17771,28 @@ namespace RDF
 		///	Note: this function does not return inherited restrictions. The example shows how to retrieve
 		///	this knowledge, as it is derived knowledge the call that used to be available is removed.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetClassPropertyCardinalityRestrictionEx")]
+		[DllImport(libengine, EntryPoint = "GetClassPropertyCardinalityRestrictionEx")]
 		public static extern void GetClassPropertyCardinalityRestrictionEx(Int64 model, Int64 owlClass, Int64 rdfProperty, out Int64 minCard, out Int64 maxCard);
 
-		[DllImport(enginedll, EntryPoint = "GetClassPropertyCardinalityRestrictionEx")]
+		[DllImport(libengine, EntryPoint = "GetClassPropertyCardinalityRestrictionEx")]
 		public static extern void GetClassPropertyCardinalityRestrictionEx(Int64 model, Int64 owlClass, Int64 rdfProperty, IntPtr minCard, IntPtr maxCard);
 
 		/// <summary>
-		///		GetClassPropertyAggregatedCardinalityRestriction        (https://rdf.bg/gkdoc/CS64/GetClassPropertyAggregatedCardinalityRestriction.html)
+		///		GetClassPropertyAggregatedCardinalityRestriction        (https://rdf.bg/gkdoc/index.html?topic=GetClassPropertyAggregatedCardinalityRestriction&lang=CS64)
 		///
 		///	This function returns the minCard and maxCard of a certain
 		///	property in the context of a class. This function does return inherited restrictions.
 		///	If undefined minCard and/or maxCard will be of value -1, this means
 		///	for minCard that it is 0 and for maxCard it means infinity.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetClassPropertyAggregatedCardinalityRestriction")]
+		[DllImport(libengine, EntryPoint = "GetClassPropertyAggregatedCardinalityRestriction")]
 		public static extern void GetClassPropertyAggregatedCardinalityRestriction(Int64 owlClass, Int64 rdfProperty, out Int64 minCard, out Int64 maxCard);
 
-		[DllImport(enginedll, EntryPoint = "GetClassPropertyAggregatedCardinalityRestriction")]
+		[DllImport(libengine, EntryPoint = "GetClassPropertyAggregatedCardinalityRestriction")]
 		public static extern void GetClassPropertyAggregatedCardinalityRestriction(Int64 owlClass, Int64 rdfProperty, IntPtr minCard, IntPtr maxCard);
 
 		/// <summary>
-		///		GetClassPropertyAggregatedCardinalityRestrictionEx      (https://rdf.bg/gkdoc/CS64/GetClassPropertyAggregatedCardinalityRestrictionEx.html)
+		///		GetClassPropertyAggregatedCardinalityRestrictionEx      (https://rdf.bg/gkdoc/index.html?topic=GetClassPropertyAggregatedCardinalityRestrictionEx&lang=CS64)
 		///
 		///	This function returns the minCard and maxCard of a certain
 		///	property in the context of a class. This function does return inherited restrictions.
@@ -17794,14 +17802,14 @@ namespace RDF
 		///	This call has the same behavior as GetClassPropertyAggregatedCardinalityRestriction, however needs to be
 		///	used in case classes or properties are exchanged as a successive series of integers.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetClassPropertyAggregatedCardinalityRestrictionEx")]
+		[DllImport(libengine, EntryPoint = "GetClassPropertyAggregatedCardinalityRestrictionEx")]
 		public static extern void GetClassPropertyAggregatedCardinalityRestrictionEx(Int64 model, Int64 owlClass, Int64 rdfProperty, out Int64 minCard, out Int64 maxCard);
 
-		[DllImport(enginedll, EntryPoint = "GetClassPropertyAggregatedCardinalityRestrictionEx")]
+		[DllImport(libengine, EntryPoint = "GetClassPropertyAggregatedCardinalityRestrictionEx")]
 		public static extern void GetClassPropertyAggregatedCardinalityRestrictionEx(Int64 model, Int64 owlClass, Int64 rdfProperty, IntPtr minCard, IntPtr maxCard);
 
 		/// <summary>
-		///		GetGeometryClass                                        (https://rdf.bg/gkdoc/CS64/GetGeometryClass.html)
+		///		GetGeometryClass                                        (https://rdf.bg/gkdoc/index.html?topic=GetGeometryClass&lang=CS64)
 		///
 		///	Returns non-zero if the owlClass is a geometry type. This call will return the input class
 		///	for all classes initially available. It will return as well non-for all classes created by the
@@ -17809,10 +17817,10 @@ namespace RDF
 		///	original classes available. in this case it returns the original available class
 		///	it inherits the behavior from.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetGeometryClass")]
+		[DllImport(libengine, EntryPoint = "GetGeometryClass")]
 		public static extern Int64 x86_GetGeometryClass(Int64 owlClass);
 
-		[DllImport(enginedll, EntryPoint = "GetGeometryClass")]
+		[DllImport(libengine, EntryPoint = "GetGeometryClass")]
 		public static extern Int64 x64_GetGeometryClass(Int64 owlClass);
 
 		public static Int64 GetGeometryClass(Int64 owlClass)
@@ -17829,7 +17837,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetGeometryClassEx                                      (https://rdf.bg/gkdoc/CS64/GetGeometryClassEx.html)
+		///		GetGeometryClassEx                                      (https://rdf.bg/gkdoc/index.html?topic=GetGeometryClassEx&lang=CS64)
 		///
 		///	Returns non-zero if the owlClass is a geometry type. This call will return the input class
 		///	for all classes initially available. It will return as well non-for all classes created by the
@@ -17840,10 +17848,10 @@ namespace RDF
 		///	This call has the same behavior as GetGeometryClass, however needs to be
 		///	used in case classes are exchanged as a successive series of integers.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetGeometryClassEx")]
+		[DllImport(libengine, EntryPoint = "GetGeometryClassEx")]
 		public static extern Int64 x86_GetGeometryClassEx(Int64 model, Int64 owlClass);
 
-		[DllImport(enginedll, EntryPoint = "GetGeometryClassEx")]
+		[DllImport(libengine, EntryPoint = "GetGeometryClassEx")]
 		public static extern Int64 x64_GetGeometryClassEx(Int64 model, Int64 owlClass);
 
 		public static Int64 GetGeometryClassEx(Int64 model, Int64 owlClass)
@@ -17860,16 +17868,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		IsClass                                                 (https://rdf.bg/gkdoc/CS64/IsClass.html)
+		///		IsClass                                                 (https://rdf.bg/gkdoc/index.html?topic=IsClass&lang=CS64)
 		///
 		///	Returns OwlClass if the argument rdfsResource is an actual active class in an active model. It returns 0 in all other cases,
 		///	i.e. this could mean the model is already closed, the class is inactive or removed or the session is closed.
 		///	It could also mean it represents a handle to another resource, for example a property, instance or model.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "IsClass")]
+		[DllImport(libengine, EntryPoint = "IsClass")]
 		public static extern Int64 x86_IsClass(Int64 rdfsResource);
 
-		[DllImport(enginedll, EntryPoint = "IsClass")]
+		[DllImport(libengine, EntryPoint = "IsClass")]
 		public static extern Int64 x64_IsClass(Int64 rdfsResource);
 
 		public static Int64 IsClass(Int64 rdfsResource)
@@ -17890,7 +17898,7 @@ namespace RDF
 		//
 
 		/// <summary>
-		///		CreateProperty                                          (https://rdf.bg/gkdoc/CS64/CreateProperty.html)
+		///		CreateProperty                                          (https://rdf.bg/gkdoc/index.html?topic=CreateProperty&lang=CS64)
 		///
 		///	Returns a handle to an on the fly created property, however when
 		///	a property with this name already exists the handle of existing property will be returned.
@@ -17902,10 +17910,10 @@ namespace RDF
 		///	Giving the property a name is optional, if a name is not given it will receive an automatically generated name,
 		///	it's automatically generated name can change between sessions.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "CreateProperty")]
+		[DllImport(libengine, EntryPoint = "CreateProperty")]
 		public static extern Int64 x86_CreateProperty(Int64 model, Int64 rdfPropertyType, string name);
 
-		[DllImport(enginedll, EntryPoint = "CreateProperty")]
+		[DllImport(libengine, EntryPoint = "CreateProperty")]
 		public static extern Int64 x64_CreateProperty(Int64 model, Int64 rdfPropertyType, string name);
 
 		public static Int64 CreateProperty(Int64 model, Int64 rdfPropertyType, string name)
@@ -17921,10 +17929,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "CreateProperty")]
+		[DllImport(libengine, EntryPoint = "CreateProperty")]
 		public static extern Int64 x86_CreateProperty(Int64 model, Int64 rdfPropertyType, byte[] name);
 
-		[DllImport(enginedll, EntryPoint = "CreateProperty")]
+		[DllImport(libengine, EntryPoint = "CreateProperty")]
 		public static extern Int64 x64_CreateProperty(Int64 model, Int64 rdfPropertyType, byte[] name);
 
 		public static Int64 CreateProperty(Int64 model, Int64 rdfPropertyType, byte[] name)
@@ -17941,7 +17949,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		CreatePropertyW                                         (https://rdf.bg/gkdoc/CS64/CreatePropertyW.html)
+		///		CreatePropertyW                                         (https://rdf.bg/gkdoc/index.html?topic=CreatePropertyW&lang=CS64)
 		///
 		///	Returns a handle to an on the fly created property, however when
 		///	a property with this name already exists the handle of existing property will be returned.
@@ -17953,10 +17961,10 @@ namespace RDF
 		///	Giving the property a name is optional, if a name is not given it will receive an automatically generated name,
 		///	it's automatically generated name can change between sessions.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "CreatePropertyW")]
+		[DllImport(libengine, EntryPoint = "CreatePropertyW")]
 		public static extern Int64 x86_CreatePropertyW(Int64 model, Int64 rdfPropertyType, string name);
 
-		[DllImport(enginedll, EntryPoint = "CreatePropertyW")]
+		[DllImport(libengine, EntryPoint = "CreatePropertyW")]
 		public static extern Int64 x64_CreatePropertyW(Int64 model, Int64 rdfPropertyType, string name);
 
 		public static Int64 CreatePropertyW(Int64 model, Int64 rdfPropertyType, string name)
@@ -17972,10 +17980,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "CreatePropertyW")]
+		[DllImport(libengine, EntryPoint = "CreatePropertyW")]
 		public static extern Int64 x86_CreatePropertyW(Int64 model, Int64 rdfPropertyType, byte[] name);
 
-		[DllImport(enginedll, EntryPoint = "CreatePropertyW")]
+		[DllImport(libengine, EntryPoint = "CreatePropertyW")]
 		public static extern Int64 x64_CreatePropertyW(Int64 model, Int64 rdfPropertyType, byte[] name);
 
 		public static Int64 CreatePropertyW(Int64 model, Int64 rdfPropertyType, byte[] name)
@@ -17992,15 +18000,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetPropertyByName                                       (https://rdf.bg/gkdoc/CS64/GetPropertyByName.html)
+		///		GetPropertyByName                                       (https://rdf.bg/gkdoc/index.html?topic=GetPropertyByName&lang=CS64)
 		///
 		///	Returns a handle to the objectTypeProperty or dataTypeProperty as stored inside.
 		///	When there is no property with such a name the return value is 0 (note that GetModellingStyle(..) can change this behavior).
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetPropertyByName")]
+		[DllImport(libengine, EntryPoint = "GetPropertyByName")]
 		public static extern Int64 x86_GetPropertyByName(Int64 model, string name);
 
-		[DllImport(enginedll, EntryPoint = "GetPropertyByName")]
+		[DllImport(libengine, EntryPoint = "GetPropertyByName")]
 		public static extern Int64 x64_GetPropertyByName(Int64 model, string name);
 
 		public static Int64 GetPropertyByName(Int64 model, string name)
@@ -18016,10 +18024,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetPropertyByName")]
+		[DllImport(libengine, EntryPoint = "GetPropertyByName")]
 		public static extern Int64 x86_GetPropertyByName(Int64 model, byte[] name);
 
-		[DllImport(enginedll, EntryPoint = "GetPropertyByName")]
+		[DllImport(libengine, EntryPoint = "GetPropertyByName")]
 		public static extern Int64 x64_GetPropertyByName(Int64 model, byte[] name);
 
 		public static Int64 GetPropertyByName(Int64 model, byte[] name)
@@ -18036,15 +18044,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetPropertyByNameW                                      (https://rdf.bg/gkdoc/CS64/GetPropertyByNameW.html)
+		///		GetPropertyByNameW                                      (https://rdf.bg/gkdoc/index.html?topic=GetPropertyByNameW&lang=CS64)
 		///
 		///	Returns a handle to the objectTypeProperty or dataTypeProperty as stored inside.
 		///	When there is no property with such a name the return value is 0 (note that GetModellingStyle(..) can change this behavior).
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetPropertyByNameW")]
+		[DllImport(libengine, EntryPoint = "GetPropertyByNameW")]
 		public static extern Int64 x86_GetPropertyByNameW(Int64 model, string name);
 
-		[DllImport(enginedll, EntryPoint = "GetPropertyByNameW")]
+		[DllImport(libengine, EntryPoint = "GetPropertyByNameW")]
 		public static extern Int64 x64_GetPropertyByNameW(Int64 model, string name);
 
 		public static Int64 GetPropertyByNameW(Int64 model, string name)
@@ -18060,10 +18068,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetPropertyByNameW")]
+		[DllImport(libengine, EntryPoint = "GetPropertyByNameW")]
 		public static extern Int64 x86_GetPropertyByNameW(Int64 model, byte[] name);
 
-		[DllImport(enginedll, EntryPoint = "GetPropertyByNameW")]
+		[DllImport(libengine, EntryPoint = "GetPropertyByNameW")]
 		public static extern Int64 x64_GetPropertyByNameW(Int64 model, byte[] name);
 
 		public static Int64 GetPropertyByNameW(Int64 model, byte[] name)
@@ -18080,16 +18088,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetPropertiesByIterator                                 (https://rdf.bg/gkdoc/CS64/GetPropertiesByIterator.html)
+		///		GetPropertiesByIterator                                 (https://rdf.bg/gkdoc/index.html?topic=GetPropertiesByIterator&lang=CS64)
 		///
 		///	Returns a handle to a property.
 		///	If input property is zero, the handle will point to the first relevant property.
 		///	If all properties are past (or no relevant properties are found), the function will return 0.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetPropertiesByIterator")]
+		[DllImport(libengine, EntryPoint = "GetPropertiesByIterator")]
 		public static extern Int64 x86_GetPropertiesByIterator(Int64 model, Int64 rdfProperty);
 
-		[DllImport(enginedll, EntryPoint = "GetPropertiesByIterator")]
+		[DllImport(libengine, EntryPoint = "GetPropertiesByIterator")]
 		public static extern Int64 x64_GetPropertiesByIterator(Int64 model, Int64 rdfProperty);
 
 		public static Int64 GetPropertiesByIterator(Int64 model, Int64 rdfProperty)
@@ -18106,36 +18114,36 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetPropertyRangeRestriction                             (https://rdf.bg/gkdoc/CS64/SetPropertyRangeRestriction.html)
+		///		SetPropertyRangeRestriction                             (https://rdf.bg/gkdoc/index.html?topic=SetPropertyRangeRestriction&lang=CS64)
 		///
 		///	Sets or unsets a specific owlClass as range restriction to an property. The property is expected to
 		///	be an object[property, i.e. relation.]
 		///	If property is not an object property this call has no effect.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetPropertyRangeRestriction")]
+		[DllImport(libengine, EntryPoint = "SetPropertyRangeRestriction")]
 		public static extern void SetPropertyRangeRestriction(Int64 rdfProperty, Int64 owlClass, Int64 setting);
 
 		/// <summary>
-		///		SetPropertyRangeRestrictionEx                           (https://rdf.bg/gkdoc/CS64/SetPropertyRangeRestrictionEx.html)
+		///		SetPropertyRangeRestrictionEx                           (https://rdf.bg/gkdoc/index.html?topic=SetPropertyRangeRestrictionEx&lang=CS64)
 		///
 		///	Sets or unsets a specific owlClass as range restriction to an property. The property is expected to
 		///	be an object[property, i.e. relation.]
 		///	If property is not an object property this call has no effect.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetPropertyRangeRestrictionEx")]
+		[DllImport(libengine, EntryPoint = "SetPropertyRangeRestrictionEx")]
 		public static extern void SetPropertyRangeRestrictionEx(Int64 model, Int64 rdfProperty, Int64 owlClass, Int64 setting);
 
 		/// <summary>
-		///		GetRangeRestrictionsByIterator                          (https://rdf.bg/gkdoc/CS64/GetRangeRestrictionsByIterator.html)
+		///		GetRangeRestrictionsByIterator                          (https://rdf.bg/gkdoc/index.html?topic=GetRangeRestrictionsByIterator&lang=CS64)
 		///
 		///	Returns the next class the property is restricted to.
 		///	If input class is zero, the handle will point to the first relevant class.
 		///	If all classes are past (or no relevant classes are found), the function will return 0.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetRangeRestrictionsByIterator")]
+		[DllImport(libengine, EntryPoint = "GetRangeRestrictionsByIterator")]
 		public static extern Int64 x86_GetRangeRestrictionsByIterator(Int64 rdfProperty, Int64 owlClass);
 
-		[DllImport(enginedll, EntryPoint = "GetRangeRestrictionsByIterator")]
+		[DllImport(libengine, EntryPoint = "GetRangeRestrictionsByIterator")]
 		public static extern Int64 x64_GetRangeRestrictionsByIterator(Int64 rdfProperty, Int64 owlClass);
 
 		public static Int64 GetRangeRestrictionsByIterator(Int64 rdfProperty, Int64 owlClass)
@@ -18152,16 +18160,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetRangeRestrictionsByIteratorEx                        (https://rdf.bg/gkdoc/CS64/GetRangeRestrictionsByIteratorEx.html)
+		///		GetRangeRestrictionsByIteratorEx                        (https://rdf.bg/gkdoc/index.html?topic=GetRangeRestrictionsByIteratorEx&lang=CS64)
 		///
 		///	Returns the next class the property is restricted to.
 		///	If input class is zero, the handle will point to the first relevant class.
 		///	If all classes are past (or no relevant classes are found), the function will return 0.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetRangeRestrictionsByIteratorEx")]
+		[DllImport(libengine, EntryPoint = "GetRangeRestrictionsByIteratorEx")]
 		public static extern Int64 x86_GetRangeRestrictionsByIteratorEx(Int64 model, Int64 rdfProperty, Int64 owlClass);
 
-		[DllImport(enginedll, EntryPoint = "GetRangeRestrictionsByIteratorEx")]
+		[DllImport(libengine, EntryPoint = "GetRangeRestrictionsByIteratorEx")]
 		public static extern Int64 x64_GetRangeRestrictionsByIteratorEx(Int64 model, Int64 rdfProperty, Int64 owlClass);
 
 		public static Int64 GetRangeRestrictionsByIteratorEx(Int64 model, Int64 rdfProperty, Int64 owlClass)
@@ -18178,16 +18186,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetPropertyParentsByIterator                            (https://rdf.bg/gkdoc/CS64/GetPropertyParentsByIterator.html)
+		///		GetPropertyParentsByIterator                            (https://rdf.bg/gkdoc/index.html?topic=GetPropertyParentsByIterator&lang=CS64)
 		///
 		///	Returns the next parent of the property.
 		///	If input parent is zero, the handle will point to the first relevant parent.
 		///	If all parent are past (or no relevant parent are found), the function will return 0.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetPropertyParentsByIterator")]
+		[DllImport(libengine, EntryPoint = "GetPropertyParentsByIterator")]
 		public static extern Int64 x86_GetPropertyParentsByIterator(Int64 rdfProperty, Int64 parentRdfProperty);
 
-		[DllImport(enginedll, EntryPoint = "GetPropertyParentsByIterator")]
+		[DllImport(libengine, EntryPoint = "GetPropertyParentsByIterator")]
 		public static extern Int64 x64_GetPropertyParentsByIterator(Int64 rdfProperty, Int64 parentRdfProperty);
 
 		public static Int64 GetPropertyParentsByIterator(Int64 rdfProperty, Int64 parentRdfProperty)
@@ -18204,7 +18212,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetNameOfProperty                                       (https://rdf.bg/gkdoc/CS64/SetNameOfProperty.html)
+		///		SetNameOfProperty                                       (https://rdf.bg/gkdoc/index.html?topic=SetNameOfProperty&lang=CS64)
 		///
 		///	Sets or updates the name of the property, it returns 0 on success.
 		///
@@ -18218,10 +18226,10 @@ namespace RDF
 		///		6	name is already used by an instance
 		///		7	undefined error
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetNameOfProperty")]
+		[DllImport(libengine, EntryPoint = "SetNameOfProperty")]
 		public static extern Int64 x86_SetNameOfProperty(Int64 rdfProperty, string name);
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfProperty")]
+		[DllImport(libengine, EntryPoint = "SetNameOfProperty")]
 		public static extern Int64 x64_SetNameOfProperty(Int64 rdfProperty, string name);
 
 		public static Int64 SetNameOfProperty(Int64 rdfProperty, string name)
@@ -18237,10 +18245,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfProperty")]
+		[DllImport(libengine, EntryPoint = "SetNameOfProperty")]
 		public static extern Int64 x86_SetNameOfProperty(Int64 rdfProperty, byte[] name);
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfProperty")]
+		[DllImport(libengine, EntryPoint = "SetNameOfProperty")]
 		public static extern Int64 x64_SetNameOfProperty(Int64 rdfProperty, byte[] name);
 
 		public static Int64 SetNameOfProperty(Int64 rdfProperty, byte[] name)
@@ -18257,7 +18265,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetNameOfPropertyW                                      (https://rdf.bg/gkdoc/CS64/SetNameOfPropertyW.html)
+		///		SetNameOfPropertyW                                      (https://rdf.bg/gkdoc/index.html?topic=SetNameOfPropertyW&lang=CS64)
 		///
 		///	Sets or updates the name of the property, it returns 0 on success.
 		///
@@ -18271,10 +18279,10 @@ namespace RDF
 		///		6	name is already used by an instance
 		///		7	undefined error
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetNameOfPropertyW")]
+		[DllImport(libengine, EntryPoint = "SetNameOfPropertyW")]
 		public static extern Int64 x86_SetNameOfPropertyW(Int64 rdfProperty, string name);
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfPropertyW")]
+		[DllImport(libengine, EntryPoint = "SetNameOfPropertyW")]
 		public static extern Int64 x64_SetNameOfPropertyW(Int64 rdfProperty, string name);
 
 		public static Int64 SetNameOfPropertyW(Int64 rdfProperty, string name)
@@ -18290,10 +18298,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfPropertyW")]
+		[DllImport(libengine, EntryPoint = "SetNameOfPropertyW")]
 		public static extern Int64 x86_SetNameOfPropertyW(Int64 rdfProperty, byte[] name);
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfPropertyW")]
+		[DllImport(libengine, EntryPoint = "SetNameOfPropertyW")]
 		public static extern Int64 x64_SetNameOfPropertyW(Int64 rdfProperty, byte[] name);
 
 		public static Int64 SetNameOfPropertyW(Int64 rdfProperty, byte[] name)
@@ -18310,7 +18318,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetNameOfPropertyEx                                     (https://rdf.bg/gkdoc/CS64/SetNameOfPropertyEx.html)
+		///		SetNameOfPropertyEx                                     (https://rdf.bg/gkdoc/index.html?topic=SetNameOfPropertyEx&lang=CS64)
 		///
 		///	Sets or updates the name of the property, it returns 0 on success.
 		///
@@ -18327,10 +18335,10 @@ namespace RDF
 		///	This call has the same behavior as SetNameOfProperty, however needs to be
 		///	used in case properties are exchanged as a successive series of integers.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetNameOfPropertyEx")]
+		[DllImport(libengine, EntryPoint = "SetNameOfPropertyEx")]
 		public static extern Int64 x86_SetNameOfPropertyEx(Int64 model, Int64 rdfProperty, string name);
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfPropertyEx")]
+		[DllImport(libengine, EntryPoint = "SetNameOfPropertyEx")]
 		public static extern Int64 x64_SetNameOfPropertyEx(Int64 model, Int64 rdfProperty, string name);
 
 		public static Int64 SetNameOfPropertyEx(Int64 model, Int64 rdfProperty, string name)
@@ -18346,10 +18354,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfPropertyEx")]
+		[DllImport(libengine, EntryPoint = "SetNameOfPropertyEx")]
 		public static extern Int64 x86_SetNameOfPropertyEx(Int64 model, Int64 rdfProperty, byte[] name);
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfPropertyEx")]
+		[DllImport(libengine, EntryPoint = "SetNameOfPropertyEx")]
 		public static extern Int64 x64_SetNameOfPropertyEx(Int64 model, Int64 rdfProperty, byte[] name);
 
 		public static Int64 SetNameOfPropertyEx(Int64 model, Int64 rdfProperty, byte[] name)
@@ -18366,7 +18374,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetNameOfPropertyWEx                                    (https://rdf.bg/gkdoc/CS64/SetNameOfPropertyWEx.html)
+		///		SetNameOfPropertyWEx                                    (https://rdf.bg/gkdoc/index.html?topic=SetNameOfPropertyWEx&lang=CS64)
 		///
 		///	Sets or updates the name of the property, it returns 0 on success.
 		///
@@ -18383,10 +18391,10 @@ namespace RDF
 		///	This call has the same behavior as SetNameOfPropertyW, however needs to be
 		///	used in case properties are exchanged as a successive series of integers.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetNameOfPropertyWEx")]
+		[DllImport(libengine, EntryPoint = "SetNameOfPropertyWEx")]
 		public static extern Int64 x86_SetNameOfPropertyWEx(Int64 model, Int64 rdfProperty, string name);
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfPropertyWEx")]
+		[DllImport(libengine, EntryPoint = "SetNameOfPropertyWEx")]
 		public static extern Int64 x64_SetNameOfPropertyWEx(Int64 model, Int64 rdfProperty, string name);
 
 		public static Int64 SetNameOfPropertyWEx(Int64 model, Int64 rdfProperty, string name)
@@ -18402,10 +18410,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfPropertyWEx")]
+		[DllImport(libengine, EntryPoint = "SetNameOfPropertyWEx")]
 		public static extern Int64 x86_SetNameOfPropertyWEx(Int64 model, Int64 rdfProperty, byte[] name);
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfPropertyWEx")]
+		[DllImport(libengine, EntryPoint = "SetNameOfPropertyWEx")]
 		public static extern Int64 x64_SetNameOfPropertyWEx(Int64 model, Int64 rdfProperty, byte[] name);
 
 		public static Int64 SetNameOfPropertyWEx(Int64 model, Int64 rdfProperty, byte[] name)
@@ -18422,14 +18430,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetNameOfProperty                                       (https://rdf.bg/gkdoc/CS64/GetNameOfProperty.html)
+		///		GetNameOfProperty                                       (https://rdf.bg/gkdoc/index.html?topic=GetNameOfProperty&lang=CS64)
 		///
 		///	Returns the name of the property, if the property does not exist it returns nullptr.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetNameOfProperty")]
+		[DllImport(libengine, EntryPoint = "GetNameOfProperty")]
 		public static extern IntPtr x86_GetNameOfProperty(Int64 rdfProperty, out IntPtr name);
 
-		[DllImport(enginedll, EntryPoint = "GetNameOfProperty")]
+		[DllImport(libengine, EntryPoint = "GetNameOfProperty")]
 		public static extern IntPtr x64_GetNameOfProperty(Int64 rdfProperty, out IntPtr name);
 
 		public static IntPtr GetNameOfProperty(Int64 rdfProperty, out IntPtr name)
@@ -18454,14 +18462,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetNameOfPropertyW                                      (https://rdf.bg/gkdoc/CS64/GetNameOfPropertyW.html)
+		///		GetNameOfPropertyW                                      (https://rdf.bg/gkdoc/index.html?topic=GetNameOfPropertyW&lang=CS64)
 		///
 		///	Returns the name of the property, if the property does not exist it returns nullptr.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetNameOfPropertyW")]
+		[DllImport(libengine, EntryPoint = "GetNameOfPropertyW")]
 		public static extern IntPtr x86_GetNameOfPropertyW(Int64 rdfProperty, out IntPtr name);
 
-		[DllImport(enginedll, EntryPoint = "GetNameOfPropertyW")]
+		[DllImport(libengine, EntryPoint = "GetNameOfPropertyW")]
 		public static extern IntPtr x64_GetNameOfPropertyW(Int64 rdfProperty, out IntPtr name);
 
 		public static IntPtr GetNameOfPropertyW(Int64 rdfProperty, out IntPtr name)
@@ -18486,14 +18494,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetNameOfPropertyEx                                     (https://rdf.bg/gkdoc/CS64/GetNameOfPropertyEx.html)
+		///		GetNameOfPropertyEx                                     (https://rdf.bg/gkdoc/index.html?topic=GetNameOfPropertyEx&lang=CS64)
 		///
 		///	Returns the name of the property, if the property does not exist it returns nullptr.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetNameOfPropertyEx")]
+		[DllImport(libengine, EntryPoint = "GetNameOfPropertyEx")]
 		public static extern IntPtr x86_GetNameOfPropertyEx(Int64 model, Int64 rdfProperty, out IntPtr name);
 
-		[DllImport(enginedll, EntryPoint = "GetNameOfPropertyEx")]
+		[DllImport(libengine, EntryPoint = "GetNameOfPropertyEx")]
 		public static extern IntPtr x64_GetNameOfPropertyEx(Int64 model, Int64 rdfProperty, out IntPtr name);
 
 		public static IntPtr GetNameOfPropertyEx(Int64 model, Int64 rdfProperty, out IntPtr name)
@@ -18518,14 +18526,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetNameOfPropertyWEx                                    (https://rdf.bg/gkdoc/CS64/GetNameOfPropertyWEx.html)
+		///		GetNameOfPropertyWEx                                    (https://rdf.bg/gkdoc/index.html?topic=GetNameOfPropertyWEx&lang=CS64)
 		///
 		///	Returns the name of the property, if the property does not exist it returns nullptr.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetNameOfPropertyWEx")]
+		[DllImport(libengine, EntryPoint = "GetNameOfPropertyWEx")]
 		public static extern IntPtr x86_GetNameOfPropertyWEx(Int64 model, Int64 rdfProperty, out IntPtr name);
 
-		[DllImport(enginedll, EntryPoint = "GetNameOfPropertyWEx")]
+		[DllImport(libengine, EntryPoint = "GetNameOfPropertyWEx")]
 		public static extern IntPtr x64_GetNameOfPropertyWEx(Int64 model, Int64 rdfProperty, out IntPtr name);
 
 		public static IntPtr GetNameOfPropertyWEx(Int64 model, Int64 rdfProperty, out IntPtr name)
@@ -18550,7 +18558,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetPropertyType                                         (https://rdf.bg/gkdoc/CS64/SetPropertyType.html)
+		///		SetPropertyType                                         (https://rdf.bg/gkdoc/index.html?topic=SetPropertyType&lang=CS64)
 		///
 		///	This function sets the type of the property. This is only allowed
 		///	if the type of the property was not set before.
@@ -18565,10 +18573,10 @@ namespace RDF
 		///	the type, normally this corresponds with the propertyType requested
 		///	to be set unless the property already has a different propertyType set before.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetPropertyType")]
+		[DllImport(libengine, EntryPoint = "SetPropertyType")]
 		public static extern Int64 x86_SetPropertyType(Int64 rdfProperty, Int64 propertyType);
 
-		[DllImport(enginedll, EntryPoint = "SetPropertyType")]
+		[DllImport(libengine, EntryPoint = "SetPropertyType")]
 		public static extern Int64 x64_SetPropertyType(Int64 rdfProperty, Int64 propertyType);
 
 		public static Int64 SetPropertyType(Int64 rdfProperty, Int64 propertyType)
@@ -18585,13 +18593,13 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetPropertyTypeEx                                       (https://rdf.bg/gkdoc/CS64/SetPropertyTypeEx.html)
+		///		SetPropertyTypeEx                                       (https://rdf.bg/gkdoc/index.html?topic=SetPropertyTypeEx&lang=CS64)
 		///
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetPropertyTypeEx")]
+		[DllImport(libengine, EntryPoint = "SetPropertyTypeEx")]
 		public static extern Int64 x86_SetPropertyTypeEx(Int64 model, Int64 rdfProperty, Int64 propertyType);
 
-		[DllImport(enginedll, EntryPoint = "SetPropertyTypeEx")]
+		[DllImport(libengine, EntryPoint = "SetPropertyTypeEx")]
 		public static extern Int64 x64_SetPropertyTypeEx(Int64 model, Int64 rdfProperty, Int64 propertyType);
 
 		public static Int64 SetPropertyTypeEx(Int64 model, Int64 rdfProperty, Int64 propertyType)
@@ -18608,7 +18616,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetPropertyType                                         (https://rdf.bg/gkdoc/CS64/GetPropertyType.html)
+		///		GetPropertyType                                         (https://rdf.bg/gkdoc/index.html?topic=GetPropertyType&lang=CS64)
 		///
 		///	This function returns the type of the property.
 		///	The following return values are possible:
@@ -18619,10 +18627,10 @@ namespace RDF
 		///		DATATYPEPROPERTY_TYPE_INTEGER	The property is an Datatype Property of type Integer
 		///		DATATYPEPROPERTY_TYPE_DOUBLE	The property is an Datatype Property of type Double
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetPropertyType")]
+		[DllImport(libengine, EntryPoint = "GetPropertyType")]
 		public static extern Int64 x86_GetPropertyType(Int64 rdfProperty);
 
-		[DllImport(enginedll, EntryPoint = "GetPropertyType")]
+		[DllImport(libengine, EntryPoint = "GetPropertyType")]
 		public static extern Int64 x64_GetPropertyType(Int64 rdfProperty);
 
 		public static Int64 GetPropertyType(Int64 rdfProperty)
@@ -18639,15 +18647,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetPropertyTypeEx                                       (https://rdf.bg/gkdoc/CS64/GetPropertyTypeEx.html)
+		///		GetPropertyTypeEx                                       (https://rdf.bg/gkdoc/index.html?topic=GetPropertyTypeEx&lang=CS64)
 		///
 		///	This call has the same behavior as GetPropertyType, however needs to be
 		///	used in case properties are exchanged as a successive series of integers.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetPropertyTypeEx")]
+		[DllImport(libengine, EntryPoint = "GetPropertyTypeEx")]
 		public static extern Int64 x86_GetPropertyTypeEx(Int64 model, Int64 rdfProperty);
 
-		[DllImport(enginedll, EntryPoint = "GetPropertyTypeEx")]
+		[DllImport(libengine, EntryPoint = "GetPropertyTypeEx")]
 		public static extern Int64 x64_GetPropertyTypeEx(Int64 model, Int64 rdfProperty);
 
 		public static Int64 GetPropertyTypeEx(Int64 model, Int64 rdfProperty)
@@ -18664,7 +18672,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		RemoveProperty                                          (https://rdf.bg/gkdoc/CS64/RemoveProperty.html)
+		///		RemoveProperty                                          (https://rdf.bg/gkdoc/index.html?topic=RemoveProperty&lang=CS64)
 		///
 		///	Removes property from model.
 		///
@@ -18675,10 +18683,10 @@ namespace RDF
 		///		3	an instance has a non-zero cardinality for the property to be deleted
 		///		4	undefined error
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "RemoveProperty")]
+		[DllImport(libengine, EntryPoint = "RemoveProperty")]
 		public static extern Int64 x86_RemoveProperty(Int64 rdfProperty);
 
-		[DllImport(enginedll, EntryPoint = "RemoveProperty")]
+		[DllImport(libengine, EntryPoint = "RemoveProperty")]
 		public static extern Int64 x64_RemoveProperty(Int64 rdfProperty);
 
 		public static Int64 RemoveProperty(Int64 rdfProperty)
@@ -18695,7 +18703,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		RemovePropertyEx                                        (https://rdf.bg/gkdoc/CS64/RemovePropertyEx.html)
+		///		RemovePropertyEx                                        (https://rdf.bg/gkdoc/index.html?topic=RemovePropertyEx&lang=CS64)
 		///
 		///	Removes property from model.
 		///	This call has the same behavior as RemoveProperty, however needs to be
@@ -18708,10 +18716,10 @@ namespace RDF
 		///		3	an instance has a non-zero cardinality for the property to be deleted
 		///		4	undefined error
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "RemovePropertyEx")]
+		[DllImport(libengine, EntryPoint = "RemovePropertyEx")]
 		public static extern Int64 x86_RemovePropertyEx(Int64 model, Int64 rdfProperty);
 
-		[DllImport(enginedll, EntryPoint = "RemovePropertyEx")]
+		[DllImport(libengine, EntryPoint = "RemovePropertyEx")]
 		public static extern Int64 x64_RemovePropertyEx(Int64 model, Int64 rdfProperty);
 
 		public static Int64 RemovePropertyEx(Int64 model, Int64 rdfProperty)
@@ -18728,16 +18736,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		IsProperty                                              (https://rdf.bg/gkdoc/CS64/IsProperty.html)
+		///		IsProperty                                              (https://rdf.bg/gkdoc/index.html?topic=IsProperty&lang=CS64)
 		///
 		///	Returns property if the argument rdfsResource is an actual active property in an active model. It returns 0 in all other cases,
 		///	i.e. this could mean the model is already closed, the property is inactive or removed or the session is closed.
 		///	It could also mean it represents a handle to another resource, for example a class, instance or model.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "IsProperty")]
+		[DllImport(libengine, EntryPoint = "IsProperty")]
 		public static extern Int64 x86_IsProperty(Int64 rdfsResource);
 
-		[DllImport(enginedll, EntryPoint = "IsProperty")]
+		[DllImport(libengine, EntryPoint = "IsProperty")]
 		public static extern Int64 x64_IsProperty(Int64 rdfsResource);
 
 		public static Int64 IsProperty(Int64 rdfsResource)
@@ -18758,15 +18766,15 @@ namespace RDF
 		//
 
 		/// <summary>
-		///		CreateInstance                                          (https://rdf.bg/gkdoc/CS64/CreateInstance.html)
+		///		CreateInstance                                          (https://rdf.bg/gkdoc/index.html?topic=CreateInstance&lang=CS64)
 		///
 		///	Returns a handle to an on the fly created instance.
 		///	If the owlClass input is zero or not a class handle 0 will be returned,
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "CreateInstance")]
+		[DllImport(libengine, EntryPoint = "CreateInstance")]
 		public static extern Int64 x86_CreateInstance(Int64 owlClass, string name);
 
-		[DllImport(enginedll, EntryPoint = "CreateInstance")]
+		[DllImport(libengine, EntryPoint = "CreateInstance")]
 		public static extern Int64 x64_CreateInstance(Int64 owlClass, string name);
 
 		public static Int64 CreateInstance(Int64 owlClass, string name)
@@ -18782,10 +18790,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "CreateInstance")]
+		[DllImport(libengine, EntryPoint = "CreateInstance")]
 		public static extern Int64 x86_CreateInstance(Int64 owlClass, byte[] name);
 
-		[DllImport(enginedll, EntryPoint = "CreateInstance")]
+		[DllImport(libengine, EntryPoint = "CreateInstance")]
 		public static extern Int64 x64_CreateInstance(Int64 owlClass, byte[] name);
 
 		public static Int64 CreateInstance(Int64 owlClass, byte[] name)
@@ -18808,15 +18816,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		CreateInstanceW                                         (https://rdf.bg/gkdoc/CS64/CreateInstanceW.html)
+		///		CreateInstanceW                                         (https://rdf.bg/gkdoc/index.html?topic=CreateInstanceW&lang=CS64)
 		///
 		///	Returns a handle to an on the fly created instance.
 		///	If the owlClass input is zero or not a class handle 0 will be returned,
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "CreateInstanceW")]
+		[DllImport(libengine, EntryPoint = "CreateInstanceW")]
 		public static extern Int64 x86_CreateInstanceW(Int64 owlClass, string name);
 
-		[DllImport(enginedll, EntryPoint = "CreateInstanceW")]
+		[DllImport(libengine, EntryPoint = "CreateInstanceW")]
 		public static extern Int64 x64_CreateInstanceW(Int64 owlClass, string name);
 
 		public static Int64 CreateInstanceW(Int64 owlClass, string name)
@@ -18832,10 +18840,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "CreateInstanceW")]
+		[DllImport(libengine, EntryPoint = "CreateInstanceW")]
 		public static extern Int64 x86_CreateInstanceW(Int64 owlClass, byte[] name);
 
-		[DllImport(enginedll, EntryPoint = "CreateInstanceW")]
+		[DllImport(libengine, EntryPoint = "CreateInstanceW")]
 		public static extern Int64 x64_CreateInstanceW(Int64 owlClass, byte[] name);
 
 		public static Int64 CreateInstanceW(Int64 owlClass, byte[] name)
@@ -18858,15 +18866,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		CreateInstanceEx                                        (https://rdf.bg/gkdoc/CS64/CreateInstanceEx.html)
+		///		CreateInstanceEx                                        (https://rdf.bg/gkdoc/index.html?topic=CreateInstanceEx&lang=CS64)
 		///
 		///	Returns a handle to an on the fly created instance.
 		///	If the owlClass input is zero or not a class handle 0 will be returned,
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "CreateInstanceEx")]
+		[DllImport(libengine, EntryPoint = "CreateInstanceEx")]
 		public static extern Int64 x86_CreateInstanceEx(Int64 model, Int64 owlClass, string name);
 
-		[DllImport(enginedll, EntryPoint = "CreateInstanceEx")]
+		[DllImport(libengine, EntryPoint = "CreateInstanceEx")]
 		public static extern Int64 x64_CreateInstanceEx(Int64 model, Int64 owlClass, string name);
 
 		public static Int64 CreateInstanceEx(Int64 model, Int64 owlClass, string name)
@@ -18882,10 +18890,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "CreateInstanceEx")]
+		[DllImport(libengine, EntryPoint = "CreateInstanceEx")]
 		public static extern Int64 x86_CreateInstanceEx(Int64 model, Int64 owlClass, byte[] name);
 
-		[DllImport(enginedll, EntryPoint = "CreateInstanceEx")]
+		[DllImport(libengine, EntryPoint = "CreateInstanceEx")]
 		public static extern Int64 x64_CreateInstanceEx(Int64 model, Int64 owlClass, byte[] name);
 
 		public static Int64 CreateInstanceEx(Int64 model, Int64 owlClass, byte[] name)
@@ -18908,15 +18916,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		CreateInstanceWEx                                       (https://rdf.bg/gkdoc/CS64/CreateInstanceWEx.html)
+		///		CreateInstanceWEx                                       (https://rdf.bg/gkdoc/index.html?topic=CreateInstanceWEx&lang=CS64)
 		///
 		///	Returns a handle to an on the fly created instance.
 		///	If the owlClass input is zero or not a class handle 0 will be returned,
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "CreateInstanceWEx")]
+		[DllImport(libengine, EntryPoint = "CreateInstanceWEx")]
 		public static extern Int64 x86_CreateInstanceWEx(Int64 model, Int64 owlClass, string name);
 
-		[DllImport(enginedll, EntryPoint = "CreateInstanceWEx")]
+		[DllImport(libengine, EntryPoint = "CreateInstanceWEx")]
 		public static extern Int64 x64_CreateInstanceWEx(Int64 model, Int64 owlClass, string name);
 
 		public static Int64 CreateInstanceWEx(Int64 model, Int64 owlClass, string name)
@@ -18932,10 +18940,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "CreateInstanceWEx")]
+		[DllImport(libengine, EntryPoint = "CreateInstanceWEx")]
 		public static extern Int64 x86_CreateInstanceWEx(Int64 model, Int64 owlClass, byte[] name);
 
-		[DllImport(enginedll, EntryPoint = "CreateInstanceWEx")]
+		[DllImport(libengine, EntryPoint = "CreateInstanceWEx")]
 		public static extern Int64 x64_CreateInstanceWEx(Int64 model, Int64 owlClass, byte[] name);
 
 		public static Int64 CreateInstanceWEx(Int64 model, Int64 owlClass, byte[] name)
@@ -18958,16 +18966,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetInstancesByIterator                                  (https://rdf.bg/gkdoc/CS64/GetInstancesByIterator.html)
+		///		GetInstancesByIterator                                  (https://rdf.bg/gkdoc/index.html?topic=GetInstancesByIterator&lang=CS64)
 		///
 		///	Returns a handle to an instance.
 		///	If input instance is zero, the handle will point to the first relevant instance.
 		///	If all instances are past (or no relevant instances are found), the function will return 0.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetInstancesByIterator")]
+		[DllImport(libengine, EntryPoint = "GetInstancesByIterator")]
 		public static extern Int64 x86_GetInstancesByIterator(Int64 model, Int64 owlInstance);
 
-		[DllImport(enginedll, EntryPoint = "GetInstancesByIterator")]
+		[DllImport(libengine, EntryPoint = "GetInstancesByIterator")]
 		public static extern Int64 x64_GetInstancesByIterator(Int64 model, Int64 owlInstance);
 
 		public static Int64 GetInstancesByIterator(Int64 model, Int64 owlInstance)
@@ -18984,15 +18992,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetInstanceClass                                        (https://rdf.bg/gkdoc/CS64/GetInstanceClass.html)
+		///		GetInstanceClass                                        (https://rdf.bg/gkdoc/index.html?topic=GetInstanceClass&lang=CS64)
 		///
 		///	Returns the handle to the class of which the instance is instantiated. In case the instance 
 		///	is instantiated on more than one class it will return 0.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetInstanceClass")]
+		[DllImport(libengine, EntryPoint = "GetInstanceClass")]
 		public static extern Int64 x86_GetInstanceClass(Int64 owlInstance);
 
-		[DllImport(enginedll, EntryPoint = "GetInstanceClass")]
+		[DllImport(libengine, EntryPoint = "GetInstanceClass")]
 		public static extern Int64 x64_GetInstanceClass(Int64 owlInstance);
 
 		public static Int64 GetInstanceClass(Int64 owlInstance)
@@ -19009,15 +19017,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetInstanceClassEx                                      (https://rdf.bg/gkdoc/CS64/GetInstanceClassEx.html)
+		///		GetInstanceClassEx                                      (https://rdf.bg/gkdoc/index.html?topic=GetInstanceClassEx&lang=CS64)
 		///
 		///	Returns the handle to the class of which the instance is instantiated. In case the instance 
 		///	is instantiated on more than one class it will return 0.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetInstanceClassEx")]
+		[DllImport(libengine, EntryPoint = "GetInstanceClassEx")]
 		public static extern Int64 x86_GetInstanceClassEx(Int64 model, Int64 owlInstance);
 
-		[DllImport(enginedll, EntryPoint = "GetInstanceClassEx")]
+		[DllImport(libengine, EntryPoint = "GetInstanceClassEx")]
 		public static extern Int64 x64_GetInstanceClassEx(Int64 model, Int64 owlInstance);
 
 		public static Int64 GetInstanceClassEx(Int64 model, Int64 owlInstance)
@@ -19034,14 +19042,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetInstanceClassByIterator                              (https://rdf.bg/gkdoc/CS64/GetInstanceClassByIterator.html)
+		///		GetInstanceClassByIterator                              (https://rdf.bg/gkdoc/index.html?topic=GetInstanceClassByIterator&lang=CS64)
 		///
 		///	Iterates over the classes the instance is instantiated from.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetInstanceClassByIterator")]
+		[DllImport(libengine, EntryPoint = "GetInstanceClassByIterator")]
 		public static extern Int64 x86_GetInstanceClassByIterator(Int64 owlInstance, Int64 owlClass);
 
-		[DllImport(enginedll, EntryPoint = "GetInstanceClassByIterator")]
+		[DllImport(libengine, EntryPoint = "GetInstanceClassByIterator")]
 		public static extern Int64 x64_GetInstanceClassByIterator(Int64 owlInstance, Int64 owlClass);
 
 		public static Int64 GetInstanceClassByIterator(Int64 owlInstance, Int64 owlClass)
@@ -19058,14 +19066,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetInstanceClassByIteratorEx                            (https://rdf.bg/gkdoc/CS64/GetInstanceClassByIteratorEx.html)
+		///		GetInstanceClassByIteratorEx                            (https://rdf.bg/gkdoc/index.html?topic=GetInstanceClassByIteratorEx&lang=CS64)
 		///
 		///	Iterates over the classes the instance is instantiated from.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetInstanceClassByIteratorEx")]
+		[DllImport(libengine, EntryPoint = "GetInstanceClassByIteratorEx")]
 		public static extern Int64 x86_GetInstanceClassByIteratorEx(Int64 model, Int64 owlInstance, Int64 owlClass);
 
-		[DllImport(enginedll, EntryPoint = "GetInstanceClassByIteratorEx")]
+		[DllImport(libengine, EntryPoint = "GetInstanceClassByIteratorEx")]
 		public static extern Int64 x64_GetInstanceClassByIteratorEx(Int64 model, Int64 owlInstance, Int64 owlClass);
 
 		public static Int64 GetInstanceClassByIteratorEx(Int64 model, Int64 owlInstance, Int64 owlClass)
@@ -19082,7 +19090,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetInstancePropertyCardinalityRestriction               (https://rdf.bg/gkdoc/CS64/GetInstancePropertyCardinalityRestriction.html)
+		///		GetInstancePropertyCardinalityRestriction               (https://rdf.bg/gkdoc/index.html?topic=GetInstancePropertyCardinalityRestriction&lang=CS64)
 		///
 		///	...
 		/// </summary>
@@ -19122,15 +19130,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetInstanceGeometryClass                                (https://rdf.bg/gkdoc/CS64/GetInstanceGeometryClass.html)
+		///		GetInstanceGeometryClass                                (https://rdf.bg/gkdoc/index.html?topic=GetInstanceGeometryClass&lang=CS64)
 		///
 		///	If one of the classes this instance is instantiated from or one of its parents is a geometry class,
 		///	this class is returned. In all other cases the return value is 0.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetInstanceGeometryClass")]
+		[DllImport(libengine, EntryPoint = "GetInstanceGeometryClass")]
 		public static extern Int64 x86_GetInstanceGeometryClass(Int64 owlInstance);
 
-		[DllImport(enginedll, EntryPoint = "GetInstanceGeometryClass")]
+		[DllImport(libengine, EntryPoint = "GetInstanceGeometryClass")]
 		public static extern Int64 x64_GetInstanceGeometryClass(Int64 owlInstance);
 
 		public static Int64 GetInstanceGeometryClass(Int64 owlInstance)
@@ -19147,7 +19155,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetInstanceGeometryClassEx                              (https://rdf.bg/gkdoc/CS64/GetInstanceGeometryClassEx.html)
+		///		GetInstanceGeometryClassEx                              (https://rdf.bg/gkdoc/index.html?topic=GetInstanceGeometryClassEx&lang=CS64)
 		///
 		///	If one of the classes this instance is instantiated from or one of its parents is a geometry class,
 		///	this class is returned. In all other cases the return value is 0.
@@ -19155,10 +19163,10 @@ namespace RDF
 		///	This call has the same behavior as SetNameOfInstance, however needs to be
 		///	used in case instance are exchanged as a successive series of integers.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetInstanceGeometryClassEx")]
+		[DllImport(libengine, EntryPoint = "GetInstanceGeometryClassEx")]
 		public static extern Int64 x86_GetInstanceGeometryClassEx(Int64 model, Int64 owlInstance);
 
-		[DllImport(enginedll, EntryPoint = "GetInstanceGeometryClassEx")]
+		[DllImport(libengine, EntryPoint = "GetInstanceGeometryClassEx")]
 		public static extern Int64 x64_GetInstanceGeometryClassEx(Int64 model, Int64 owlInstance);
 
 		public static Int64 GetInstanceGeometryClassEx(Int64 model, Int64 owlInstance)
@@ -19175,13 +19183,13 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetInstanceClass                                        (https://rdf.bg/gkdoc/CS64/SetInstanceClass.html)
+		///		SetInstanceClass                                        (https://rdf.bg/gkdoc/index.html?topic=SetInstanceClass&lang=CS64)
 		///
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetInstanceClass")]
+		[DllImport(libengine, EntryPoint = "SetInstanceClass")]
 		public static extern Int64 x86_SetInstanceClass(Int64 owlInstance, Int64 owlClass);
 
-		[DllImport(enginedll, EntryPoint = "SetInstanceClass")]
+		[DllImport(libengine, EntryPoint = "SetInstanceClass")]
 		public static extern Int64 x64_SetInstanceClass(Int64 owlInstance, Int64 owlClass);
 
 		public static Int64 SetInstanceClass(Int64 owlInstance, Int64 owlClass)
@@ -19198,7 +19206,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetInstanceClassEx                                      (https://rdf.bg/gkdoc/CS64/SetInstanceClassEx.html)
+		///		SetInstanceClassEx                                      (https://rdf.bg/gkdoc/index.html?topic=SetInstanceClassEx&lang=CS64)
 		///
 		///	In case the instance is not yet (indirectly) defined as an instance of this class, the instance will
 		///	be an instance of this class as well as the existing classes.
@@ -19208,10 +19216,10 @@ namespace RDF
 		///	This call has the same behavior as SetInstanceClass, however needs to be
 		///	used in case instance or class are exchanged as a successive series of integers.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetInstanceClassEx")]
+		[DllImport(libengine, EntryPoint = "SetInstanceClassEx")]
 		public static extern Int64 x86_SetInstanceClassEx(Int64 model, Int64 owlInstance, Int64 owlClass);
 
-		[DllImport(enginedll, EntryPoint = "SetInstanceClassEx")]
+		[DllImport(libengine, EntryPoint = "SetInstanceClassEx")]
 		public static extern Int64 x64_SetInstanceClassEx(Int64 model, Int64 owlInstance, Int64 owlClass);
 
 		public static Int64 SetInstanceClassEx(Int64 model, Int64 owlInstance, Int64 owlClass)
@@ -19228,17 +19236,17 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		UnsetInstanceClass                                      (https://rdf.bg/gkdoc/CS64/UnsetInstanceClass.html)
+		///		UnsetInstanceClass                                      (https://rdf.bg/gkdoc/index.html?topic=UnsetInstanceClass&lang=CS64)
 		///
 		///	In case the instance is a direct instance of this class, the instance will not
 		///	be an instance of this class anymore, if there are no classes left it automatically becomes an instance of Thing.
 		///
 		///	In case the instance dependency on classes has changed this function will return the instance given as input.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "UnsetInstanceClass")]
+		[DllImport(libengine, EntryPoint = "UnsetInstanceClass")]
 		public static extern Int64 x86_UnsetInstanceClass(Int64 owlInstance, Int64 owlClass);
 
-		[DllImport(enginedll, EntryPoint = "UnsetInstanceClass")]
+		[DllImport(libengine, EntryPoint = "UnsetInstanceClass")]
 		public static extern Int64 x64_UnsetInstanceClass(Int64 owlInstance, Int64 owlClass);
 
 		public static Int64 UnsetInstanceClass(Int64 owlInstance, Int64 owlClass)
@@ -19255,7 +19263,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		UnsetInstanceClassEx                                    (https://rdf.bg/gkdoc/CS64/UnsetInstanceClassEx.html)
+		///		UnsetInstanceClassEx                                    (https://rdf.bg/gkdoc/index.html?topic=UnsetInstanceClassEx&lang=CS64)
 		///
 		///	In case the instance is a direct instance of this class, the instance will not
 		///	be an instance of this class anymore, if there are no classes left it automatically becomes an instance of Thing.
@@ -19265,10 +19273,10 @@ namespace RDF
 		///	This call has the same behavior as UnsetInstanceClass, however needs to be
 		///	used in case instance or class are exchanged as a successive series of integers.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "UnsetInstanceClassEx")]
+		[DllImport(libengine, EntryPoint = "UnsetInstanceClassEx")]
 		public static extern Int64 x86_UnsetInstanceClassEx(Int64 model, Int64 owlInstance, Int64 owlClass);
 
-		[DllImport(enginedll, EntryPoint = "UnsetInstanceClassEx")]
+		[DllImport(libengine, EntryPoint = "UnsetInstanceClassEx")]
 		public static extern Int64 x64_UnsetInstanceClassEx(Int64 model, Int64 owlInstance, Int64 owlClass);
 
 		public static Int64 UnsetInstanceClassEx(Int64 model, Int64 owlInstance, Int64 owlClass)
@@ -19285,17 +19293,17 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetInstancePropertyByIterator                           (https://rdf.bg/gkdoc/CS64/GetInstancePropertyByIterator.html)
+		///		GetInstancePropertyByIterator                           (https://rdf.bg/gkdoc/index.html?topic=GetInstancePropertyByIterator&lang=CS64)
 		///
 		///	Returns a handle to the objectTypeProperty or dataTypeProperty connected to
 		///	the instance, class or model. This property can also contain a value, but for example also
 		///	the knowledge about cardinality restrictions in the context of this instance's class
 		///	and the exact cardinality in context of its instance.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetInstancePropertyByIterator")]
+		[DllImport(libengine, EntryPoint = "GetInstancePropertyByIterator")]
 		public static extern Int64 x86_GetInstancePropertyByIterator(Int64 rdfsResource, Int64 rdfProperty);
 
-		[DllImport(enginedll, EntryPoint = "GetInstancePropertyByIterator")]
+		[DllImport(libengine, EntryPoint = "GetInstancePropertyByIterator")]
 		public static extern Int64 x64_GetInstancePropertyByIterator(Int64 rdfsResource, Int64 rdfProperty);
 
 		public static Int64 GetInstancePropertyByIterator(Int64 rdfsResource, Int64 rdfProperty)
@@ -19312,13 +19320,13 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetInstancePropertyByIteratorEx                         (https://rdf.bg/gkdoc/CS64/GetInstancePropertyByIteratorEx.html)
+		///		GetInstancePropertyByIteratorEx                         (https://rdf.bg/gkdoc/index.html?topic=GetInstancePropertyByIteratorEx&lang=CS64)
 		///
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetInstancePropertyByIteratorEx")]
+		[DllImport(libengine, EntryPoint = "GetInstancePropertyByIteratorEx")]
 		public static extern Int64 x86_GetInstancePropertyByIteratorEx(Int64 model, Int64 owlInstance, Int64 rdfProperty);
 
-		[DllImport(enginedll, EntryPoint = "GetInstancePropertyByIteratorEx")]
+		[DllImport(libengine, EntryPoint = "GetInstancePropertyByIteratorEx")]
 		public static extern Int64 x64_GetInstancePropertyByIteratorEx(Int64 model, Int64 owlInstance, Int64 rdfProperty);
 
 		public static Int64 GetInstancePropertyByIteratorEx(Int64 model, Int64 owlInstance, Int64 rdfProperty)
@@ -19335,14 +19343,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetInstanceInverseReferencesByIterator                  (https://rdf.bg/gkdoc/CS64/GetInstanceInverseReferencesByIterator.html)
+		///		GetInstanceInverseReferencesByIterator                  (https://rdf.bg/gkdoc/index.html?topic=GetInstanceInverseReferencesByIterator&lang=CS64)
 		///
 		///	Returns a handle to the owlInstances referring this instance
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetInstanceInverseReferencesByIterator")]
+		[DllImport(libengine, EntryPoint = "GetInstanceInverseReferencesByIterator")]
 		public static extern Int64 x86_GetInstanceInverseReferencesByIterator(Int64 owlInstance, Int64 referencingOwlInstance);
 
-		[DllImport(enginedll, EntryPoint = "GetInstanceInverseReferencesByIterator")]
+		[DllImport(libengine, EntryPoint = "GetInstanceInverseReferencesByIterator")]
 		public static extern Int64 x64_GetInstanceInverseReferencesByIterator(Int64 owlInstance, Int64 referencingOwlInstance);
 
 		public static Int64 GetInstanceInverseReferencesByIterator(Int64 owlInstance, Int64 referencingOwlInstance)
@@ -19359,14 +19367,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetInstanceReferencesByIterator                         (https://rdf.bg/gkdoc/CS64/GetInstanceReferencesByIterator.html)
+		///		GetInstanceReferencesByIterator                         (https://rdf.bg/gkdoc/index.html?topic=GetInstanceReferencesByIterator&lang=CS64)
 		///
 		///	Returns a handle to the owlInstance referred by this instance
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetInstanceReferencesByIterator")]
+		[DllImport(libengine, EntryPoint = "GetInstanceReferencesByIterator")]
 		public static extern Int64 x86_GetInstanceReferencesByIterator(Int64 owlInstance, Int64 referencedOwlInstance);
 
-		[DllImport(enginedll, EntryPoint = "GetInstanceReferencesByIterator")]
+		[DllImport(libengine, EntryPoint = "GetInstanceReferencesByIterator")]
 		public static extern Int64 x64_GetInstanceReferencesByIterator(Int64 owlInstance, Int64 referencedOwlInstance);
 
 		public static Int64 GetInstanceReferencesByIterator(Int64 owlInstance, Int64 referencedOwlInstance)
@@ -19383,16 +19391,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		ConsolidateInstanceTree                                 (https://rdf.bg/gkdoc/CS64/ConsolidateInstanceTree.html)
+		///		ConsolidateInstanceTree                                 (https://rdf.bg/gkdoc/index.html?topic=ConsolidateInstanceTree&lang=CS64)
 		///
 		///	All technically unnecessary structures within the tree referenced by the owlInstance will be removed.
 		///	These structures could be relevant for semantical representation, such semantic meaning is lost. The resulting
 		///	geometry will however be the same.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "ConsolidateInstanceTree")]
+		[DllImport(libengine, EntryPoint = "ConsolidateInstanceTree")]
 		public static extern Int64 x86_ConsolidateInstanceTree(Int64 owlInstance);
 
-		[DllImport(enginedll, EntryPoint = "ConsolidateInstanceTree")]
+		[DllImport(libengine, EntryPoint = "ConsolidateInstanceTree")]
 		public static extern Int64 x64_ConsolidateInstanceTree(Int64 owlInstance);
 
 		public static Int64 ConsolidateInstanceTree(Int64 owlInstance)
@@ -19409,7 +19417,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetNameOfInstance                                       (https://rdf.bg/gkdoc/CS64/SetNameOfInstance.html)
+		///		SetNameOfInstance                                       (https://rdf.bg/gkdoc/index.html?topic=SetNameOfInstance&lang=CS64)
 		///
 		///	Sets or updates the name of the instance, it returns 0 on success.
 		///
@@ -19423,10 +19431,10 @@ namespace RDF
 		///		6	name is already used by an instance
 		///		7	undefined error
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetNameOfInstance")]
+		[DllImport(libengine, EntryPoint = "SetNameOfInstance")]
 		public static extern Int64 x86_SetNameOfInstance(Int64 owlInstance, string name);
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfInstance")]
+		[DllImport(libengine, EntryPoint = "SetNameOfInstance")]
 		public static extern Int64 x64_SetNameOfInstance(Int64 owlInstance, string name);
 
 		public static Int64 SetNameOfInstance(Int64 owlInstance, string name)
@@ -19442,10 +19450,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfInstance")]
+		[DllImport(libengine, EntryPoint = "SetNameOfInstance")]
 		public static extern Int64 x86_SetNameOfInstance(Int64 owlInstance, byte[] name);
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfInstance")]
+		[DllImport(libengine, EntryPoint = "SetNameOfInstance")]
 		public static extern Int64 x64_SetNameOfInstance(Int64 owlInstance, byte[] name);
 
 		public static Int64 SetNameOfInstance(Int64 owlInstance, byte[] name)
@@ -19462,7 +19470,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetNameOfInstanceW                                      (https://rdf.bg/gkdoc/CS64/SetNameOfInstanceW.html)
+		///		SetNameOfInstanceW                                      (https://rdf.bg/gkdoc/index.html?topic=SetNameOfInstanceW&lang=CS64)
 		///
 		///	Sets or updates the name of the instance, it returns 0 on success.
 		///
@@ -19476,10 +19484,10 @@ namespace RDF
 		///		6	name is already used by an instance
 		///		7	undefined error
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetNameOfInstanceW")]
+		[DllImport(libengine, EntryPoint = "SetNameOfInstanceW")]
 		public static extern Int64 x86_SetNameOfInstanceW(Int64 owlInstance, string name);
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfInstanceW")]
+		[DllImport(libengine, EntryPoint = "SetNameOfInstanceW")]
 		public static extern Int64 x64_SetNameOfInstanceW(Int64 owlInstance, string name);
 
 		public static Int64 SetNameOfInstanceW(Int64 owlInstance, string name)
@@ -19495,10 +19503,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfInstanceW")]
+		[DllImport(libengine, EntryPoint = "SetNameOfInstanceW")]
 		public static extern Int64 x86_SetNameOfInstanceW(Int64 owlInstance, byte[] name);
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfInstanceW")]
+		[DllImport(libengine, EntryPoint = "SetNameOfInstanceW")]
 		public static extern Int64 x64_SetNameOfInstanceW(Int64 owlInstance, byte[] name);
 
 		public static Int64 SetNameOfInstanceW(Int64 owlInstance, byte[] name)
@@ -19515,7 +19523,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetNameOfInstanceEx                                     (https://rdf.bg/gkdoc/CS64/SetNameOfInstanceEx.html)
+		///		SetNameOfInstanceEx                                     (https://rdf.bg/gkdoc/index.html?topic=SetNameOfInstanceEx&lang=CS64)
 		///
 		///	Sets or updates the name of the instance, it returns 0 on success.
 		///
@@ -19532,10 +19540,10 @@ namespace RDF
 		///	This call has the same behavior as SetNameOfInstance, however needs to be
 		///	used in case instance are exchanged as a successive series of integers.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetNameOfInstanceEx")]
+		[DllImport(libengine, EntryPoint = "SetNameOfInstanceEx")]
 		public static extern Int64 x86_SetNameOfInstanceEx(Int64 model, Int64 owlInstance, string name);
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfInstanceEx")]
+		[DllImport(libengine, EntryPoint = "SetNameOfInstanceEx")]
 		public static extern Int64 x64_SetNameOfInstanceEx(Int64 model, Int64 owlInstance, string name);
 
 		public static Int64 SetNameOfInstanceEx(Int64 model, Int64 owlInstance, string name)
@@ -19551,10 +19559,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfInstanceEx")]
+		[DllImport(libengine, EntryPoint = "SetNameOfInstanceEx")]
 		public static extern Int64 x86_SetNameOfInstanceEx(Int64 model, Int64 owlInstance, byte[] name);
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfInstanceEx")]
+		[DllImport(libengine, EntryPoint = "SetNameOfInstanceEx")]
 		public static extern Int64 x64_SetNameOfInstanceEx(Int64 model, Int64 owlInstance, byte[] name);
 
 		public static Int64 SetNameOfInstanceEx(Int64 model, Int64 owlInstance, byte[] name)
@@ -19571,7 +19579,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetNameOfInstanceWEx                                    (https://rdf.bg/gkdoc/CS64/SetNameOfInstanceWEx.html)
+		///		SetNameOfInstanceWEx                                    (https://rdf.bg/gkdoc/index.html?topic=SetNameOfInstanceWEx&lang=CS64)
 		///
 		///	Sets or updates the name of the instance, it returns 0 on success.
 		///
@@ -19588,10 +19596,10 @@ namespace RDF
 		///	This call has the same behavior as SetNameOfInstanceW, however needs to be
 		///	used in case instances are exchanged as a successive series of integers.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetNameOfInstanceWEx")]
+		[DllImport(libengine, EntryPoint = "SetNameOfInstanceWEx")]
 		public static extern Int64 x86_SetNameOfInstanceWEx(Int64 model, Int64 owlInstance, string name);
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfInstanceWEx")]
+		[DllImport(libengine, EntryPoint = "SetNameOfInstanceWEx")]
 		public static extern Int64 x64_SetNameOfInstanceWEx(Int64 model, Int64 owlInstance, string name);
 
 		public static Int64 SetNameOfInstanceWEx(Int64 model, Int64 owlInstance, string name)
@@ -19607,10 +19615,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfInstanceWEx")]
+		[DllImport(libengine, EntryPoint = "SetNameOfInstanceWEx")]
 		public static extern Int64 x86_SetNameOfInstanceWEx(Int64 model, Int64 owlInstance, byte[] name);
 
-		[DllImport(enginedll, EntryPoint = "SetNameOfInstanceWEx")]
+		[DllImport(libengine, EntryPoint = "SetNameOfInstanceWEx")]
 		public static extern Int64 x64_SetNameOfInstanceWEx(Int64 model, Int64 owlInstance, byte[] name);
 
 		public static Int64 SetNameOfInstanceWEx(Int64 model, Int64 owlInstance, byte[] name)
@@ -19627,14 +19635,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetNameOfInstance                                       (https://rdf.bg/gkdoc/CS64/GetNameOfInstance.html)
+		///		GetNameOfInstance                                       (https://rdf.bg/gkdoc/index.html?topic=GetNameOfInstance&lang=CS64)
 		///
 		///	Returns the name of the instance, if the instance does not exist it returns nullptr.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetNameOfInstance")]
+		[DllImport(libengine, EntryPoint = "GetNameOfInstance")]
 		public static extern IntPtr x86_GetNameOfInstance(Int64 owlInstance, out IntPtr name);
 
-		[DllImport(enginedll, EntryPoint = "GetNameOfInstance")]
+		[DllImport(libengine, EntryPoint = "GetNameOfInstance")]
 		public static extern IntPtr x64_GetNameOfInstance(Int64 owlInstance, out IntPtr name);
 
 		public static IntPtr GetNameOfInstance(Int64 owlInstance, out IntPtr name)
@@ -19659,14 +19667,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetNameOfInstanceW                                      (https://rdf.bg/gkdoc/CS64/GetNameOfInstanceW.html)
+		///		GetNameOfInstanceW                                      (https://rdf.bg/gkdoc/index.html?topic=GetNameOfInstanceW&lang=CS64)
 		///
 		///	Returns the name of the instance, if the instance does not exist it returns nullptr.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetNameOfInstanceW")]
+		[DllImport(libengine, EntryPoint = "GetNameOfInstanceW")]
 		public static extern IntPtr x86_GetNameOfInstanceW(Int64 owlInstance, out IntPtr name);
 
-		[DllImport(enginedll, EntryPoint = "GetNameOfInstanceW")]
+		[DllImport(libengine, EntryPoint = "GetNameOfInstanceW")]
 		public static extern IntPtr x64_GetNameOfInstanceW(Int64 owlInstance, out IntPtr name);
 
 		public static IntPtr GetNameOfInstanceW(Int64 owlInstance, out IntPtr name)
@@ -19691,14 +19699,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetNameOfInstanceEx                                     (https://rdf.bg/gkdoc/CS64/GetNameOfInstanceEx.html)
+		///		GetNameOfInstanceEx                                     (https://rdf.bg/gkdoc/index.html?topic=GetNameOfInstanceEx&lang=CS64)
 		///
 		///	Returns the name of the instance, if the instance does not exist it returns nullptr.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetNameOfInstanceEx")]
+		[DllImport(libengine, EntryPoint = "GetNameOfInstanceEx")]
 		public static extern IntPtr x86_GetNameOfInstanceEx(Int64 model, Int64 owlInstance, out IntPtr name);
 
-		[DllImport(enginedll, EntryPoint = "GetNameOfInstanceEx")]
+		[DllImport(libengine, EntryPoint = "GetNameOfInstanceEx")]
 		public static extern IntPtr x64_GetNameOfInstanceEx(Int64 model, Int64 owlInstance, out IntPtr name);
 
 		public static IntPtr GetNameOfInstanceEx(Int64 model, Int64 owlInstance, out IntPtr name)
@@ -19723,14 +19731,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetNameOfInstanceWEx                                    (https://rdf.bg/gkdoc/CS64/GetNameOfInstanceWEx.html)
+		///		GetNameOfInstanceWEx                                    (https://rdf.bg/gkdoc/index.html?topic=GetNameOfInstanceWEx&lang=CS64)
 		///
 		///	Returns the name of the instance, if the instance does not exist it returns nullptr.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetNameOfInstanceWEx")]
+		[DllImport(libengine, EntryPoint = "GetNameOfInstanceWEx")]
 		public static extern IntPtr x86_GetNameOfInstanceWEx(Int64 model, Int64 owlInstance, out IntPtr name);
 
-		[DllImport(enginedll, EntryPoint = "GetNameOfInstanceWEx")]
+		[DllImport(libengine, EntryPoint = "GetNameOfInstanceWEx")]
 		public static extern IntPtr x64_GetNameOfInstanceWEx(Int64 model, Int64 owlInstance, out IntPtr name);
 
 		public static IntPtr GetNameOfInstanceWEx(Int64 model, Int64 owlInstance, out IntPtr name)
@@ -19755,7 +19763,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetDatatypeProperty                                     (https://rdf.bg/gkdoc/CS64/SetDatatypeProperty.html)
+		///		SetDatatypeProperty                                     (https://rdf.bg/gkdoc/index.html?topic=SetDatatypeProperty&lang=CS64)
 		///
 		///	This function sets the value(s) of a certain datatypeTypeProperty of an instance, class or model.
 		///	The value of card gives the actual card of the values list.
@@ -19767,10 +19775,10 @@ namespace RDF
 		///	Note: the client application needs to make sure the cardinality of
 		///		  the property is within the boundaries.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetDatatypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDatatypeProperty")]
 		public static extern Int64 x86_SetDatatypeProperty(Int64 rdfsResource, Int64 owlDatatypeProperty, ref byte values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDatatypeProperty")]
 		public static extern Int64 x64_SetDatatypeProperty(Int64 rdfsResource, Int64 owlDatatypeProperty, ref byte values, Int64 card);
 
 		public static Int64 SetDatatypeProperty(Int64 rdfsResource, Int64 owlDatatypeProperty, ref byte values, Int64 card)
@@ -19788,10 +19796,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDatatypeProperty")]
 		public static extern Int64 x86_SetDatatypeProperty(Int64 rdfsResource, Int64 owlDatatypeProperty, byte[] values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDatatypeProperty")]
 		public static extern Int64 x64_SetDatatypeProperty(Int64 rdfsResource, Int64 owlDatatypeProperty, byte[] values, Int64 card);
 
 		public static Int64 SetDatatypeProperty(Int64 rdfsResource, Int64 owlDatatypeProperty, byte[] values, Int64 card)
@@ -19807,10 +19815,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDatatypeProperty")]
 		public static extern Int64 x86_SetDatatypeProperty(Int64 rdfsResource, Int64 owlDatatypeProperty, ref Int64 values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDatatypeProperty")]
 		public static extern Int64 x64_SetDatatypeProperty(Int64 rdfsResource, Int64 owlDatatypeProperty, ref Int64 values, Int64 card);
 
 		public static Int64 SetDatatypeProperty(Int64 rdfsResource, Int64 owlDatatypeProperty, ref Int64 values, Int64 card)
@@ -19828,10 +19836,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDatatypeProperty")]
 		public static extern Int64 x86_SetDatatypeProperty(Int64 rdfsResource, Int64 owlDatatypeProperty, Int64[] values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDatatypeProperty")]
 		public static extern Int64 x64_SetDatatypeProperty(Int64 rdfsResource, Int64 owlDatatypeProperty, Int64[] values, Int64 card);
 
 		public static Int64 SetDatatypeProperty(Int64 rdfsResource, Int64 owlDatatypeProperty, Int64[] values, Int64 card)
@@ -19847,10 +19855,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDatatypeProperty")]
 		public static extern Int64 x86_SetDatatypeProperty(Int64 rdfsResource, Int64 owlDatatypeProperty, ref double values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDatatypeProperty")]
 		public static extern Int64 x64_SetDatatypeProperty(Int64 rdfsResource, Int64 owlDatatypeProperty, ref double values, Int64 card);
 
 		public static Int64 SetDatatypeProperty(Int64 rdfsResource, Int64 owlDatatypeProperty, ref double values, Int64 card)
@@ -19868,10 +19876,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDatatypeProperty")]
 		public static extern Int64 x86_SetDatatypeProperty(Int64 rdfsResource, Int64 owlDatatypeProperty, double[] values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDatatypeProperty")]
 		public static extern Int64 x64_SetDatatypeProperty(Int64 rdfsResource, Int64 owlDatatypeProperty, double[] values, Int64 card);
 
 		public static Int64 SetDatatypeProperty(Int64 rdfsResource, Int64 owlDatatypeProperty, double[] values, Int64 card)
@@ -19887,10 +19895,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDatatypeProperty")]
 		public static extern Int64 x86_SetDatatypeProperty(Int64 rdfsResource, Int64 owlDatatypeProperty, ref string values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDatatypeProperty")]
 		public static extern Int64 x64_SetDatatypeProperty(Int64 rdfsResource, Int64 owlDatatypeProperty, ref string values, Int64 card);
 
 		public static Int64 SetDatatypeProperty(Int64 rdfsResource, Int64 owlDatatypeProperty, ref string values, Int64 card)
@@ -19908,10 +19916,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDatatypeProperty")]
 		public static extern Int64 x86_SetDatatypeProperty(Int64 rdfsResource, Int64 owlDatatypeProperty, string[] values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDatatypeProperty")]
 		public static extern Int64 x64_SetDatatypeProperty(Int64 rdfsResource, Int64 owlDatatypeProperty, string[] values, Int64 card);
 
 		public static Int64 SetDatatypeProperty(Int64 rdfsResource, Int64 owlDatatypeProperty, string[] values, Int64 card)
@@ -20003,7 +20011,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetDatatypePropertyEx                                   (https://rdf.bg/gkdoc/CS64/SetDatatypePropertyEx.html)
+		///		SetDatatypePropertyEx                                   (https://rdf.bg/gkdoc/index.html?topic=SetDatatypePropertyEx&lang=CS64)
 		///
 		///	This function sets the value(s) of a certain datatypeTypeProperty
 		///	in the context of an instance.
@@ -20019,10 +20027,10 @@ namespace RDF
 		///	Note: the client application needs to make sure the cardinality of
 		///		  the property is within the boundaries.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetDatatypePropertyEx")]
+		[DllImport(libengine, EntryPoint = "SetDatatypePropertyEx")]
 		public static extern Int64 x86_SetDatatypePropertyEx(Int64 model, Int64 rdfsResource, Int64 owlDatatypeProperty, ref byte values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypePropertyEx")]
+		[DllImport(libengine, EntryPoint = "SetDatatypePropertyEx")]
 		public static extern Int64 x64_SetDatatypePropertyEx(Int64 model, Int64 rdfsResource, Int64 owlDatatypeProperty, ref byte values, Int64 card);
 
 		public static Int64 SetDatatypePropertyEx(Int64 model, Int64 rdfsResource, Int64 owlDatatypeProperty, ref byte values, Int64 card)
@@ -20040,10 +20048,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypePropertyEx")]
+		[DllImport(libengine, EntryPoint = "SetDatatypePropertyEx")]
 		public static extern Int64 x86_SetDatatypePropertyEx(Int64 model, Int64 rdfsResource, Int64 owlDatatypeProperty, byte[] values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypePropertyEx")]
+		[DllImport(libengine, EntryPoint = "SetDatatypePropertyEx")]
 		public static extern Int64 x64_SetDatatypePropertyEx(Int64 model, Int64 rdfsResource, Int64 owlDatatypeProperty, byte[] values, Int64 card);
 
 		public static Int64 SetDatatypePropertyEx(Int64 model, Int64 rdfsResource, Int64 owlDatatypeProperty, byte[] values, Int64 card)
@@ -20059,10 +20067,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypePropertyEx")]
+		[DllImport(libengine, EntryPoint = "SetDatatypePropertyEx")]
 		public static extern Int64 x86_SetDatatypePropertyEx(Int64 model, Int64 rdfsResource, Int64 owlDatatypeProperty, ref Int64 values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypePropertyEx")]
+		[DllImport(libengine, EntryPoint = "SetDatatypePropertyEx")]
 		public static extern Int64 x64_SetDatatypePropertyEx(Int64 model, Int64 rdfsResource, Int64 owlDatatypeProperty, ref Int64 values, Int64 card);
 
 		public static Int64 SetDatatypePropertyEx(Int64 model, Int64 rdfsResource, Int64 owlDatatypeProperty, ref Int64 values, Int64 card)
@@ -20080,10 +20088,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypePropertyEx")]
+		[DllImport(libengine, EntryPoint = "SetDatatypePropertyEx")]
 		public static extern Int64 x86_SetDatatypePropertyEx(Int64 model, Int64 rdfsResource, Int64 owlDatatypeProperty, Int64[] values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypePropertyEx")]
+		[DllImport(libengine, EntryPoint = "SetDatatypePropertyEx")]
 		public static extern Int64 x64_SetDatatypePropertyEx(Int64 model, Int64 rdfsResource, Int64 owlDatatypeProperty, Int64[] values, Int64 card);
 
 		public static Int64 SetDatatypePropertyEx(Int64 model, Int64 rdfsResource, Int64 owlDatatypeProperty, Int64[] values, Int64 card)
@@ -20099,10 +20107,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypePropertyEx")]
+		[DllImport(libengine, EntryPoint = "SetDatatypePropertyEx")]
 		public static extern Int64 x86_SetDatatypePropertyEx(Int64 model, Int64 rdfsResource, Int64 owlDatatypeProperty, ref double values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypePropertyEx")]
+		[DllImport(libengine, EntryPoint = "SetDatatypePropertyEx")]
 		public static extern Int64 x64_SetDatatypePropertyEx(Int64 model, Int64 rdfsResource, Int64 owlDatatypeProperty, ref double values, Int64 card);
 
 		public static Int64 SetDatatypePropertyEx(Int64 model, Int64 rdfsResource, Int64 owlDatatypeProperty, ref double values, Int64 card)
@@ -20120,10 +20128,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypePropertyEx")]
+		[DllImport(libengine, EntryPoint = "SetDatatypePropertyEx")]
 		public static extern Int64 x86_SetDatatypePropertyEx(Int64 model, Int64 rdfsResource, Int64 owlDatatypeProperty, double[] values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypePropertyEx")]
+		[DllImport(libengine, EntryPoint = "SetDatatypePropertyEx")]
 		public static extern Int64 x64_SetDatatypePropertyEx(Int64 model, Int64 rdfsResource, Int64 owlDatatypeProperty, double[] values, Int64 card);
 
 		public static Int64 SetDatatypePropertyEx(Int64 model, Int64 rdfsResource, Int64 owlDatatypeProperty, double[] values, Int64 card)
@@ -20139,10 +20147,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypePropertyEx")]
+		[DllImport(libengine, EntryPoint = "SetDatatypePropertyEx")]
 		public static extern Int64 x86_SetDatatypePropertyEx(Int64 model, Int64 rdfsResource, Int64 owlDatatypeProperty, ref string values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypePropertyEx")]
+		[DllImport(libengine, EntryPoint = "SetDatatypePropertyEx")]
 		public static extern Int64 x64_SetDatatypePropertyEx(Int64 model, Int64 rdfsResource, Int64 owlDatatypeProperty, ref string values, Int64 card);
 
 		public static Int64 SetDatatypePropertyEx(Int64 model, Int64 rdfsResource, Int64 owlDatatypeProperty, ref string values, Int64 card)
@@ -20160,10 +20168,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypePropertyEx")]
+		[DllImport(libengine, EntryPoint = "SetDatatypePropertyEx")]
 		public static extern Int64 x86_SetDatatypePropertyEx(Int64 model, Int64 rdfsResource, Int64 owlDatatypeProperty, string[] values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetDatatypePropertyEx")]
+		[DllImport(libengine, EntryPoint = "SetDatatypePropertyEx")]
 		public static extern Int64 x64_SetDatatypePropertyEx(Int64 model, Int64 rdfsResource, Int64 owlDatatypeProperty, string[] values, Int64 card);
 
 		public static Int64 SetDatatypePropertyEx(Int64 model, Int64 rdfsResource, Int64 owlDatatypeProperty, string[] values, Int64 card)
@@ -20180,7 +20188,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetDatatypeProperty                                     (https://rdf.bg/gkdoc/CS64/GetDatatypeProperty.html)
+		///		GetDatatypeProperty                                     (https://rdf.bg/gkdoc/index.html?topic=GetDatatypeProperty&lang=CS64)
 		///
 		///	This function gets the value(s) of a certain datatypeTypeProperty of an instance, class or model.
 		///	The value of card gives the actual card of the values list.
@@ -20189,10 +20197,10 @@ namespace RDF
 		///	is given by the definition of the dataTypeProperty.
 		///	The return value always should be 0, if not something is wrong in the way this property is called.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetDatatypeProperty")]
+		[DllImport(libengine, EntryPoint = "GetDatatypeProperty")]
 		public static extern Int64 x86_GetDatatypeProperty(Int64 rdfsResource, Int64 owlDatatypeProperty, out IntPtr values, out Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "GetDatatypeProperty")]
+		[DllImport(libengine, EntryPoint = "GetDatatypeProperty")]
 		public static extern Int64 x64_GetDatatypeProperty(Int64 rdfsResource, Int64 owlDatatypeProperty, out IntPtr values, out Int64 card);
 
 		public static Int64 GetDatatypeProperty(Int64 rdfsResource, Int64 owlDatatypeProperty, out IntPtr values, out Int64 card)
@@ -20313,7 +20321,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetDatatypePropertyEx                                   (https://rdf.bg/gkdoc/CS64/GetDatatypePropertyEx.html)
+		///		GetDatatypePropertyEx                                   (https://rdf.bg/gkdoc/index.html?topic=GetDatatypePropertyEx&lang=CS64)
 		///
 		///	This function gets the value(s) of a certain datatypeTypeProperty
 		///	in the context of an instance.
@@ -20326,10 +20334,10 @@ namespace RDF
 		///	This call has the same behavior as GetDatatypeProperty, however needs to be
 		///	used in case properties are exchanged as a successive series of integers.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetDatatypePropertyEx")]
+		[DllImport(libengine, EntryPoint = "GetDatatypePropertyEx")]
 		public static extern Int64 x86_GetDatatypePropertyEx(Int64 model, Int64 rdfsResource, Int64 owlDatatypeProperty, out IntPtr values, out Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "GetDatatypePropertyEx")]
+		[DllImport(libengine, EntryPoint = "GetDatatypePropertyEx")]
 		public static extern Int64 x64_GetDatatypePropertyEx(Int64 model, Int64 rdfsResource, Int64 owlDatatypeProperty, out IntPtr values, out Int64 card);
 
 		public static Int64 GetDatatypePropertyEx(Int64 model, Int64 rdfsResource, Int64 owlDatatypeProperty, out IntPtr values, out Int64 card)
@@ -20348,7 +20356,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetObjectProperty                                       (https://rdf.bg/gkdoc/CS64/SetObjectProperty.html)
+		///		SetObjectProperty                                       (https://rdf.bg/gkdoc/index.html?topic=SetObjectProperty&lang=CS64)
 		///
 		///	This function sets the value(s) of a certain objectTypeProperty of an instance, class or model.
 		///	A value can be OwlInstance, OwlClass, RdfProperty, OwlObjectProperty or OwlDatatypeProperty.
@@ -20360,10 +20368,10 @@ namespace RDF
 		///	Note: the client application needs to make sure the cardinality of
 		///		  the property is within the boundaries.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetObjectProperty")]
+		[DllImport(libengine, EntryPoint = "SetObjectProperty")]
 		public static extern Int64 x86_SetObjectProperty(Int64 rdfsResource, Int64 owlObjectProperty, ref Int64 values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetObjectProperty")]
+		[DllImport(libengine, EntryPoint = "SetObjectProperty")]
 		public static extern Int64 x64_SetObjectProperty(Int64 rdfsResource, Int64 owlObjectProperty, ref Int64 values, Int64 card);
 
 		public static Int64 SetObjectProperty(Int64 rdfsResource, Int64 owlObjectProperty, ref Int64 values, Int64 card)
@@ -20381,10 +20389,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetObjectProperty")]
+		[DllImport(libengine, EntryPoint = "SetObjectProperty")]
 		public static extern Int64 x86_SetObjectProperty(Int64 rdfsResource, Int64 owlObjectProperty, Int64[] values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetObjectProperty")]
+		[DllImport(libengine, EntryPoint = "SetObjectProperty")]
 		public static extern Int64 x64_SetObjectProperty(Int64 rdfsResource, Int64 owlObjectProperty, Int64[] values, Int64 card);
 
 		public static Int64 SetObjectProperty(Int64 rdfsResource, Int64 owlObjectProperty, Int64[] values, Int64 card)
@@ -20415,7 +20423,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetObjectPropertyEx                                     (https://rdf.bg/gkdoc/CS64/SetObjectPropertyEx.html)
+		///		SetObjectPropertyEx                                     (https://rdf.bg/gkdoc/index.html?topic=SetObjectPropertyEx&lang=CS64)
 		///
 		///	This function sets the value(s) of a certain objectTypeProperty
 		///	in the context of an instance.
@@ -20430,10 +20438,10 @@ namespace RDF
 		///	Note: the client application needs to make sure the cardinality of
 		///		  the property is within the boundaries.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetObjectPropertyEx")]
+		[DllImport(libengine, EntryPoint = "SetObjectPropertyEx")]
 		public static extern Int64 x86_SetObjectPropertyEx(Int64 model, Int64 rdfsResource, Int64 owlObjectProperty, ref Int64 values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetObjectPropertyEx")]
+		[DllImport(libengine, EntryPoint = "SetObjectPropertyEx")]
 		public static extern Int64 x64_SetObjectPropertyEx(Int64 model, Int64 rdfsResource, Int64 owlObjectProperty, ref Int64 values, Int64 card);
 
 		public static Int64 SetObjectPropertyEx(Int64 model, Int64 rdfsResource, Int64 owlObjectProperty, ref Int64 values, Int64 card)
@@ -20451,10 +20459,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetObjectPropertyEx")]
+		[DllImport(libengine, EntryPoint = "SetObjectPropertyEx")]
 		public static extern Int64 x86_SetObjectPropertyEx(Int64 model, Int64 rdfsResource, Int64 owlObjectProperty, Int64[] values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetObjectPropertyEx")]
+		[DllImport(libengine, EntryPoint = "SetObjectPropertyEx")]
 		public static extern Int64 x64_SetObjectPropertyEx(Int64 model, Int64 rdfsResource, Int64 owlObjectProperty, Int64[] values, Int64 card);
 
 		public static Int64 SetObjectPropertyEx(Int64 model, Int64 rdfsResource, Int64 owlObjectProperty, Int64[] values, Int64 card)
@@ -20471,7 +20479,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetObjectProperty                                       (https://rdf.bg/gkdoc/CS64/GetObjectProperty.html)
+		///		GetObjectProperty                                       (https://rdf.bg/gkdoc/index.html?topic=GetObjectProperty&lang=CS64)
 		///
 		///	This function gets the value(s) of a certain property of an instance, class or model.
 		///	The value of card gives the actual card of the values list.
@@ -20480,10 +20488,10 @@ namespace RDF
 		///	Caller should not dispose the list
 		///	The return value always should be 0, if not something is wrong in the way this property is called.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetObjectProperty")]
+		[DllImport(libengine, EntryPoint = "GetObjectProperty")]
 		public static extern Int64 x86_GetObjectProperty(Int64 rdfsResource, Int64 owlObjectProperty, out IntPtr values, out Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "GetObjectProperty")]
+		[DllImport(libengine, EntryPoint = "GetObjectProperty")]
 		public static extern Int64 x64_GetObjectProperty(Int64 rdfsResource, Int64 owlObjectProperty, out IntPtr values, out Int64 card);
 
 		public static Int64 GetObjectProperty(Int64 rdfsResource, Int64 owlObjectProperty, out IntPtr values, out Int64 card)
@@ -20520,7 +20528,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetObjectPropertyEx                                     (https://rdf.bg/gkdoc/CS64/GetObjectPropertyEx.html)
+		///		GetObjectPropertyEx                                     (https://rdf.bg/gkdoc/index.html?topic=GetObjectPropertyEx&lang=CS64)
 		///
 		///	This function gets the value(s) of a certain property
 		///	in the context of an instance.
@@ -20532,10 +20540,10 @@ namespace RDF
 		///	This call has the same behavior as GetObjectProperty, however needs to be
 		///	used in case properties are exchanged as a successive series of integers.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetObjectPropertyEx")]
+		[DllImport(libengine, EntryPoint = "GetObjectPropertyEx")]
 		public static extern Int64 x86_GetObjectPropertyEx(Int64 model, Int64 rdfsResource, Int64 owlObjectProperty, out IntPtr values, out Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "GetObjectPropertyEx")]
+		[DllImport(libengine, EntryPoint = "GetObjectPropertyEx")]
 		public static extern Int64 x64_GetObjectPropertyEx(Int64 model, Int64 rdfsResource, Int64 owlObjectProperty, out IntPtr values, out Int64 card);
 
 		public static Int64 GetObjectPropertyEx(Int64 model, Int64 rdfsResource, Int64 owlObjectProperty, out IntPtr values, out Int64 card)
@@ -20554,7 +20562,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		CreateInstanceInContextStructure                        (https://rdf.bg/gkdoc/CS64/CreateInstanceInContextStructure.html)
+		///		CreateInstanceInContextStructure                        (https://rdf.bg/gkdoc/index.html?topic=CreateInstanceInContextStructure&lang=CS64)
 		///
 		///	InstanceInContext structures give you more detailed information about
 		///	individual parts of the geometry of a certain instance visualized.
@@ -20562,10 +20570,10 @@ namespace RDF
 		///	InstanceInContext structures are updated dynamically when the geometry
 		///	structure is updated.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "CreateInstanceInContextStructure")]
+		[DllImport(libengine, EntryPoint = "CreateInstanceInContextStructure")]
 		public static extern Int64 x86_CreateInstanceInContextStructure(Int64 owlInstance);
 
-		[DllImport(enginedll, EntryPoint = "CreateInstanceInContextStructure")]
+		[DllImport(libengine, EntryPoint = "CreateInstanceInContextStructure")]
 		public static extern Int64 x64_CreateInstanceInContextStructure(Int64 owlInstance);
 
 		public static Int64 CreateInstanceInContextStructure(Int64 owlInstance)
@@ -20582,23 +20590,23 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		DestroyInstanceInContextStructure                       (https://rdf.bg/gkdoc/CS64/DestroyInstanceInContextStructure.html)
+		///		DestroyInstanceInContextStructure                       (https://rdf.bg/gkdoc/index.html?topic=DestroyInstanceInContextStructure&lang=CS64)
 		///
 		///	InstanceInContext structures are updated dynamically and therefore even while the cost
 		///	in performance and memory is limited it is advised to destroy structures as soon
 		///	as they are obsolete.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "DestroyInstanceInContextStructure")]
+		[DllImport(libengine, EntryPoint = "DestroyInstanceInContextStructure")]
 		public static extern void DestroyInstanceInContextStructure(Int64 owlInstanceInContext);
 
 		/// <summary>
-		///		InstanceInContextChild                                  (https://rdf.bg/gkdoc/CS64/InstanceInContextChild.html)
+		///		InstanceInContextChild                                  (https://rdf.bg/gkdoc/index.html?topic=InstanceInContextChild&lang=CS64)
 		///
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "InstanceInContextChild")]
+		[DllImport(libengine, EntryPoint = "InstanceInContextChild")]
 		public static extern Int64 x86_InstanceInContextChild(Int64 owlInstanceInContext);
 
-		[DllImport(enginedll, EntryPoint = "InstanceInContextChild")]
+		[DllImport(libengine, EntryPoint = "InstanceInContextChild")]
 		public static extern Int64 x64_InstanceInContextChild(Int64 owlInstanceInContext);
 
 		public static Int64 InstanceInContextChild(Int64 owlInstanceInContext)
@@ -20615,13 +20623,13 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		InstanceInContextNext                                   (https://rdf.bg/gkdoc/CS64/InstanceInContextNext.html)
+		///		InstanceInContextNext                                   (https://rdf.bg/gkdoc/index.html?topic=InstanceInContextNext&lang=CS64)
 		///
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "InstanceInContextNext")]
+		[DllImport(libengine, EntryPoint = "InstanceInContextNext")]
 		public static extern Int64 x86_InstanceInContextNext(Int64 owlInstanceInContext);
 
-		[DllImport(enginedll, EntryPoint = "InstanceInContextNext")]
+		[DllImport(libengine, EntryPoint = "InstanceInContextNext")]
 		public static extern Int64 x64_InstanceInContextNext(Int64 owlInstanceInContext);
 
 		public static Int64 InstanceInContextNext(Int64 owlInstanceInContext)
@@ -20638,13 +20646,13 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		InstanceInContextIsUpdated                              (https://rdf.bg/gkdoc/CS64/InstanceInContextIsUpdated.html)
+		///		InstanceInContextIsUpdated                              (https://rdf.bg/gkdoc/index.html?topic=InstanceInContextIsUpdated&lang=CS64)
 		///
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "InstanceInContextIsUpdated")]
+		[DllImport(libengine, EntryPoint = "InstanceInContextIsUpdated")]
 		public static extern Int64 x86_InstanceInContextIsUpdated(Int64 owlInstanceInContext);
 
-		[DllImport(enginedll, EntryPoint = "InstanceInContextIsUpdated")]
+		[DllImport(libengine, EntryPoint = "InstanceInContextIsUpdated")]
 		public static extern Int64 x64_InstanceInContextIsUpdated(Int64 owlInstanceInContext);
 
 		public static Int64 InstanceInContextIsUpdated(Int64 owlInstanceInContext)
@@ -20661,17 +20669,17 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		RemoveInstance                                          (https://rdf.bg/gkdoc/CS64/RemoveInstance.html)
+		///		RemoveInstance                                          (https://rdf.bg/gkdoc/index.html?topic=RemoveInstance&lang=CS64)
 		///
 		///	This function removes an instance from the internal structure.
 		///	In case copies are created by the host this function checks if all
 		///	copies are removed otherwise the instance will stay available.
 		///	Return value is 0 if everything went ok and positive in case of an error
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "RemoveInstance")]
+		[DllImport(libengine, EntryPoint = "RemoveInstance")]
 		public static extern Int64 x86_RemoveInstance(Int64 owlInstance);
 
-		[DllImport(enginedll, EntryPoint = "RemoveInstance")]
+		[DllImport(libengine, EntryPoint = "RemoveInstance")]
 		public static extern Int64 x64_RemoveInstance(Int64 owlInstance);
 
 		public static Int64 RemoveInstance(Int64 owlInstance)
@@ -20688,7 +20696,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		RemoveInstanceRecursively                               (https://rdf.bg/gkdoc/CS64/RemoveInstanceRecursively.html)
+		///		RemoveInstanceRecursively                               (https://rdf.bg/gkdoc/index.html?topic=RemoveInstanceRecursively&lang=CS64)
 		///
 		///	This function removes an instance recursively from the internal structure.
 		///	In case checkInverseRelations is non-zero only instances that are not referenced
@@ -20696,10 +20704,10 @@ namespace RDF
 		///
 		///	Return value is total number of removed instances
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "RemoveInstanceRecursively")]
+		[DllImport(libengine, EntryPoint = "RemoveInstanceRecursively")]
 		public static extern Int64 x86_RemoveInstanceRecursively(Int64 owlInstance);
 
-		[DllImport(enginedll, EntryPoint = "RemoveInstanceRecursively")]
+		[DllImport(libengine, EntryPoint = "RemoveInstanceRecursively")]
 		public static extern Int64 x64_RemoveInstanceRecursively(Int64 owlInstance);
 
 		public static Int64 RemoveInstanceRecursively(Int64 owlInstance)
@@ -20716,16 +20724,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		RemoveInstances                                         (https://rdf.bg/gkdoc/CS64/RemoveInstances.html)
+		///		RemoveInstances                                         (https://rdf.bg/gkdoc/index.html?topic=RemoveInstances&lang=CS64)
 		///
 		///	This function removes all available instances for the given model 
 		///	from the internal structure.
 		///	Return value is the number of removed instances.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "RemoveInstances")]
+		[DllImport(libengine, EntryPoint = "RemoveInstances")]
 		public static extern Int64 x86_RemoveInstances(Int64 model);
 
-		[DllImport(enginedll, EntryPoint = "RemoveInstances")]
+		[DllImport(libengine, EntryPoint = "RemoveInstances")]
 		public static extern Int64 x64_RemoveInstances(Int64 model);
 
 		public static Int64 RemoveInstances(Int64 model)
@@ -20742,16 +20750,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		IsInstance                                              (https://rdf.bg/gkdoc/CS64/IsInstance.html)
+		///		IsInstance                                              (https://rdf.bg/gkdoc/index.html?topic=IsInstance&lang=CS64)
 		///
 		///	Returns OwlInstance if the argument rdfsResource is an actual active instance in an active model. It returns 0 in all other cases,
 		///	i.e. this could mean the model is already closed, the instance is inactive or removed or the session is closed.
 		///	It could also mean it represents a handle to another resource, for example a class, property or model.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "IsInstance")]
+		[DllImport(libengine, EntryPoint = "IsInstance")]
 		public static extern Int64 x86_IsInstance(Int64 rdfsResource);
 
-		[DllImport(enginedll, EntryPoint = "IsInstance")]
+		[DllImport(libengine, EntryPoint = "IsInstance")]
 		public static extern Int64 x64_IsInstance(Int64 rdfsResource);
 
 		public static Int64 IsInstance(Int64 rdfsResource)
@@ -20768,7 +20776,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		IsKindOfClass                                           (https://rdf.bg/gkdoc/CS64/IsKindOfClass.html)
+		///		IsKindOfClass                                           (https://rdf.bg/gkdoc/index.html?topic=IsKindOfClass&lang=CS64)
 		///
 		///	...
 		/// </summary>
@@ -20787,7 +20795,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		IsInstanceOfClass                                       (https://rdf.bg/gkdoc/CS64/IsInstanceOfClass.html)
+		///		IsInstanceOfClass                                       (https://rdf.bg/gkdoc/index.html?topic=IsInstanceOfClass&lang=CS64)
 		///
 		///	...
 		/// </summary>
@@ -20802,7 +20810,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		IsInstanceOfClassExact                                  (https://rdf.bg/gkdoc/CS64/IsInstanceOfClassExact.html)
+		///		IsInstanceOfClassExact                                  (https://rdf.bg/gkdoc/index.html?topic=IsInstanceOfClassExact&lang=CS64)
 		///
 		///	...
 		/// </summary>
@@ -20821,7 +20829,7 @@ namespace RDF
 		//
 
 		/// <summary>
-		///		CalculateInstance                                       (https://rdf.bg/gkdoc/CS64/CalculateInstance.html)
+		///		CalculateInstance                                       (https://rdf.bg/gkdoc/index.html?topic=CalculateInstance&lang=CS64)
 		///
 		///	This function prepares the content to be ready so the buffers can be filled.
 		///	It returns the minimum size the buffers should be. This is only the case
@@ -20830,10 +20838,10 @@ namespace RDF
 		///	Note: This function needs to be called directly before UpdateVertexBuffer(),
 		///		  UpdateIndexBuffer() and UpdateTransformationBuffer().
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "CalculateInstance")]
+		[DllImport(libengine, EntryPoint = "CalculateInstance")]
 		public static extern Int64 x86_CalculateInstance(Int64 owlInstance, out Int64 vertexBufferSize, out Int64 indexBufferSize, out Int64 transformationBufferSize);
 
-		[DllImport(enginedll, EntryPoint = "CalculateInstance")]
+		[DllImport(libengine, EntryPoint = "CalculateInstance")]
 		public static extern Int64 x64_CalculateInstance(Int64 owlInstance, out Int64 vertexBufferSize, out Int64 indexBufferSize, out Int64 transformationBufferSize);
 
 		public static Int64 CalculateInstance(Int64 owlInstance, out Int64 vertexBufferSize, out Int64 indexBufferSize, out Int64 transformationBufferSize)
@@ -20852,10 +20860,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "CalculateInstance")]
+		[DllImport(libengine, EntryPoint = "CalculateInstance")]
 		public static extern Int64 x86_CalculateInstance(Int64 owlInstance, out Int64 vertexBufferSize, out Int64 indexBufferSize, IntPtr transformationBufferSize);
 
-		[DllImport(enginedll, EntryPoint = "CalculateInstance")]
+		[DllImport(libengine, EntryPoint = "CalculateInstance")]
 		public static extern Int64 x64_CalculateInstance(Int64 owlInstance, out Int64 vertexBufferSize, out Int64 indexBufferSize, IntPtr transformationBufferSize);
 
 		public static Int64 CalculateInstance(Int64 owlInstance, out Int64 vertexBufferSize, out Int64 indexBufferSize, IntPtr transformationBufferSize)
@@ -20873,10 +20881,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "CalculateInstance")]
+		[DllImport(libengine, EntryPoint = "CalculateInstance")]
 		public static extern Int64 x86_CalculateInstance(Int64 owlInstance, out Int64 vertexBufferSize, IntPtr indexBufferSize, out Int64 transformationBufferSize);
 
-		[DllImport(enginedll, EntryPoint = "CalculateInstance")]
+		[DllImport(libengine, EntryPoint = "CalculateInstance")]
 		public static extern Int64 x64_CalculateInstance(Int64 owlInstance, out Int64 vertexBufferSize, IntPtr indexBufferSize, out Int64 transformationBufferSize);
 
 		public static Int64 CalculateInstance(Int64 owlInstance, out Int64 vertexBufferSize, IntPtr indexBufferSize, out Int64 transformationBufferSize)
@@ -20894,10 +20902,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "CalculateInstance")]
+		[DllImport(libengine, EntryPoint = "CalculateInstance")]
 		public static extern Int64 x86_CalculateInstance(Int64 owlInstance, out Int64 vertexBufferSize, IntPtr indexBufferSize, IntPtr transformationBufferSize);
 
-		[DllImport(enginedll, EntryPoint = "CalculateInstance")]
+		[DllImport(libengine, EntryPoint = "CalculateInstance")]
 		public static extern Int64 x64_CalculateInstance(Int64 owlInstance, out Int64 vertexBufferSize, IntPtr indexBufferSize, IntPtr transformationBufferSize);
 
 		public static Int64 CalculateInstance(Int64 owlInstance, out Int64 vertexBufferSize, IntPtr indexBufferSize, IntPtr transformationBufferSize)
@@ -20914,10 +20922,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "CalculateInstance")]
+		[DllImport(libengine, EntryPoint = "CalculateInstance")]
 		public static extern Int64 x86_CalculateInstance(Int64 owlInstance, IntPtr vertexBufferSize, out Int64 indexBufferSize, out Int64 transformationBufferSize);
 
-		[DllImport(enginedll, EntryPoint = "CalculateInstance")]
+		[DllImport(libengine, EntryPoint = "CalculateInstance")]
 		public static extern Int64 x64_CalculateInstance(Int64 owlInstance, IntPtr vertexBufferSize, out Int64 indexBufferSize, out Int64 transformationBufferSize);
 
 		public static Int64 CalculateInstance(Int64 owlInstance, IntPtr vertexBufferSize, out Int64 indexBufferSize, out Int64 transformationBufferSize)
@@ -20935,10 +20943,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "CalculateInstance")]
+		[DllImport(libengine, EntryPoint = "CalculateInstance")]
 		public static extern Int64 x86_CalculateInstance(Int64 owlInstance, IntPtr vertexBufferSize, out Int64 indexBufferSize, IntPtr transformationBufferSize);
 
-		[DllImport(enginedll, EntryPoint = "CalculateInstance")]
+		[DllImport(libengine, EntryPoint = "CalculateInstance")]
 		public static extern Int64 x64_CalculateInstance(Int64 owlInstance, IntPtr vertexBufferSize, out Int64 indexBufferSize, IntPtr transformationBufferSize);
 
 		public static Int64 CalculateInstance(Int64 owlInstance, IntPtr vertexBufferSize, out Int64 indexBufferSize, IntPtr transformationBufferSize)
@@ -20955,10 +20963,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "CalculateInstance")]
+		[DllImport(libengine, EntryPoint = "CalculateInstance")]
 		public static extern Int64 x86_CalculateInstance(Int64 owlInstance, IntPtr vertexBufferSize, IntPtr indexBufferSize, out Int64 transformationBufferSize);
 
-		[DllImport(enginedll, EntryPoint = "CalculateInstance")]
+		[DllImport(libengine, EntryPoint = "CalculateInstance")]
 		public static extern Int64 x64_CalculateInstance(Int64 owlInstance, IntPtr vertexBufferSize, IntPtr indexBufferSize, out Int64 transformationBufferSize);
 
 		public static Int64 CalculateInstance(Int64 owlInstance, IntPtr vertexBufferSize, IntPtr indexBufferSize, out Int64 transformationBufferSize)
@@ -20975,10 +20983,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "CalculateInstance")]
+		[DllImport(libengine, EntryPoint = "CalculateInstance")]
 		public static extern Int64 x86_CalculateInstance(Int64 owlInstance, IntPtr vertexBufferSize, IntPtr indexBufferSize, IntPtr transformationBufferSize);
 
-		[DllImport(enginedll, EntryPoint = "CalculateInstance")]
+		[DllImport(libengine, EntryPoint = "CalculateInstance")]
 		public static extern Int64 x64_CalculateInstance(Int64 owlInstance, IntPtr vertexBufferSize, IntPtr indexBufferSize, IntPtr transformationBufferSize);
 
 		public static Int64 CalculateInstance(Int64 owlInstance, IntPtr vertexBufferSize, IntPtr indexBufferSize, IntPtr transformationBufferSize)
@@ -21000,7 +21008,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		UpdateInstance                                          (https://rdf.bg/gkdoc/CS64/UpdateInstance.html)
+		///		UpdateInstance                                          (https://rdf.bg/gkdoc/index.html?topic=UpdateInstance&lang=CS64)
 		///
 		///	This function prepares the content to be ready without filling the buffers
 		///	as done within CalculateInstance(). CalculateInstance calls this function as a start.
@@ -21008,10 +21016,10 @@ namespace RDF
 		///	For example the coordinates values of a MultiplicationMatrix will be set if the array is
 		///	defined.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "UpdateInstance")]
+		[DllImport(libengine, EntryPoint = "UpdateInstance")]
 		public static extern Int64 x86_UpdateInstance(Int64 owlInstance);
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstance")]
+		[DllImport(libengine, EntryPoint = "UpdateInstance")]
 		public static extern Int64 x64_UpdateInstance(Int64 owlInstance);
 
 		public static Int64 UpdateInstance(Int64 owlInstance)
@@ -21028,18 +21036,18 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		IsUpToDate                                              (https://rdf.bg/gkdoc/CS64/IsUpToDate.html)
+		///		IsUpToDate                                              (https://rdf.bg/gkdoc/index.html?topic=IsUpToDate&lang=CS64)
 		///
 		///	This function returns if an instance has geometry derived and if this
 		///	geometry is still up-to-date. It could return false if geometry has never been updated
 		///	or in case a property has been updated, or a (recursively) related instance has an updated property since
 		///	last calculation of geometry.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "IsUpToDate")]
+		[DllImport(libengine, EntryPoint = "IsUpToDate")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_IsUpToDate(Int64 owlInstance);
 
-		[DllImport(enginedll, EntryPoint = "IsUpToDate")]
+		[DllImport(libengine, EntryPoint = "IsUpToDate")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_IsUpToDate(Int64 owlInstance);
 
@@ -21058,23 +21066,23 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetPropertyDerived                                      (https://rdf.bg/gkdoc/CS64/SetPropertyDerived.html)
+		///		SetPropertyDerived                                      (https://rdf.bg/gkdoc/index.html?topic=SetPropertyDerived&lang=CS64)
 		///
 		///	This function sets if the property of an instance, class or model is derived.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetPropertyDerived")]
+		[DllImport(libengine, EntryPoint = "SetPropertyDerived")]
 		public static extern void SetPropertyDerived(Int64 rdfsResource, Int64 rdfProperty, [param: MarshalAs(UnmanagedType.U1)] bool derived);
 
 		/// <summary>
-		///		GetPropertyDerived                                      (https://rdf.bg/gkdoc/CS64/GetPropertyDerived.html)
+		///		GetPropertyDerived                                      (https://rdf.bg/gkdoc/index.html?topic=GetPropertyDerived&lang=CS64)
 		///
 		///	This function returns true if instance, class or model has the property set as derived.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetPropertyDerived")]
+		[DllImport(libengine, EntryPoint = "GetPropertyDerived")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_GetPropertyDerived(Int64 rdfsResource, Int64 rdfProperty);
 
-		[DllImport(enginedll, EntryPoint = "GetPropertyDerived")]
+		[DllImport(libengine, EntryPoint = "GetPropertyDerived")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_GetPropertyDerived(Int64 rdfsResource, Int64 rdfProperty);
 
@@ -21093,16 +21101,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetClassModificationMark                                (https://rdf.bg/gkdoc/CS64/GetClassModificationMark.html)
+		///		GetClassModificationMark                                (https://rdf.bg/gkdoc/index.html?topic=GetClassModificationMark&lang=CS64)
 		///
 		///	This function returns value that indicated class modification time but it is not the time.
 		///	If a class or any of its parents have been modified the value will increase.
 		///	If a class or any of its parents have been modified later then another the value will be bigger.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetClassModificationMark")]
+		[DllImport(libengine, EntryPoint = "GetClassModificationMark")]
 		public static extern Int64 x86_GetClassModificationMark(Int64 owlClass);
 
-		[DllImport(enginedll, EntryPoint = "GetClassModificationMark")]
+		[DllImport(libengine, EntryPoint = "GetClassModificationMark")]
 		public static extern Int64 x64_GetClassModificationMark(Int64 owlClass);
 
 		public static Int64 GetClassModificationMark(Int64 owlClass)
@@ -21119,24 +21127,24 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		UpdateClassModificationMark                             (https://rdf.bg/gkdoc/CS64/UpdateClassModificationMark.html)
+		///		UpdateClassModificationMark                             (https://rdf.bg/gkdoc/index.html?topic=UpdateClassModificationMark&lang=CS64)
 		///
 		///	This function informs class it has been changed externally.
 		///	Application may want to call it when it changed its class external reference data. 
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "UpdateClassModificationMark")]
+		[DllImport(libengine, EntryPoint = "UpdateClassModificationMark")]
 		public static extern void UpdateClassModificationMark(Int64 owlClass);
 
 		/// <summary>
-		///		InferenceInstance                                       (https://rdf.bg/gkdoc/CS64/InferenceInstance.html)
+		///		InferenceInstance                                       (https://rdf.bg/gkdoc/index.html?topic=InferenceInstance&lang=CS64)
 		///
 		///	This function fills in values that are implicitly known but not given by the user. This function
 		///	can also be used to identify default values of properties if not given.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "InferenceInstance")]
+		[DllImport(libengine, EntryPoint = "InferenceInstance")]
 		public static extern Int64 x86_InferenceInstance(Int64 owlInstance);
 
-		[DllImport(enginedll, EntryPoint = "InferenceInstance")]
+		[DllImport(libengine, EntryPoint = "InferenceInstance")]
 		public static extern Int64 x64_InferenceInstance(Int64 owlInstance);
 
 		public static Int64 InferenceInstance(Int64 owlInstance)
@@ -21153,7 +21161,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		UpdateInstanceVertexBuffer                              (https://rdf.bg/gkdoc/CS64/UpdateInstanceVertexBuffer.html)
+		///		UpdateInstanceVertexBuffer                              (https://rdf.bg/gkdoc/index.html?topic=UpdateInstanceVertexBuffer&lang=CS64)
 		///
 		///	This function should be preceded by the function CalculateInstances(),
 		///	the only allowed other API functions in between are UpdateIndexBuffer()
@@ -21164,10 +21172,10 @@ namespace RDF
 		///	from previous call, even is size is changed. This can be overruled by 
 		///	the function ClearedExternalBuffers().
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceVertexBuffer")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceVertexBuffer")]
 		public static extern Int64 x86_UpdateInstanceVertexBuffer(Int64 owlInstance, out float vertexBuffer);
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceVertexBuffer")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceVertexBuffer")]
 		public static extern Int64 x64_UpdateInstanceVertexBuffer(Int64 owlInstance, out float vertexBuffer);
 
 		public static Int64 UpdateInstanceVertexBuffer(Int64 owlInstance, out float vertexBuffer)
@@ -21184,10 +21192,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceVertexBuffer")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceVertexBuffer")]
 		public static extern Int64 x86_UpdateInstanceVertexBuffer(Int64 owlInstance, float[] vertexBuffer);
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceVertexBuffer")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceVertexBuffer")]
 		public static extern Int64 x64_UpdateInstanceVertexBuffer(Int64 owlInstance, float[] vertexBuffer);
 
 		public static Int64 UpdateInstanceVertexBuffer(Int64 owlInstance, float[] vertexBuffer)
@@ -21203,10 +21211,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceVertexBuffer")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceVertexBuffer")]
 		public static extern Int64 x86_UpdateInstanceVertexBuffer(Int64 owlInstance, out double vertexBuffer);
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceVertexBuffer")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceVertexBuffer")]
 		public static extern Int64 x64_UpdateInstanceVertexBuffer(Int64 owlInstance, out double vertexBuffer);
 
 		public static Int64 UpdateInstanceVertexBuffer(Int64 owlInstance, out double vertexBuffer)
@@ -21223,10 +21231,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceVertexBuffer")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceVertexBuffer")]
 		public static extern Int64 x86_UpdateInstanceVertexBuffer(Int64 owlInstance, [Out] double[] vertexBuffer);
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceVertexBuffer")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceVertexBuffer")]
 		public static extern Int64 x64_UpdateInstanceVertexBuffer(Int64 owlInstance, [Out] double[] vertexBuffer);
 
 		public static Int64 UpdateInstanceVertexBuffer(Int64 owlInstance, [Out] double[] vertexBuffer)
@@ -21243,17 +21251,17 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		UpdateInstanceVertexBufferTrimmed                       (https://rdf.bg/gkdoc/CS64/UpdateInstanceVertexBufferTrimmed.html)
+		///		UpdateInstanceVertexBufferTrimmed                       (https://rdf.bg/gkdoc/index.html?topic=UpdateInstanceVertexBufferTrimmed&lang=CS64)
 		///
 		///	This function is an alternative for UpdateInstanceVertexBuffer(),
 		///	in case the vertex buffer should be divided over a set of arrays
 		///	this function allows to fill part of the vertex buffer given a
 		///	certain offset and size (both calculated in vertex element count).
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceVertexBufferTrimmed")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceVertexBufferTrimmed")]
 		public static extern Int64 x86_UpdateInstanceVertexBufferTrimmed(Int64 owlInstance, out float vertexBuffer, Int64 offset, Int64 size);
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceVertexBufferTrimmed")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceVertexBufferTrimmed")]
 		public static extern Int64 x64_UpdateInstanceVertexBufferTrimmed(Int64 owlInstance, out float vertexBuffer, Int64 offset, Int64 size);
 
 		public static Int64 UpdateInstanceVertexBufferTrimmed(Int64 owlInstance, out float vertexBuffer, Int64 offset, Int64 size)
@@ -21270,10 +21278,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceVertexBufferTrimmed")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceVertexBufferTrimmed")]
 		public static extern Int64 x86_UpdateInstanceVertexBufferTrimmed(Int64 owlInstance, float[] vertexBuffer, Int64 offset, Int64 size);
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceVertexBufferTrimmed")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceVertexBufferTrimmed")]
 		public static extern Int64 x64_UpdateInstanceVertexBufferTrimmed(Int64 owlInstance, float[] vertexBuffer, Int64 offset, Int64 size);
 
 		public static Int64 UpdateInstanceVertexBufferTrimmed(Int64 owlInstance, float[] vertexBuffer, Int64 offset, Int64 size)
@@ -21289,10 +21297,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceVertexBufferTrimmed")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceVertexBufferTrimmed")]
 		public static extern Int64 x86_UpdateInstanceVertexBufferTrimmed(Int64 owlInstance, out double vertexBuffer, Int64 offset, Int64 size);
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceVertexBufferTrimmed")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceVertexBufferTrimmed")]
 		public static extern Int64 x64_UpdateInstanceVertexBufferTrimmed(Int64 owlInstance, out double vertexBuffer, Int64 offset, Int64 size);
 
 		public static Int64 UpdateInstanceVertexBufferTrimmed(Int64 owlInstance, out double vertexBuffer, Int64 offset, Int64 size)
@@ -21309,10 +21317,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceVertexBufferTrimmed")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceVertexBufferTrimmed")]
 		public static extern Int64 x86_UpdateInstanceVertexBufferTrimmed(Int64 owlInstance, [Out] double[] vertexBuffer, Int64 offset, Int64 size);
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceVertexBufferTrimmed")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceVertexBufferTrimmed")]
 		public static extern Int64 x64_UpdateInstanceVertexBufferTrimmed(Int64 owlInstance, [Out] double[] vertexBuffer, Int64 offset, Int64 size);
 
 		public static Int64 UpdateInstanceVertexBufferTrimmed(Int64 owlInstance, [Out] double[] vertexBuffer, Int64 offset, Int64 size)
@@ -21329,7 +21337,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		UpdateInstanceIndexBuffer                               (https://rdf.bg/gkdoc/CS64/UpdateInstanceIndexBuffer.html)
+		///		UpdateInstanceIndexBuffer                               (https://rdf.bg/gkdoc/index.html?topic=UpdateInstanceIndexBuffer&lang=CS64)
 		///
 		///	This function should be preceded by the function CalculateInstances(),
 		///	the only allowed other API functions in between are UpdateVertexBuffer()
@@ -21340,10 +21348,10 @@ namespace RDF
 		///	from previous call, even is size is changed. This can be overruled by 
 		///	the function ClearedExternalBuffers().
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceIndexBuffer")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceIndexBuffer")]
 		public static extern Int64 x86_UpdateInstanceIndexBuffer(Int64 owlInstance, out Int32 indexBuffer);
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceIndexBuffer")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceIndexBuffer")]
 		public static extern Int64 x64_UpdateInstanceIndexBuffer(Int64 owlInstance, out Int32 indexBuffer);
 
 		public static Int64 UpdateInstanceIndexBuffer(Int64 owlInstance, out Int32 indexBuffer)
@@ -21360,10 +21368,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceIndexBuffer")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceIndexBuffer")]
 		public static extern Int64 x86_UpdateInstanceIndexBuffer(Int64 owlInstance, Int32[] indexBuffer);
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceIndexBuffer")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceIndexBuffer")]
 		public static extern Int64 x64_UpdateInstanceIndexBuffer(Int64 owlInstance, Int32[] indexBuffer);
 
 		public static Int64 UpdateInstanceIndexBuffer(Int64 owlInstance, Int32[] indexBuffer)
@@ -21379,10 +21387,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceIndexBuffer")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceIndexBuffer")]
 		public static extern Int64 x86_UpdateInstanceIndexBuffer(Int64 owlInstance, out Int64 indexBuffer);
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceIndexBuffer")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceIndexBuffer")]
 		public static extern Int64 x64_UpdateInstanceIndexBuffer(Int64 owlInstance, out Int64 indexBuffer);
 
 		public static Int64 UpdateInstanceIndexBuffer(Int64 owlInstance, out Int64 indexBuffer)
@@ -21399,10 +21407,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceIndexBuffer")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceIndexBuffer")]
 		public static extern Int64 x86_UpdateInstanceIndexBuffer(Int64 owlInstance, Int64[] indexBuffer);
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceIndexBuffer")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceIndexBuffer")]
 		public static extern Int64 x64_UpdateInstanceIndexBuffer(Int64 owlInstance, Int64[] indexBuffer);
 
 		public static Int64 UpdateInstanceIndexBuffer(Int64 owlInstance, Int64[] indexBuffer)
@@ -21419,17 +21427,17 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		UpdateInstanceIndexBufferTrimmed                        (https://rdf.bg/gkdoc/CS64/UpdateInstanceIndexBufferTrimmed.html)
+		///		UpdateInstanceIndexBufferTrimmed                        (https://rdf.bg/gkdoc/index.html?topic=UpdateInstanceIndexBufferTrimmed&lang=CS64)
 		///
 		///	This function is an alternative for UpdateInstanceIndexBuffer(),
 		///	in case the index buffer should be divided over a set of arrays
 		///	this function allows to fill part of the index buffer given a
 		///	certain offset and size.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceIndexBufferTrimmed")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceIndexBufferTrimmed")]
 		public static extern Int64 x86_UpdateInstanceIndexBufferTrimmed(Int64 owlInstance, out Int32 indexBuffer, Int64 offset, Int64 size);
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceIndexBufferTrimmed")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceIndexBufferTrimmed")]
 		public static extern Int64 x64_UpdateInstanceIndexBufferTrimmed(Int64 owlInstance, out Int32 indexBuffer, Int64 offset, Int64 size);
 
 		public static Int64 UpdateInstanceIndexBufferTrimmed(Int64 owlInstance, out Int32 indexBuffer, Int64 offset, Int64 size)
@@ -21446,10 +21454,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceIndexBufferTrimmed")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceIndexBufferTrimmed")]
 		public static extern Int64 x86_UpdateInstanceIndexBufferTrimmed(Int64 owlInstance, Int32[] indexBuffer, Int64 offset, Int64 size);
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceIndexBufferTrimmed")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceIndexBufferTrimmed")]
 		public static extern Int64 x64_UpdateInstanceIndexBufferTrimmed(Int64 owlInstance, Int32[] indexBuffer, Int64 offset, Int64 size);
 
 		public static Int64 UpdateInstanceIndexBufferTrimmed(Int64 owlInstance, Int32[] indexBuffer, Int64 offset, Int64 size)
@@ -21465,10 +21473,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceIndexBufferTrimmed")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceIndexBufferTrimmed")]
 		public static extern Int64 x86_UpdateInstanceIndexBufferTrimmed(Int64 owlInstance, out Int64 indexBuffer, Int64 offset, Int64 size);
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceIndexBufferTrimmed")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceIndexBufferTrimmed")]
 		public static extern Int64 x64_UpdateInstanceIndexBufferTrimmed(Int64 owlInstance, out Int64 indexBuffer, Int64 offset, Int64 size);
 
 		public static Int64 UpdateInstanceIndexBufferTrimmed(Int64 owlInstance, out Int64 indexBuffer, Int64 offset, Int64 size)
@@ -21485,10 +21493,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceIndexBufferTrimmed")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceIndexBufferTrimmed")]
 		public static extern Int64 x86_UpdateInstanceIndexBufferTrimmed(Int64 owlInstance, Int64[] indexBuffer, Int64 offset, Int64 size);
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceIndexBufferTrimmed")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceIndexBufferTrimmed")]
 		public static extern Int64 x64_UpdateInstanceIndexBufferTrimmed(Int64 owlInstance, Int64[] indexBuffer, Int64 offset, Int64 size);
 
 		public static Int64 UpdateInstanceIndexBufferTrimmed(Int64 owlInstance, Int64[] indexBuffer, Int64 offset, Int64 size)
@@ -21505,7 +21513,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		UpdateInstanceTransformationBuffer                      (https://rdf.bg/gkdoc/CS64/UpdateInstanceTransformationBuffer.html)
+		///		UpdateInstanceTransformationBuffer                      (https://rdf.bg/gkdoc/index.html?topic=UpdateInstanceTransformationBuffer&lang=CS64)
 		///
 		///	This function should be preceded by the function CalculateInstances(),
 		///	the only allowed other API functions in between are UpdateVertexBuffer()
@@ -21516,10 +21524,10 @@ namespace RDF
 		///	from previous call, even is size is changed. This can be overruled by 
 		///	the function ClearedExternalBuffers().
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceTransformationBuffer")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceTransformationBuffer")]
 		public static extern Int64 x86_UpdateInstanceTransformationBuffer(Int64 owlInstance, out double transformationBuffer);
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceTransformationBuffer")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceTransformationBuffer")]
 		public static extern Int64 x64_UpdateInstanceTransformationBuffer(Int64 owlInstance, out double transformationBuffer);
 
 		public static Int64 UpdateInstanceTransformationBuffer(Int64 owlInstance, out double transformationBuffer)
@@ -21536,10 +21544,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceTransformationBuffer")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceTransformationBuffer")]
 		public static extern Int64 x86_UpdateInstanceTransformationBuffer(Int64 owlInstance, [Out] double[] transformationBuffer);
 
-		[DllImport(enginedll, EntryPoint = "UpdateInstanceTransformationBuffer")]
+		[DllImport(libengine, EntryPoint = "UpdateInstanceTransformationBuffer")]
 		public static extern Int64 x64_UpdateInstanceTransformationBuffer(Int64 owlInstance, [Out] double[] transformationBuffer);
 
 		public static Int64 UpdateInstanceTransformationBuffer(Int64 owlInstance, [Out] double[] transformationBuffer)
@@ -21556,7 +21564,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		ClearedInstanceExternalBuffers                          (https://rdf.bg/gkdoc/CS64/ClearedInstanceExternalBuffers.html)
+		///		ClearedInstanceExternalBuffers                          (https://rdf.bg/gkdoc/index.html?topic=ClearedInstanceExternalBuffers&lang=CS64)
 		///
 		///	This function tells the engine that all buffers have no memory of earlier filling 
 		///	for a certain instance.
@@ -21564,29 +21572,29 @@ namespace RDF
 		///	functions UpdateVertexBuffer(), UpdateIndexBuffer() and/or transformationBuffer()
 		///	are called for this specific instance.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "ClearedInstanceExternalBuffers")]
+		[DllImport(libengine, EntryPoint = "ClearedInstanceExternalBuffers")]
 		public static extern void ClearedInstanceExternalBuffers(Int64 owlInstance);
 
 		/// <summary>
-		///		ClearedExternalBuffers                                  (https://rdf.bg/gkdoc/CS64/ClearedExternalBuffers.html)
+		///		ClearedExternalBuffers                                  (https://rdf.bg/gkdoc/index.html?topic=ClearedExternalBuffers&lang=CS64)
 		///
 		///	This function tells the engine that all buffers have no memory of earlier filling.
 		///	This means that even when buffer content didn't changed it will be updated when
 		///	functions UpdateVertexBuffer(), UpdateIndexBuffer() and/or transformationBuffer()
 		///	are called.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "ClearedExternalBuffers")]
+		[DllImport(libengine, EntryPoint = "ClearedExternalBuffers")]
 		public static extern void ClearedExternalBuffers(Int64 model);
 
 		/// <summary>
-		///		GetConceptualFaceCnt                                    (https://rdf.bg/gkdoc/CS64/GetConceptualFaceCnt.html)
+		///		GetConceptualFaceCnt                                    (https://rdf.bg/gkdoc/index.html?topic=GetConceptualFaceCnt&lang=CS64)
 		///
 		///	This function returns the number of conceptual faces for a certain instance.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceCnt")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceCnt")]
 		public static extern Int64 x86_GetConceptualFaceCnt(Int64 owlInstance);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceCnt")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceCnt")]
 		public static extern Int64 x64_GetConceptualFaceCnt(Int64 owlInstance);
 
 		public static Int64 GetConceptualFaceCnt(Int64 owlInstance)
@@ -21603,7 +21611,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetConceptualFaceDiscriminator                          (https://rdf.bg/gkdoc/CS64/GetConceptualFaceDiscriminator.html)
+		///		GetConceptualFaceDiscriminator                          (https://rdf.bg/gkdoc/index.html?topic=GetConceptualFaceDiscriminator&lang=CS64)
 		///
 		///	This function returns a unique name for the conceptualFace.
 		///	The name will be the same for each recalculation of the geometry.
@@ -21613,10 +21621,10 @@ namespace RDF
 		///	Note: This allows to keep track of conceptual faces if te number of conceptual faces changes.
 		///	For example in case of a boolean operation where the type of placement of objects is changing. 
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceDiscriminator")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceDiscriminator")]
 		public static extern IntPtr x86_GetConceptualFaceDiscriminator(Int64 owlInstance, Int64 index, out IntPtr name);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceDiscriminator")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceDiscriminator")]
 		public static extern IntPtr x64_GetConceptualFaceDiscriminator(Int64 owlInstance, Int64 index, out IntPtr name);
 
 		public static IntPtr GetConceptualFaceDiscriminator(Int64 owlInstance, Int64 index, out IntPtr name)
@@ -21634,7 +21642,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetConceptualFaceDiscriminatorW                         (https://rdf.bg/gkdoc/CS64/GetConceptualFaceDiscriminatorW.html)
+		///		GetConceptualFaceDiscriminatorW                         (https://rdf.bg/gkdoc/index.html?topic=GetConceptualFaceDiscriminatorW&lang=CS64)
 		///
 		///	This function returns a unique name for the conceptualFace.
 		///	The name will be the same for each recalculation of the geometry.
@@ -21644,10 +21652,10 @@ namespace RDF
 		///	Note: This allows to keep track of conceptual faces if te number of conceptual faces changes.
 		///	For example in case of a boolean operation where the type of placement of objects is changing. 
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceDiscriminatorW")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceDiscriminatorW")]
 		public static extern IntPtr x86_GetConceptualFaceDiscriminatorW(Int64 owlInstance, Int64 index, out IntPtr name);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceDiscriminatorW")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceDiscriminatorW")]
 		public static extern IntPtr x64_GetConceptualFaceDiscriminatorW(Int64 owlInstance, Int64 index, out IntPtr name);
 
 		public static IntPtr GetConceptualFaceDiscriminatorW(Int64 owlInstance, Int64 index, out IntPtr name)
@@ -21665,16 +21673,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetConceptualFace                                       (https://rdf.bg/gkdoc/CS64/GetConceptualFace.html)
+		///		GetConceptualFace                                       (https://rdf.bg/gkdoc/index.html?topic=GetConceptualFace&lang=CS64)
 		///
 		///	This function returns a handle to the conceptual face. Be aware that different
 		///	instances can return the same handles (however with possible different startIndices and noIndicesTriangles).
 		///	Argument index should be at least zero and smaller then return value of GetConceptualFaceCnt().
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -21700,10 +21708,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -21727,10 +21735,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -21754,10 +21762,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -21779,10 +21787,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -21806,10 +21814,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -21831,10 +21839,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -21856,10 +21864,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -21879,10 +21887,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -21906,10 +21914,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -21931,10 +21939,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -21956,10 +21964,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -21979,10 +21987,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -22004,10 +22012,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -22027,10 +22035,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -22050,10 +22058,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -22071,10 +22079,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -22098,10 +22106,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -22123,10 +22131,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -22148,10 +22156,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -22171,10 +22179,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -22196,10 +22204,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -22219,10 +22227,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -22242,10 +22250,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -22263,10 +22271,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -22288,10 +22296,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -22311,10 +22319,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -22334,10 +22342,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -22355,10 +22363,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -22378,10 +22386,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -22399,10 +22407,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -22420,10 +22428,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x86_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFace")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFace")]
 		public static extern Int64 x64_GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFace(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -22450,7 +22458,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetConceptualFaceMatrix                                 (https://rdf.bg/gkdoc/CS64/GetConceptualFaceMatrix.html)
+		///		GetConceptualFaceMatrix                                 (https://rdf.bg/gkdoc/index.html?topic=GetConceptualFaceMatrix&lang=CS64)
 		///
 		///	This function returns the transformation matrix of the conceptual face.
 		///
@@ -22458,10 +22466,10 @@ namespace RDF
 		///
 		///	In case matrix is not allocated by the host the matrix is outdated the moment the same call is called again.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceMatrix")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceMatrix")]
 		public static extern double[] x86_GetConceptualFaceMatrix(Int64 owlInstance, Int64 index, out double matrix);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceMatrix")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceMatrix")]
 		public static extern double[] x64_GetConceptualFaceMatrix(Int64 owlInstance, Int64 index, out double matrix);
 
 		public static double[] GetConceptualFaceMatrix(Int64 owlInstance, Int64 index, out double matrix)
@@ -22478,10 +22486,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceMatrix")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceMatrix")]
 		public static extern double[] x86_GetConceptualFaceMatrix(Int64 owlInstance, Int64 index, [Out] double[] matrix);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceMatrix")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceMatrix")]
 		public static extern double[] x64_GetConceptualFaceMatrix(Int64 owlInstance, Int64 index, [Out] double[] matrix);
 
 		public static double[] GetConceptualFaceMatrix(Int64 owlInstance, Int64 index, [Out] double[] matrix)
@@ -22498,15 +22506,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetConceptualFaceMaterial                               (https://rdf.bg/gkdoc/CS64/GetConceptualFaceMaterial.html)
+		///		GetConceptualFaceMaterial                               (https://rdf.bg/gkdoc/index.html?topic=GetConceptualFaceMaterial&lang=CS64)
 		///
 		///	This function returns the material instance relevant for this
 		///	conceptual face.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceMaterial")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceMaterial")]
 		public static extern Int64 x86_GetConceptualFaceMaterial(Int64 conceptualFace);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceMaterial")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceMaterial")]
 		public static extern Int64 x64_GetConceptualFaceMaterial(Int64 conceptualFace);
 
 		public static Int64 GetConceptualFaceMaterial(Int64 conceptualFace)
@@ -22523,15 +22531,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetConceptualFaceOriginCnt                              (https://rdf.bg/gkdoc/CS64/GetConceptualFaceOriginCnt.html)
+		///		GetConceptualFaceOriginCnt                              (https://rdf.bg/gkdoc/index.html?topic=GetConceptualFaceOriginCnt&lang=CS64)
 		///
 		///	This function returns the number of instances that are the source primitive/concept
 		///	for this conceptual face.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceOriginCnt")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceOriginCnt")]
 		public static extern Int64 x86_GetConceptualFaceOriginCnt(Int64 conceptualFace);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceOriginCnt")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceOriginCnt")]
 		public static extern Int64 x64_GetConceptualFaceOriginCnt(Int64 conceptualFace);
 
 		public static Int64 GetConceptualFaceOriginCnt(Int64 conceptualFace)
@@ -22548,15 +22556,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetConceptualFaceOrigin                                 (https://rdf.bg/gkdoc/CS64/GetConceptualFaceOrigin.html)
+		///		GetConceptualFaceOrigin                                 (https://rdf.bg/gkdoc/index.html?topic=GetConceptualFaceOrigin&lang=CS64)
 		///
 		///	This function returns a handle to the instance that is the source primitive/concept
 		///	for this conceptual face.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceOrigin")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceOrigin")]
 		public static extern Int64 x86_GetConceptualFaceOrigin(Int64 conceptualFace, Int64 index);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceOrigin")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceOrigin")]
 		public static extern Int64 x64_GetConceptualFaceOrigin(Int64 conceptualFace, Int64 index);
 
 		public static Int64 GetConceptualFaceOrigin(Int64 conceptualFace, Int64 index)
@@ -22573,23 +22581,23 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetConceptualFaceOriginEx                               (https://rdf.bg/gkdoc/CS64/GetConceptualFaceOriginEx.html)
+		///		GetConceptualFaceOriginEx                               (https://rdf.bg/gkdoc/index.html?topic=GetConceptualFaceOriginEx&lang=CS64)
 		///
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceOriginEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceOriginEx")]
 		public static extern void GetConceptualFaceOriginEx(Int64 conceptualFace, Int64 index, out Int64 originatingOwlInstance, out Int64 originatingConceptualFace);
 
 		/// <summary>
-		///		GetConceptualFaceXYZ2UV                                 (https://rdf.bg/gkdoc/CS64/GetConceptualFaceXYZ2UV.html)
+		///		GetConceptualFaceXYZ2UV                                 (https://rdf.bg/gkdoc/index.html?topic=GetConceptualFaceXYZ2UV&lang=CS64)
 		///
 		///	This function returns UV coordinates for a specific conceptualFace given its real world coordinates.
 		///	The UV coordinates are expected to be both (inclusive) between 0. and 1., i.e. [0..1].
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceXYZ2UV")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceXYZ2UV")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_GetConceptualFaceXYZ2UV(Int64 owlInstance, Int64 index, out double u, out double v, double x, double y, double z);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceXYZ2UV")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceXYZ2UV")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_GetConceptualFaceXYZ2UV(Int64 owlInstance, Int64 index, out double u, out double v, double x, double y, double z);
 
@@ -22610,7 +22618,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetConceptualFaceUV2XYZ                                 (https://rdf.bg/gkdoc/CS64/GetConceptualFaceUV2XYZ.html)
+		///		GetConceptualFaceUV2XYZ                                 (https://rdf.bg/gkdoc/index.html?topic=GetConceptualFaceUV2XYZ&lang=CS64)
 		///
 		///	This function returns real world coordinates for a specific conceptualFace given its UV coordinates.
 		///	The UV coordinates are expected to be both (inclusive) between 0. and 1., i.e. [0..1].
@@ -22631,11 +22639,11 @@ namespace RDF
 		///	    GetConceptualFaceUV2XYZ(conceptualFace, &u, &v, x, y, z);
 		///	    GetConceptualFaceUV2XYZ(conceptualFace, &x, &y, &z, u, v);
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceUV2XYZ")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceUV2XYZ")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_GetConceptualFaceUV2XYZ(Int64 owlInstance, Int64 index, out double x, out double y, out double z, out double Nx, out double Ny, out double Nz, double u, double v);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceUV2XYZ")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceUV2XYZ")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_GetConceptualFaceUV2XYZ(Int64 owlInstance, Int64 index, out double x, out double y, out double z, out double Nx, out double Ny, out double Nz, double u, double v);
 
@@ -22660,14 +22668,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetFaceCnt                                              (https://rdf.bg/gkdoc/CS64/GetFaceCnt.html)
+		///		GetFaceCnt                                              (https://rdf.bg/gkdoc/index.html?topic=GetFaceCnt&lang=CS64)
 		///
 		///	This function returns the number of faces for a certain instance.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetFaceCnt")]
+		[DllImport(libengine, EntryPoint = "GetFaceCnt")]
 		public static extern Int64 x86_GetFaceCnt(Int64 owlInstance);
 
-		[DllImport(enginedll, EntryPoint = "GetFaceCnt")]
+		[DllImport(libengine, EntryPoint = "GetFaceCnt")]
 		public static extern Int64 x64_GetFaceCnt(Int64 owlInstance);
 
 		public static Int64 GetFaceCnt(Int64 owlInstance)
@@ -22684,26 +22692,26 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetFace                                                 (https://rdf.bg/gkdoc/CS64/GetFace.html)
+		///		GetFace                                                 (https://rdf.bg/gkdoc/index.html?topic=GetFace&lang=CS64)
 		///
 		///	This function gets the individual faces including the meta data, i.e. the number of openings within this specific face.
 		///	This call is for very dedicated use, it would be more common to iterate over the individual conceptual faces.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetFace")]
+		[DllImport(libengine, EntryPoint = "GetFace")]
 		public static extern void GetFace(Int64 owlInstance, Int64 index, out Int64 startIndex, out Int64 noOpenings);
 
 		/// <summary>
-		///		GetDependingPropertyCnt                                 (https://rdf.bg/gkdoc/CS64/GetDependingPropertyCnt.html)
+		///		GetDependingPropertyCnt                                 (https://rdf.bg/gkdoc/index.html?topic=GetDependingPropertyCnt&lang=CS64)
 		///
 		///	This function returns the number of properties that are of influence on the
 		///	location and form of the conceptualFace.
 		///
 		///	Note: BE AWARE, THIS FUNCTION EXPECTS A TREE, NOT A NETWORK, IN CASE OF A NETWORK THIS FUNCTION CAN LOCK THE ENGINE
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetDependingPropertyCnt")]
+		[DllImport(libengine, EntryPoint = "GetDependingPropertyCnt")]
 		public static extern Int64 x86_GetDependingPropertyCnt(Int64 baseOwlInstance, Int64 conceptualFace);
 
-		[DllImport(enginedll, EntryPoint = "GetDependingPropertyCnt")]
+		[DllImport(libengine, EntryPoint = "GetDependingPropertyCnt")]
 		public static extern Int64 x64_GetDependingPropertyCnt(Int64 baseOwlInstance, Int64 conceptualFace);
 
 		public static Int64 GetDependingPropertyCnt(Int64 baseOwlInstance, Int64 conceptualFace)
@@ -22720,7 +22728,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetDependingProperty                                    (https://rdf.bg/gkdoc/CS64/GetDependingProperty.html)
+		///		GetDependingProperty                                    (https://rdf.bg/gkdoc/index.html?topic=GetDependingProperty&lang=CS64)
 		///
 		///	This function returns a handle to the property that is the 'index'-th property
 		///	of influence on the form. It also returns the handle to instance this property
@@ -22731,11 +22739,11 @@ namespace RDF
 		///		  instance will be both zero.
 		///	Note: BE AWARE, THIS FUNCTION EXPECTS A TREE, NOT A NETWORK, IN CASE OF A NETWORK THIS FUNCTION CAN LOCK THE ENGINE
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetDependingProperty")]
+		[DllImport(libengine, EntryPoint = "GetDependingProperty")]
 		public static extern void GetDependingProperty(Int64 baseOwlInstance, Int64 conceptualFace, Int64 index, out Int64 owlInstance, out Int64 owlDatatypeProperty);
 
 		/// <summary>
-		///		SetFormat                                               (https://rdf.bg/gkdoc/CS64/SetFormat.html)
+		///		SetFormat                                               (https://rdf.bg/gkdoc/index.html?topic=SetFormat&lang=CS64)
 		///
 		///	This function sets the type of export format, by setting a mask
 		///		bit 0 & 1:
@@ -22875,10 +22883,10 @@ namespace RDF
 		///	2nd texture tangent		T2Tx, T2Ty, T2Tz	FORMAT_VERTEX_TEXTURE2_TANGENT (bit 30)		3
 		///	2nd texture binormal	T2BNx,T2BNy,T2BNz	FORMAT_VERTEX_TEXTURE2_BINORMAL (bit 31)	3
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetFormat")]
+		[DllImport(libengine, EntryPoint = "SetFormat")]
 		public static extern UInt64 x86_SetFormat(Int64 model, UInt64 setting, UInt64 mask);
 
-		[DllImport(enginedll, EntryPoint = "SetFormat")]
+		[DllImport(libengine, EntryPoint = "SetFormat")]
 		public static extern UInt64 x64_SetFormat(Int64 model, UInt64 setting, UInt64 mask);
 
 		public static UInt64 SetFormat(Int64 model, UInt64 setting, UInt64 mask)
@@ -22900,14 +22908,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetFormat                                               (https://rdf.bg/gkdoc/CS64/GetFormat.html)
+		///		GetFormat                                               (https://rdf.bg/gkdoc/index.html?topic=GetFormat&lang=CS64)
 		///
 		///	Returns the current format given a mask.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetFormat")]
+		[DllImport(libengine, EntryPoint = "GetFormat")]
 		public static extern UInt64 x86_GetFormat(Int64 model, UInt64 mask);
 
-		[DllImport(enginedll, EntryPoint = "GetFormat")]
+		[DllImport(libengine, EntryPoint = "GetFormat")]
 		public static extern UInt64 x64_GetFormat(Int64 model, UInt64 mask);
 
 		public static UInt64 GetFormat(Int64 model, UInt64 mask)
@@ -22929,7 +22937,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetVertexDataOffset                                     (https://rdf.bg/gkdoc/CS64/GetVertexDataOffset.html)
+		///		GetVertexDataOffset                                     (https://rdf.bg/gkdoc/index.html?topic=GetVertexDataOffset&lang=CS64)
 		///
 		///	Returns offset of the required data in a vertex elements array with the specified format settings
 		///	requiredData is one of the control vertex data bits (FORMAT_VERTEX...) or 0 to get count of all elements in vertex buffer
@@ -22942,10 +22950,10 @@ namespace RDF
 		///	If you need offset in bytes multiply by size of element.
 		///	Compare to SetFormat that returns size of vertex data in bytes.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetVertexDataOffset")]
+		[DllImport(libengine, EntryPoint = "GetVertexDataOffset")]
 		public static extern Int32 x86_GetVertexDataOffset(Int64 requiredData, Int64 setting);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexDataOffset")]
+		[DllImport(libengine, EntryPoint = "GetVertexDataOffset")]
 		public static extern Int32 x64_GetVertexDataOffset(Int64 requiredData, Int64 setting);
 
 		public static Int32 GetVertexDataOffset(Int64 requiredData, Int64 setting)
@@ -22962,7 +22970,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetBehavior                                             (https://rdf.bg/gkdoc/CS64/SetBehavior.html)
+		///		SetBehavior                                             (https://rdf.bg/gkdoc/index.html?topic=SetBehavior&lang=CS64)
 		///
 		///	This function sets the type of behavior, by setting a mask
 		///
@@ -22978,18 +22986,18 @@ namespace RDF
 		///
 		///	Note: default setting is 0000 0000 0000 0000   0000 0000 0000 0000  -  0000 0000 0000 0000   0000 0001  0000 0000 = h0000 0000 - 0000 0100 = 256
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetBehavior")]
+		[DllImport(libengine, EntryPoint = "SetBehavior")]
 		public static extern void SetBehavior(Int64 model, UInt64 setting, UInt64 mask);
 
 		/// <summary>
-		///		GetBehavior                                             (https://rdf.bg/gkdoc/CS64/GetBehavior.html)
+		///		GetBehavior                                             (https://rdf.bg/gkdoc/index.html?topic=GetBehavior&lang=CS64)
 		///
 		///	Returns the current behavior given a mask.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetBehavior")]
+		[DllImport(libengine, EntryPoint = "GetBehavior")]
 		public static extern UInt64 x86_GetBehavior(Int64 model, UInt64 mask);
 
-		[DllImport(enginedll, EntryPoint = "GetBehavior")]
+		[DllImport(libengine, EntryPoint = "GetBehavior")]
 		public static extern UInt64 x64_GetBehavior(Int64 model, UInt64 mask);
 
 		public static UInt64 GetBehavior(Int64 model, UInt64 mask)
@@ -23006,47 +23014,47 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetVertexBufferTransformation                           (https://rdf.bg/gkdoc/CS64/SetVertexBufferTransformation.html)
+		///		SetVertexBufferTransformation                           (https://rdf.bg/gkdoc/index.html?topic=SetVertexBufferTransformation&lang=CS64)
 		///
 		///	Sets the transformation for a Vertex Buffer.
 		///	The transformation will always be calculated in 64 bit, even if the vertex element size is 32 bit.
 		///	This function can be called just before updating the vertex buffer.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetVertexBufferTransformation")]
+		[DllImport(libengine, EntryPoint = "SetVertexBufferTransformation")]
 		public static extern void SetVertexBufferTransformation(Int64 model, ref double matrix);
 
-		[DllImport(enginedll, EntryPoint = "SetVertexBufferTransformation")]
+		[DllImport(libengine, EntryPoint = "SetVertexBufferTransformation")]
 		public static extern void SetVertexBufferTransformation(Int64 model, double[] matrix);
 
 		/// <summary>
-		///		GetVertexBufferTransformation                           (https://rdf.bg/gkdoc/CS64/GetVertexBufferTransformation.html)
+		///		GetVertexBufferTransformation                           (https://rdf.bg/gkdoc/index.html?topic=GetVertexBufferTransformation&lang=CS64)
 		///
 		///	Gets the transformation for a Vertex Buffer.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetVertexBufferTransformation")]
+		[DllImport(libengine, EntryPoint = "GetVertexBufferTransformation")]
 		public static extern void GetVertexBufferTransformation(Int64 model, out double matrix);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexBufferTransformation")]
+		[DllImport(libengine, EntryPoint = "GetVertexBufferTransformation")]
 		public static extern void GetVertexBufferTransformation(Int64 model, [Out] double[] matrix);
 
 		/// <summary>
-		///		SetIndexBufferOffset                                    (https://rdf.bg/gkdoc/CS64/SetIndexBufferOffset.html)
+		///		SetIndexBufferOffset                                    (https://rdf.bg/gkdoc/index.html?topic=SetIndexBufferOffset&lang=CS64)
 		///
 		///	Sets the offset for an Index Buffer.
 		///	It is important call this function before updating the vertex buffer. 
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetIndexBufferOffset")]
+		[DllImport(libengine, EntryPoint = "SetIndexBufferOffset")]
 		public static extern void SetIndexBufferOffset(Int64 model, Int64 offset);
 
 		/// <summary>
-		///		GetIndexBufferOffset                                    (https://rdf.bg/gkdoc/CS64/GetIndexBufferOffset.html)
+		///		GetIndexBufferOffset                                    (https://rdf.bg/gkdoc/index.html?topic=GetIndexBufferOffset&lang=CS64)
 		///
 		///	Gets the current offset for an Index Buffer.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetIndexBufferOffset")]
+		[DllImport(libengine, EntryPoint = "GetIndexBufferOffset")]
 		public static extern Int64 x86_GetIndexBufferOffset(Int64 model);
 
-		[DllImport(enginedll, EntryPoint = "GetIndexBufferOffset")]
+		[DllImport(libengine, EntryPoint = "GetIndexBufferOffset")]
 		public static extern Int64 x64_GetIndexBufferOffset(Int64 model);
 
 		public static Int64 GetIndexBufferOffset(Int64 model)
@@ -23063,13 +23071,13 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetVertexBufferOffset                                   (https://rdf.bg/gkdoc/CS64/SetVertexBufferOffset.html)
+		///		SetVertexBufferOffset                                   (https://rdf.bg/gkdoc/index.html?topic=SetVertexBufferOffset&lang=CS64)
 		///
 		///	Sets the offset for a Vertex Buffer.
 		///	The offset will always be calculated in 64 bit, even if the vertex element size is 32 bit.
 		///	This function can be called just before updating the vertex buffer.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetVertexBufferOffset")]
+		[DllImport(libengine, EntryPoint = "SetVertexBufferOffset")]
 		public static extern void SetVertexBufferOffset(Int64 model, double x, double y, double z);
 
 		public static void SetVertexBufferOffset(Int64 model, ref double[] offset)
@@ -23095,11 +23103,11 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetVertexBufferOffset                                   (https://rdf.bg/gkdoc/CS64/GetVertexBufferOffset.html)
+		///		GetVertexBufferOffset                                   (https://rdf.bg/gkdoc/index.html?topic=GetVertexBufferOffset&lang=CS64)
 		///
 		///	Gets the offset for a Vertex Buffer.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetVertexBufferOffset")]
+		[DllImport(libengine, EntryPoint = "GetVertexBufferOffset")]
 		public static extern void GetVertexBufferOffset(Int64 model, out double x, out double y, out double z);
 
 		public static void GetVertexBufferOffset(Int64 model, ref double[] offset)
@@ -23113,23 +23121,23 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetDefaultColor                                         (https://rdf.bg/gkdoc/CS64/SetDefaultColor.html)
+		///		SetDefaultColor                                         (https://rdf.bg/gkdoc/index.html?topic=SetDefaultColor&lang=CS64)
 		///
 		///	Set the default values for the colors defined as argument.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetDefaultColor")]
+		[DllImport(libengine, EntryPoint = "SetDefaultColor")]
 		public static extern void SetDefaultColor(Int64 model, UInt32 ambient, UInt32 diffuse, UInt32 emissive, UInt32 specular);
 
 		/// <summary>
-		///		GetDefaultColor                                         (https://rdf.bg/gkdoc/CS64/GetDefaultColor.html)
+		///		GetDefaultColor                                         (https://rdf.bg/gkdoc/index.html?topic=GetDefaultColor&lang=CS64)
 		///
 		///	Retrieve the default values for the colors defined as argument.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetDefaultColor")]
+		[DllImport(libengine, EntryPoint = "GetDefaultColor")]
 		public static extern void GetDefaultColor(Int64 model, out UInt32 ambient, out UInt32 diffuse, out UInt32 emissive, out UInt32 specular);
 
 		/// <summary>
-		///		CheckConsistency                                        (https://rdf.bg/gkdoc/CS64/CheckConsistency.html)
+		///		CheckConsistency                                        (https://rdf.bg/gkdoc/index.html?topic=CheckConsistency&lang=CS64)
 		///
 		///	This function returns information about the consistency of each instance.
 		///
@@ -23163,10 +23171,10 @@ namespace RDF
 		///	i.e. any non-zero return value in Check Consistency is an indication that something is wrong or unexpected; 
 		///	any non-zero return value in Contains is an indication that this type of geometry is expected in one of the instances; 
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "CheckConsistency")]
+		[DllImport(libengine, EntryPoint = "CheckConsistency")]
 		public static extern UInt64 x86_CheckConsistency(Int64 model, UInt64 mask);
 
-		[DllImport(enginedll, EntryPoint = "CheckConsistency")]
+		[DllImport(libengine, EntryPoint = "CheckConsistency")]
 		public static extern UInt64 x64_CheckConsistency(Int64 model, UInt64 mask);
 
 		public static UInt64 CheckConsistency(Int64 model, UInt64 mask)
@@ -23183,7 +23191,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		CheckInstanceConsistency                                (https://rdf.bg/gkdoc/CS64/CheckInstanceConsistency.html)
+		///		CheckInstanceConsistency                                (https://rdf.bg/gkdoc/index.html?topic=CheckInstanceConsistency&lang=CS64)
 		///
 		///	This function returns information about the consistency of the instance and indirectly referenced instances.
 		///
@@ -23217,10 +23225,10 @@ namespace RDF
 		///	i.e. any non-zero return value in Check Consistency is an indication that something is wrong or unexpected regarding the given instance; 
 		///	any non-zero return value in Contains is an indication that this type of geometry is expected regarding the given instance; 
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "CheckInstanceConsistency")]
+		[DllImport(libengine, EntryPoint = "CheckInstanceConsistency")]
 		public static extern UInt64 x86_CheckInstanceConsistency(Int64 owlInstance, UInt64 mask);
 
-		[DllImport(enginedll, EntryPoint = "CheckInstanceConsistency")]
+		[DllImport(libengine, EntryPoint = "CheckInstanceConsistency")]
 		public static extern UInt64 x64_CheckInstanceConsistency(Int64 owlInstance, UInt64 mask);
 
 		public static UInt64 CheckInstanceConsistency(Int64 owlInstance, UInt64 mask)
@@ -23237,16 +23245,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		IsDuplicate                                             (https://rdf.bg/gkdoc/CS64/IsDuplicate.html)
+		///		IsDuplicate                                             (https://rdf.bg/gkdoc/index.html?topic=IsDuplicate&lang=CS64)
 		///
 		///	Checks if two geometry representations are (almost) similar except for a transformation matrix and a given epsilon.
 		///	The parameter duplicateMatrix is optional and can be left to zero.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "IsDuplicate")]
+		[DllImport(libengine, EntryPoint = "IsDuplicate")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_IsDuplicate(Int64 originalOwlInstance, Int64 duplicateOwlInstance, out double duplicateMatrix, double absoluteEpsilon, double relativeEpsilon, [param: MarshalAs(UnmanagedType.U1)] bool checkMaterial);
 
-		[DllImport(enginedll, EntryPoint = "IsDuplicate")]
+		[DllImport(libengine, EntryPoint = "IsDuplicate")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_IsDuplicate(Int64 originalOwlInstance, Int64 duplicateOwlInstance, out double duplicateMatrix, double absoluteEpsilon, double relativeEpsilon, [param: MarshalAs(UnmanagedType.U1)] bool checkMaterial);
 
@@ -23265,11 +23273,11 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "IsDuplicate")]
+		[DllImport(libengine, EntryPoint = "IsDuplicate")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_IsDuplicate(Int64 originalOwlInstance, Int64 duplicateOwlInstance, [Out] double[] duplicateMatrix, double absoluteEpsilon, double relativeEpsilon, [param: MarshalAs(UnmanagedType.U1)] bool checkMaterial);
 
-		[DllImport(enginedll, EntryPoint = "IsDuplicate")]
+		[DllImport(libengine, EntryPoint = "IsDuplicate")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_IsDuplicate(Int64 originalOwlInstance, Int64 duplicateOwlInstance, [Out] double[] duplicateMatrix, double absoluteEpsilon, double relativeEpsilon, [param: MarshalAs(UnmanagedType.U1)] bool checkMaterial);
 
@@ -23292,7 +23300,7 @@ namespace RDF
 		//
 
 		/// <summary>
-		///		GetPerimeter                                            (https://rdf.bg/gkdoc/CS64/GetPerimeter.html)
+		///		GetPerimeter                                            (https://rdf.bg/gkdoc/index.html?topic=GetPerimeter&lang=CS64)
 		///
 		///	This function calculates the perimeter of an instance.
 		///
@@ -23301,10 +23309,10 @@ namespace RDF
 		///	Note: due to internal structure using already calculated vertex buffer/index buffer does not
 		///		  give any performance benefits, in opposite to GetVolume and GetArea
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetPerimeter")]
+		[DllImport(libengine, EntryPoint = "GetPerimeter")]
 		public static extern double x86_GetPerimeter(Int64 owlInstance);
 
-		[DllImport(enginedll, EntryPoint = "GetPerimeter")]
+		[DllImport(libengine, EntryPoint = "GetPerimeter")]
 		public static extern double x64_GetPerimeter(Int64 owlInstance);
 
 		public static double GetPerimeter(Int64 owlInstance)
@@ -23321,7 +23329,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetArea                                                 (https://rdf.bg/gkdoc/CS64/GetArea.html)
+		///		GetArea                                                 (https://rdf.bg/gkdoc/index.html?topic=GetArea&lang=CS64)
 		///
 		///	This function calculates the area of an instance.
 		///	For performance reasons it is beneficial to call it with vertex and index buffer when
@@ -23342,10 +23350,10 @@ namespace RDF
 		///	Note: in case precision is important and vertex buffer is 32 bit it is advised to
 		///		  set vertexBuffer and indexBuffer to 0 even if arrays are existing.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetArea")]
+		[DllImport(libengine, EntryPoint = "GetArea")]
 		public static extern double x86_GetArea(Int64 owlInstance, ref float vertexBuffer, ref Int32 indexBuffer);
 
-		[DllImport(enginedll, EntryPoint = "GetArea")]
+		[DllImport(libengine, EntryPoint = "GetArea")]
 		public static extern double x64_GetArea(Int64 owlInstance, ref float vertexBuffer, ref Int32 indexBuffer);
 
 		public static double GetArea(Int64 owlInstance, ref float vertexBuffer, ref Int32 indexBuffer)
@@ -23365,10 +23373,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetArea")]
+		[DllImport(libengine, EntryPoint = "GetArea")]
 		public static extern double x86_GetArea(Int64 owlInstance, ref float vertexBuffer, ref Int64 indexBuffer);
 
-		[DllImport(enginedll, EntryPoint = "GetArea")]
+		[DllImport(libengine, EntryPoint = "GetArea")]
 		public static extern double x64_GetArea(Int64 owlInstance, ref float vertexBuffer, ref Int64 indexBuffer);
 
 		public static double GetArea(Int64 owlInstance, ref float vertexBuffer, ref Int64 indexBuffer)
@@ -23388,10 +23396,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetArea")]
+		[DllImport(libengine, EntryPoint = "GetArea")]
 		public static extern double x86_GetArea(Int64 owlInstance, ref double vertexBuffer, ref Int32 indexBuffer);
 
-		[DllImport(enginedll, EntryPoint = "GetArea")]
+		[DllImport(libengine, EntryPoint = "GetArea")]
 		public static extern double x64_GetArea(Int64 owlInstance, ref double vertexBuffer, ref Int32 indexBuffer);
 
 		public static double GetArea(Int64 owlInstance, ref double vertexBuffer, ref Int32 indexBuffer)
@@ -23411,10 +23419,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetArea")]
+		[DllImport(libengine, EntryPoint = "GetArea")]
 		public static extern double x86_GetArea(Int64 owlInstance, ref double vertexBuffer, ref Int64 indexBuffer);
 
-		[DllImport(enginedll, EntryPoint = "GetArea")]
+		[DllImport(libengine, EntryPoint = "GetArea")]
 		public static extern double x64_GetArea(Int64 owlInstance, ref double vertexBuffer, ref Int64 indexBuffer);
 
 		public static double GetArea(Int64 owlInstance, ref double vertexBuffer, ref Int64 indexBuffer)
@@ -23434,10 +23442,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetArea")]
+		[DllImport(libengine, EntryPoint = "GetArea")]
 		public static extern double x86_GetArea(Int64 owlInstance, IntPtr vertexBuffer, IntPtr indexBuffer);
 
-		[DllImport(enginedll, EntryPoint = "GetArea")]
+		[DllImport(libengine, EntryPoint = "GetArea")]
 		public static extern double x64_GetArea(Int64 owlInstance, IntPtr vertexBuffer, IntPtr indexBuffer);
 
 		public static double GetArea(Int64 owlInstance, IntPtr vertexBuffer, IntPtr indexBuffer)
@@ -23459,7 +23467,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetVolume                                               (https://rdf.bg/gkdoc/CS64/GetVolume.html)
+		///		GetVolume                                               (https://rdf.bg/gkdoc/index.html?topic=GetVolume&lang=CS64)
 		///
 		///	This function calculates the volume of an instance.
 		///	For performance reasons it is beneficial to call it with vertex and index buffer when
@@ -23480,10 +23488,10 @@ namespace RDF
 		///	Note: in case precision is important and vertex buffer is 32 bit it is advised to
 		///		  set vertexBuffer and indexBuffer to 0 even if arrays are existing.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetVolume")]
+		[DllImport(libengine, EntryPoint = "GetVolume")]
 		public static extern double x86_GetVolume(Int64 owlInstance, ref float vertexBuffer, ref Int32 indexBuffer);
 
-		[DllImport(enginedll, EntryPoint = "GetVolume")]
+		[DllImport(libengine, EntryPoint = "GetVolume")]
 		public static extern double x64_GetVolume(Int64 owlInstance, ref float vertexBuffer, ref Int32 indexBuffer);
 
 		public static double GetVolume(Int64 owlInstance, ref float vertexBuffer, ref Int32 indexBuffer)
@@ -23503,10 +23511,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVolume")]
+		[DllImport(libengine, EntryPoint = "GetVolume")]
 		public static extern double x86_GetVolume(Int64 owlInstance, ref float vertexBuffer, ref Int64 indexBuffer);
 
-		[DllImport(enginedll, EntryPoint = "GetVolume")]
+		[DllImport(libengine, EntryPoint = "GetVolume")]
 		public static extern double x64_GetVolume(Int64 owlInstance, ref float vertexBuffer, ref Int64 indexBuffer);
 
 		public static double GetVolume(Int64 owlInstance, ref float vertexBuffer, ref Int64 indexBuffer)
@@ -23526,10 +23534,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVolume")]
+		[DllImport(libengine, EntryPoint = "GetVolume")]
 		public static extern double x86_GetVolume(Int64 owlInstance, ref double vertexBuffer, ref Int32 indexBuffer);
 
-		[DllImport(enginedll, EntryPoint = "GetVolume")]
+		[DllImport(libengine, EntryPoint = "GetVolume")]
 		public static extern double x64_GetVolume(Int64 owlInstance, ref double vertexBuffer, ref Int32 indexBuffer);
 
 		public static double GetVolume(Int64 owlInstance, ref double vertexBuffer, ref Int32 indexBuffer)
@@ -23549,10 +23557,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVolume")]
+		[DllImport(libengine, EntryPoint = "GetVolume")]
 		public static extern double x86_GetVolume(Int64 owlInstance, ref double vertexBuffer, ref Int64 indexBuffer);
 
-		[DllImport(enginedll, EntryPoint = "GetVolume")]
+		[DllImport(libengine, EntryPoint = "GetVolume")]
 		public static extern double x64_GetVolume(Int64 owlInstance, ref double vertexBuffer, ref Int64 indexBuffer);
 
 		public static double GetVolume(Int64 owlInstance, ref double vertexBuffer, ref Int64 indexBuffer)
@@ -23572,10 +23580,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVolume")]
+		[DllImport(libengine, EntryPoint = "GetVolume")]
 		public static extern double x86_GetVolume(Int64 owlInstance, IntPtr vertexBuffer, IntPtr indexBuffer);
 
-		[DllImport(enginedll, EntryPoint = "GetVolume")]
+		[DllImport(libengine, EntryPoint = "GetVolume")]
 		public static extern double x64_GetVolume(Int64 owlInstance, IntPtr vertexBuffer, IntPtr indexBuffer);
 
 		public static double GetVolume(Int64 owlInstance, IntPtr vertexBuffer, IntPtr indexBuffer)
@@ -23597,7 +23605,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetCenter                                               (https://rdf.bg/gkdoc/CS64/GetCenter.html)
+		///		GetCenter                                               (https://rdf.bg/gkdoc/index.html?topic=GetCenter&lang=CS64)
 		///
 		///	This function calculates the center of an instance.
 		///	For performance reasons it is beneficial to call it with vertex and index buffer when
@@ -23618,10 +23626,10 @@ namespace RDF
 		///	Note: in case precision is important and vertex array is 32 bit it is advised to
 		///		  set vertexBuffer and indexBuffer to 0 even if arrays are existing.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetCenter")]
+		[DllImport(libengine, EntryPoint = "GetCenter")]
 		public static extern void x86_GetCenter(Int64 owlInstance, ref float vertexBuffer, ref Int32 indexBuffer, out double center);
 
-		[DllImport(enginedll, EntryPoint = "GetCenter")]
+		[DllImport(libengine, EntryPoint = "GetCenter")]
 		public static extern void x64_GetCenter(Int64 owlInstance, ref float vertexBuffer, ref Int32 indexBuffer, out double center);
 
 		public static void GetCenter(Int64 owlInstance, ref float vertexBuffer, ref Int32 indexBuffer, out double center)
@@ -23641,10 +23649,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetCenter")]
+		[DllImport(libengine, EntryPoint = "GetCenter")]
 		public static extern void x86_GetCenter(Int64 owlInstance, ref float vertexBuffer, ref Int32 indexBuffer, [Out] double[] center);
 
-		[DllImport(enginedll, EntryPoint = "GetCenter")]
+		[DllImport(libengine, EntryPoint = "GetCenter")]
 		public static extern void x64_GetCenter(Int64 owlInstance, ref float vertexBuffer, ref Int32 indexBuffer, [Out] double[] center);
 
 		public static void GetCenter(Int64 owlInstance, ref float vertexBuffer, ref Int32 indexBuffer, [Out] double[] center)
@@ -23663,10 +23671,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetCenter")]
+		[DllImport(libengine, EntryPoint = "GetCenter")]
 		public static extern void x86_GetCenter(Int64 owlInstance, ref float vertexBuffer, ref Int64 indexBuffer, out double center);
 
-		[DllImport(enginedll, EntryPoint = "GetCenter")]
+		[DllImport(libengine, EntryPoint = "GetCenter")]
 		public static extern void x64_GetCenter(Int64 owlInstance, ref float vertexBuffer, ref Int64 indexBuffer, out double center);
 
 		public static void GetCenter(Int64 owlInstance, ref float vertexBuffer, ref Int64 indexBuffer, out double center)
@@ -23686,10 +23694,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetCenter")]
+		[DllImport(libengine, EntryPoint = "GetCenter")]
 		public static extern void x86_GetCenter(Int64 owlInstance, ref float vertexBuffer, ref Int64 indexBuffer, [Out] double[] center);
 
-		[DllImport(enginedll, EntryPoint = "GetCenter")]
+		[DllImport(libengine, EntryPoint = "GetCenter")]
 		public static extern void x64_GetCenter(Int64 owlInstance, ref float vertexBuffer, ref Int64 indexBuffer, [Out] double[] center);
 
 		public static void GetCenter(Int64 owlInstance, ref float vertexBuffer, ref Int64 indexBuffer, [Out] double[] center)
@@ -23708,10 +23716,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetCenter")]
+		[DllImport(libengine, EntryPoint = "GetCenter")]
 		public static extern void x86_GetCenter(Int64 owlInstance, ref double vertexBuffer, ref Int32 indexBuffer, out double center);
 
-		[DllImport(enginedll, EntryPoint = "GetCenter")]
+		[DllImport(libengine, EntryPoint = "GetCenter")]
 		public static extern void x64_GetCenter(Int64 owlInstance, ref double vertexBuffer, ref Int32 indexBuffer, out double center);
 
 		public static void GetCenter(Int64 owlInstance, ref double vertexBuffer, ref Int32 indexBuffer, out double center)
@@ -23731,10 +23739,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetCenter")]
+		[DllImport(libengine, EntryPoint = "GetCenter")]
 		public static extern void x86_GetCenter(Int64 owlInstance, ref double vertexBuffer, ref Int32 indexBuffer, [Out] double[] center);
 
-		[DllImport(enginedll, EntryPoint = "GetCenter")]
+		[DllImport(libengine, EntryPoint = "GetCenter")]
 		public static extern void x64_GetCenter(Int64 owlInstance, ref double vertexBuffer, ref Int32 indexBuffer, [Out] double[] center);
 
 		public static void GetCenter(Int64 owlInstance, ref double vertexBuffer, ref Int32 indexBuffer, [Out] double[] center)
@@ -23753,10 +23761,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetCenter")]
+		[DllImport(libengine, EntryPoint = "GetCenter")]
 		public static extern void x86_GetCenter(Int64 owlInstance, ref double vertexBuffer, ref Int64 indexBuffer, out double center);
 
-		[DllImport(enginedll, EntryPoint = "GetCenter")]
+		[DllImport(libengine, EntryPoint = "GetCenter")]
 		public static extern void x64_GetCenter(Int64 owlInstance, ref double vertexBuffer, ref Int64 indexBuffer, out double center);
 
 		public static void GetCenter(Int64 owlInstance, ref double vertexBuffer, ref Int64 indexBuffer, out double center)
@@ -23776,10 +23784,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetCenter")]
+		[DllImport(libengine, EntryPoint = "GetCenter")]
 		public static extern void x86_GetCenter(Int64 owlInstance, ref double vertexBuffer, ref Int64 indexBuffer, [Out] double[] center);
 
-		[DllImport(enginedll, EntryPoint = "GetCenter")]
+		[DllImport(libengine, EntryPoint = "GetCenter")]
 		public static extern void x64_GetCenter(Int64 owlInstance, ref double vertexBuffer, ref Int64 indexBuffer, [Out] double[] center);
 
 		public static void GetCenter(Int64 owlInstance, ref double vertexBuffer, ref Int64 indexBuffer, [Out] double[] center)
@@ -23798,10 +23806,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetCenter")]
+		[DllImport(libengine, EntryPoint = "GetCenter")]
 		public static extern void x86_GetCenter(Int64 owlInstance, IntPtr vertexBuffer, IntPtr indexBuffer, out double center);
 
-		[DllImport(enginedll, EntryPoint = "GetCenter")]
+		[DllImport(libengine, EntryPoint = "GetCenter")]
 		public static extern void x64_GetCenter(Int64 owlInstance, IntPtr vertexBuffer, IntPtr indexBuffer, out double center);
 
 		public static void GetCenter(Int64 owlInstance, IntPtr vertexBuffer, IntPtr indexBuffer, out double center)
@@ -23817,10 +23825,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetCenter")]
+		[DllImport(libengine, EntryPoint = "GetCenter")]
 		public static extern void x86_GetCenter(Int64 owlInstance, IntPtr vertexBuffer, IntPtr indexBuffer, [Out] double[] center);
 
-		[DllImport(enginedll, EntryPoint = "GetCenter")]
+		[DllImport(libengine, EntryPoint = "GetCenter")]
 		public static extern void x64_GetCenter(Int64 owlInstance, IntPtr vertexBuffer, IntPtr indexBuffer, [Out] double[] center);
 
 		public static void GetCenter(Int64 owlInstance, IntPtr vertexBuffer, IntPtr indexBuffer, [Out] double[] center)
@@ -23841,13 +23849,13 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetCentroid                                             (https://rdf.bg/gkdoc/CS64/GetCentroid.html)
+		///		GetCentroid                                             (https://rdf.bg/gkdoc/index.html?topic=GetCentroid&lang=CS64)
 		///
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetCentroid")]
+		[DllImport(libengine, EntryPoint = "GetCentroid")]
 		public static extern double x86_GetCentroid(Int64 owlInstance, ref float vertexBuffer, ref Int32 indexBuffer, out double centroid);
 
-		[DllImport(enginedll, EntryPoint = "GetCentroid")]
+		[DllImport(libengine, EntryPoint = "GetCentroid")]
 		public static extern double x64_GetCentroid(Int64 owlInstance, ref float vertexBuffer, ref Int32 indexBuffer, out double centroid);
 
 		public static double GetCentroid(Int64 owlInstance, ref float vertexBuffer, ref Int32 indexBuffer, out double centroid)
@@ -23868,10 +23876,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetCentroid")]
+		[DllImport(libengine, EntryPoint = "GetCentroid")]
 		public static extern double x86_GetCentroid(Int64 owlInstance, ref float vertexBuffer, ref Int32 indexBuffer, [Out] double[] centroid);
 
-		[DllImport(enginedll, EntryPoint = "GetCentroid")]
+		[DllImport(libengine, EntryPoint = "GetCentroid")]
 		public static extern double x64_GetCentroid(Int64 owlInstance, ref float vertexBuffer, ref Int32 indexBuffer, [Out] double[] centroid);
 
 		public static double GetCentroid(Int64 owlInstance, ref float vertexBuffer, ref Int32 indexBuffer, [Out] double[] centroid)
@@ -23891,10 +23899,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetCentroid")]
+		[DllImport(libengine, EntryPoint = "GetCentroid")]
 		public static extern double x86_GetCentroid(Int64 owlInstance, ref float vertexBuffer, ref Int64 indexBuffer, out double centroid);
 
-		[DllImport(enginedll, EntryPoint = "GetCentroid")]
+		[DllImport(libengine, EntryPoint = "GetCentroid")]
 		public static extern double x64_GetCentroid(Int64 owlInstance, ref float vertexBuffer, ref Int64 indexBuffer, out double centroid);
 
 		public static double GetCentroid(Int64 owlInstance, ref float vertexBuffer, ref Int64 indexBuffer, out double centroid)
@@ -23915,10 +23923,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetCentroid")]
+		[DllImport(libengine, EntryPoint = "GetCentroid")]
 		public static extern double x86_GetCentroid(Int64 owlInstance, ref float vertexBuffer, ref Int64 indexBuffer, [Out] double[] centroid);
 
-		[DllImport(enginedll, EntryPoint = "GetCentroid")]
+		[DllImport(libengine, EntryPoint = "GetCentroid")]
 		public static extern double x64_GetCentroid(Int64 owlInstance, ref float vertexBuffer, ref Int64 indexBuffer, [Out] double[] centroid);
 
 		public static double GetCentroid(Int64 owlInstance, ref float vertexBuffer, ref Int64 indexBuffer, [Out] double[] centroid)
@@ -23938,10 +23946,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetCentroid")]
+		[DllImport(libengine, EntryPoint = "GetCentroid")]
 		public static extern double x86_GetCentroid(Int64 owlInstance, ref double vertexBuffer, ref Int32 indexBuffer, out double centroid);
 
-		[DllImport(enginedll, EntryPoint = "GetCentroid")]
+		[DllImport(libengine, EntryPoint = "GetCentroid")]
 		public static extern double x64_GetCentroid(Int64 owlInstance, ref double vertexBuffer, ref Int32 indexBuffer, out double centroid);
 
 		public static double GetCentroid(Int64 owlInstance, ref double vertexBuffer, ref Int32 indexBuffer, out double centroid)
@@ -23962,10 +23970,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetCentroid")]
+		[DllImport(libengine, EntryPoint = "GetCentroid")]
 		public static extern double x86_GetCentroid(Int64 owlInstance, ref double vertexBuffer, ref Int32 indexBuffer, [Out] double[] centroid);
 
-		[DllImport(enginedll, EntryPoint = "GetCentroid")]
+		[DllImport(libengine, EntryPoint = "GetCentroid")]
 		public static extern double x64_GetCentroid(Int64 owlInstance, ref double vertexBuffer, ref Int32 indexBuffer, [Out] double[] centroid);
 
 		public static double GetCentroid(Int64 owlInstance, ref double vertexBuffer, ref Int32 indexBuffer, [Out] double[] centroid)
@@ -23985,10 +23993,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetCentroid")]
+		[DllImport(libengine, EntryPoint = "GetCentroid")]
 		public static extern double x86_GetCentroid(Int64 owlInstance, ref double vertexBuffer, ref Int64 indexBuffer, out double centroid);
 
-		[DllImport(enginedll, EntryPoint = "GetCentroid")]
+		[DllImport(libengine, EntryPoint = "GetCentroid")]
 		public static extern double x64_GetCentroid(Int64 owlInstance, ref double vertexBuffer, ref Int64 indexBuffer, out double centroid);
 
 		public static double GetCentroid(Int64 owlInstance, ref double vertexBuffer, ref Int64 indexBuffer, out double centroid)
@@ -24009,10 +24017,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetCentroid")]
+		[DllImport(libengine, EntryPoint = "GetCentroid")]
 		public static extern double x86_GetCentroid(Int64 owlInstance, ref double vertexBuffer, ref Int64 indexBuffer, [Out] double[] centroid);
 
-		[DllImport(enginedll, EntryPoint = "GetCentroid")]
+		[DllImport(libengine, EntryPoint = "GetCentroid")]
 		public static extern double x64_GetCentroid(Int64 owlInstance, ref double vertexBuffer, ref Int64 indexBuffer, [Out] double[] centroid);
 
 		public static double GetCentroid(Int64 owlInstance, ref double vertexBuffer, ref Int64 indexBuffer, [Out] double[] centroid)
@@ -24032,10 +24040,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetCentroid")]
+		[DllImport(libengine, EntryPoint = "GetCentroid")]
 		public static extern double x86_GetCentroid(Int64 owlInstance, IntPtr vertexBuffer, IntPtr indexBuffer, out double centroid);
 
-		[DllImport(enginedll, EntryPoint = "GetCentroid")]
+		[DllImport(libengine, EntryPoint = "GetCentroid")]
 		public static extern double x64_GetCentroid(Int64 owlInstance, IntPtr vertexBuffer, IntPtr indexBuffer, out double centroid);
 
 		public static double GetCentroid(Int64 owlInstance, IntPtr vertexBuffer, IntPtr indexBuffer, out double centroid)
@@ -24052,10 +24060,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetCentroid")]
+		[DllImport(libengine, EntryPoint = "GetCentroid")]
 		public static extern double x86_GetCentroid(Int64 owlInstance, IntPtr vertexBuffer, IntPtr indexBuffer, [Out] double[] centroid);
 
-		[DllImport(enginedll, EntryPoint = "GetCentroid")]
+		[DllImport(libengine, EntryPoint = "GetCentroid")]
 		public static extern double x64_GetCentroid(Int64 owlInstance, IntPtr vertexBuffer, IntPtr indexBuffer, [Out] double[] centroid);
 
 		public static double GetCentroid(Int64 owlInstance, IntPtr vertexBuffer, IntPtr indexBuffer, [Out] double[] centroid)
@@ -24077,14 +24085,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetConceptualFacePerimeter                              (https://rdf.bg/gkdoc/CS64/GetConceptualFacePerimeter.html)
+		///		GetConceptualFacePerimeter                              (https://rdf.bg/gkdoc/index.html?topic=GetConceptualFacePerimeter&lang=CS64)
 		///
 		///	This function returns the perimeter of a given Conceptual Face.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetConceptualFacePerimeter")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFacePerimeter")]
 		public static extern double x86_GetConceptualFacePerimeter(Int64 conceptualFace);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFacePerimeter")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFacePerimeter")]
 		public static extern double x64_GetConceptualFacePerimeter(Int64 conceptualFace);
 
 		public static double GetConceptualFacePerimeter(Int64 conceptualFace)
@@ -24101,15 +24109,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetConceptualFaceArea                                   (https://rdf.bg/gkdoc/CS64/GetConceptualFaceArea.html)
+		///		GetConceptualFaceArea                                   (https://rdf.bg/gkdoc/index.html?topic=GetConceptualFaceArea&lang=CS64)
 		///
 		///	This function returns the area of a given Conceptual Face. The attributes vertex buffer
 		///	and index buffer are optional but will improve performance if defined.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceArea")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceArea")]
 		public static extern double x86_GetConceptualFaceArea(Int64 conceptualFace, ref float vertexBuffer, ref Int32 indexBuffer);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceArea")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceArea")]
 		public static extern double x64_GetConceptualFaceArea(Int64 conceptualFace, ref float vertexBuffer, ref Int32 indexBuffer);
 
 		public static double GetConceptualFaceArea(Int64 conceptualFace, ref float vertexBuffer, ref Int32 indexBuffer)
@@ -24129,10 +24137,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceArea")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceArea")]
 		public static extern double x86_GetConceptualFaceArea(Int64 conceptualFace, ref float vertexBuffer, ref Int64 indexBuffer);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceArea")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceArea")]
 		public static extern double x64_GetConceptualFaceArea(Int64 conceptualFace, ref float vertexBuffer, ref Int64 indexBuffer);
 
 		public static double GetConceptualFaceArea(Int64 conceptualFace, ref float vertexBuffer, ref Int64 indexBuffer)
@@ -24152,10 +24160,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceArea")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceArea")]
 		public static extern double x86_GetConceptualFaceArea(Int64 conceptualFace, ref double vertexBuffer, ref Int32 indexBuffer);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceArea")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceArea")]
 		public static extern double x64_GetConceptualFaceArea(Int64 conceptualFace, ref double vertexBuffer, ref Int32 indexBuffer);
 
 		public static double GetConceptualFaceArea(Int64 conceptualFace, ref double vertexBuffer, ref Int32 indexBuffer)
@@ -24175,10 +24183,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceArea")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceArea")]
 		public static extern double x86_GetConceptualFaceArea(Int64 conceptualFace, ref double vertexBuffer, ref Int64 indexBuffer);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceArea")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceArea")]
 		public static extern double x64_GetConceptualFaceArea(Int64 conceptualFace, ref double vertexBuffer, ref Int64 indexBuffer);
 
 		public static double GetConceptualFaceArea(Int64 conceptualFace, ref double vertexBuffer, ref Int64 indexBuffer)
@@ -24198,10 +24206,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceArea")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceArea")]
 		public static extern double x86_GetConceptualFaceArea(Int64 conceptualFace, IntPtr vertexBuffer, IntPtr indexBuffer);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceArea")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceArea")]
 		public static extern double x64_GetConceptualFaceArea(Int64 conceptualFace, IntPtr vertexBuffer, IntPtr indexBuffer);
 
 		public static double GetConceptualFaceArea(Int64 conceptualFace, IntPtr vertexBuffer, IntPtr indexBuffer)
@@ -24223,7 +24231,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetBoundingBoxReference                                 (https://rdf.bg/gkdoc/CS64/SetBoundingBoxReference.html)
+		///		SetBoundingBoxReference                                 (https://rdf.bg/gkdoc/index.html?topic=SetBoundingBoxReference&lang=CS64)
 		///
 		///	This function passes addresses from the hosting application. This enables
 		///	the engine to update these values without extra need for API calls. This is
@@ -24234,24 +24242,24 @@ namespace RDF
 		///	The startVector is the leftundernear vector and the endVector is the 
 		///	rightupperfar vector, in all cases values are doubles (64 bit).
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetBoundingBoxReference")]
+		[DllImport(libengine, EntryPoint = "SetBoundingBoxReference")]
 		public static extern void SetBoundingBoxReference(Int64 owlInstance, out double transformationMatrix, out double startVector, out double endVector);
 
-		[DllImport(enginedll, EntryPoint = "SetBoundingBoxReference")]
+		[DllImport(libengine, EntryPoint = "SetBoundingBoxReference")]
 		public static extern void SetBoundingBoxReference(Int64 owlInstance, [Out] double[] transformationMatrix, [Out] double[] startVector, [Out] double[] endVector);
 
 		/// <summary>
-		///		GetBoundingBox                                          (https://rdf.bg/gkdoc/CS64/GetBoundingBox.html)
+		///		GetBoundingBox                                          (https://rdf.bg/gkdoc/index.html?topic=GetBoundingBox&lang=CS64)
 		///
 		///	When the transformationMatrix is given, it will fill an array of 12 double values.
 		///	When the transformationMatrix is left empty and both startVector and endVector are
 		///	given the bounding box without transformation is calculated and returned.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetBoundingBox")]
+		[DllImport(libengine, EntryPoint = "GetBoundingBox")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_GetBoundingBox(Int64 owlInstance, out double transformationMatrix, out double startVector, out double endVector);
 
-		[DllImport(enginedll, EntryPoint = "GetBoundingBox")]
+		[DllImport(libengine, EntryPoint = "GetBoundingBox")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_GetBoundingBox(Int64 owlInstance, out double transformationMatrix, out double startVector, out double endVector);
 
@@ -24272,11 +24280,11 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetBoundingBox")]
+		[DllImport(libengine, EntryPoint = "GetBoundingBox")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_GetBoundingBox(Int64 owlInstance, IntPtr transformationMatrix, out double startVector, out double endVector);
 
-		[DllImport(enginedll, EntryPoint = "GetBoundingBox")]
+		[DllImport(libengine, EntryPoint = "GetBoundingBox")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_GetBoundingBox(Int64 owlInstance, IntPtr transformationMatrix, out double startVector, out double endVector);
 
@@ -24296,11 +24304,11 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetBoundingBox")]
+		[DllImport(libengine, EntryPoint = "GetBoundingBox")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_GetBoundingBox(Int64 owlInstance, [Out] double[] transformationMatrix, [Out] double[] startVector, [Out] double[] endVector);
 
-		[DllImport(enginedll, EntryPoint = "GetBoundingBox")]
+		[DllImport(libengine, EntryPoint = "GetBoundingBox")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_GetBoundingBox(Int64 owlInstance, [Out] double[] transformationMatrix, [Out] double[] startVector, [Out] double[] endVector);
 
@@ -24318,11 +24326,11 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetBoundingBox")]
+		[DllImport(libengine, EntryPoint = "GetBoundingBox")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_GetBoundingBox(Int64 owlInstance, IntPtr transformationMatrix, [Out] double[] startVector, [Out] double[] endVector);
 
-		[DllImport(enginedll, EntryPoint = "GetBoundingBox")]
+		[DllImport(libengine, EntryPoint = "GetBoundingBox")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_GetBoundingBox(Int64 owlInstance, IntPtr transformationMatrix, [Out] double[] startVector, [Out] double[] endVector);
 
@@ -24347,7 +24355,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetRelativeTransformation                               (https://rdf.bg/gkdoc/CS64/GetRelativeTransformation.html)
+		///		GetRelativeTransformation                               (https://rdf.bg/gkdoc/index.html?topic=GetRelativeTransformation&lang=CS64)
 		///
 		///	This function returns the relative transformation matrix between two instances, i.e. in practice
 		///	this means the matrices connected to the Transformation instances in the path in between.
@@ -24355,21 +24363,21 @@ namespace RDF
 		///	otherwise the identity matrix is returned.
 		///	owlInstanceHead is allowed to be not defined, i.e. zero.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetRelativeTransformation")]
+		[DllImport(libengine, EntryPoint = "GetRelativeTransformation")]
 		public static extern void GetRelativeTransformation(Int64 owlInstanceHead, Int64 owlInstanceTail, out double transformationMatrix);
 
-		[DllImport(enginedll, EntryPoint = "GetRelativeTransformation")]
+		[DllImport(libengine, EntryPoint = "GetRelativeTransformation")]
 		public static extern void GetRelativeTransformation(Int64 owlInstanceHead, Int64 owlInstanceTail, [Out] double[] transformationMatrix);
 
 		/// <summary>
-		///		GetDistance                                             (https://rdf.bg/gkdoc/CS64/GetDistance.html)
+		///		GetDistance                                             (https://rdf.bg/gkdoc/index.html?topic=GetDistance&lang=CS64)
 		///
 		///	This function returns the shortest distance between two instances.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetDistance")]
+		[DllImport(libengine, EntryPoint = "GetDistance")]
 		public static extern double x86_GetDistance(Int64 firstOwlInstance, Int64 secondOwlInstance, out double pointFirstInstance, out double pointSecondInstance, [param: MarshalAs(UnmanagedType.U1)] bool allowCalculateInstance);
 
-		[DllImport(enginedll, EntryPoint = "GetDistance")]
+		[DllImport(libengine, EntryPoint = "GetDistance")]
 		public static extern double x64_GetDistance(Int64 firstOwlInstance, Int64 secondOwlInstance, out double pointFirstInstance, out double pointSecondInstance, [param: MarshalAs(UnmanagedType.U1)] bool allowCalculateInstance);
 
 		public static double GetDistance(Int64 firstOwlInstance, Int64 secondOwlInstance, out double pointFirstInstance, out double pointSecondInstance, [param: MarshalAs(UnmanagedType.U1)] bool allowCalculateInstance)
@@ -24387,10 +24395,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetDistance")]
+		[DllImport(libengine, EntryPoint = "GetDistance")]
 		public static extern double x86_GetDistance(Int64 firstOwlInstance, Int64 secondOwlInstance, IntPtr pointFirstInstance, IntPtr pointSecondInstance, [param: MarshalAs(UnmanagedType.U1)] bool allowCalculateInstance);
 
-		[DllImport(enginedll, EntryPoint = "GetDistance")]
+		[DllImport(libengine, EntryPoint = "GetDistance")]
 		public static extern double x64_GetDistance(Int64 firstOwlInstance, Int64 secondOwlInstance, IntPtr pointFirstInstance, IntPtr pointSecondInstance, [param: MarshalAs(UnmanagedType.U1)] bool allowCalculateInstance);
 
 		public static double GetDistance(Int64 firstOwlInstance, Int64 secondOwlInstance, IntPtr pointFirstInstance, IntPtr pointSecondInstance, [param: MarshalAs(UnmanagedType.U1)] bool allowCalculateInstance)
@@ -24422,7 +24430,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetColorOfComponent                                     (https://rdf.bg/gkdoc/CS64/SetColorOfComponent.html)
+		///		SetColorOfComponent                                     (https://rdf.bg/gkdoc/index.html?topic=SetColorOfComponent&lang=CS64)
 		///
 		///	...
 		/// </summary>
@@ -24442,7 +24450,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetColorOfComponent                                     (https://rdf.bg/gkdoc/CS64/GetColorOfComponent.html)
+		///		GetColorOfComponent                                     (https://rdf.bg/gkdoc/index.html?topic=GetColorOfComponent&lang=CS64)
 		///
 		///	...
 		/// </summary>
@@ -24471,7 +24479,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetColor                                                (https://rdf.bg/gkdoc/CS64/SetColor.html)
+		///		SetColor                                                (https://rdf.bg/gkdoc/index.html?topic=SetColor&lang=CS64)
 		///
 		///	...
 		/// </summary>
@@ -24549,7 +24557,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetColor                                                (https://rdf.bg/gkdoc/CS64/GetColor.html)
+		///		GetColor                                                (https://rdf.bg/gkdoc/index.html?topic=GetColor&lang=CS64)
 		///
 		///	...
 		/// </summary>
@@ -24582,7 +24590,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetMaterialColor                                        (https://rdf.bg/gkdoc/CS64/SetMaterialColor.html)
+		///		SetMaterialColor                                        (https://rdf.bg/gkdoc/index.html?topic=SetMaterialColor&lang=CS64)
 		///
 		///	This function defines the color definition of any material instance.
 		/// </summary>
@@ -24605,7 +24613,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetMaterialColor                                        (https://rdf.bg/gkdoc/CS64/GetMaterialColor.html)
+		///		GetMaterialColor                                        (https://rdf.bg/gkdoc/index.html?topic=GetMaterialColor&lang=CS64)
 		///
 		///	This function returns the color definition of any material instance. It will return default material
 		///	in case the material does not have that specific color component defined.
@@ -24632,7 +24640,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetMaterialColorAmbient                                 (https://rdf.bg/gkdoc/CS64/GetMaterialColorAmbient.html)
+		///		GetMaterialColorAmbient                                 (https://rdf.bg/gkdoc/index.html?topic=GetMaterialColorAmbient&lang=CS64)
 		///
 		///	...
 		/// </summary>
@@ -24644,7 +24652,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetMaterialColorDiffuse                                 (https://rdf.bg/gkdoc/CS64/GetMaterialColorDiffuse.html)
+		///		GetMaterialColorDiffuse                                 (https://rdf.bg/gkdoc/index.html?topic=GetMaterialColorDiffuse&lang=CS64)
 		///
 		///	...
 		/// </summary>
@@ -24656,7 +24664,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetMaterialColorEmissive                                (https://rdf.bg/gkdoc/CS64/GetMaterialColorEmissive.html)
+		///		GetMaterialColorEmissive                                (https://rdf.bg/gkdoc/index.html?topic=GetMaterialColorEmissive&lang=CS64)
 		///
 		///	...
 		/// </summary>
@@ -24668,7 +24676,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetMaterialColorSpecular                                (https://rdf.bg/gkdoc/CS64/GetMaterialColorSpecular.html)
+		///		GetMaterialColorSpecular                                (https://rdf.bg/gkdoc/index.html?topic=GetMaterialColorSpecular&lang=CS64)
 		///
 		///	...
 		/// </summary>
@@ -24680,16 +24688,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetVertexColor                                          (https://rdf.bg/gkdoc/CS64/GetVertexColor.html)
+		///		GetVertexColor                                          (https://rdf.bg/gkdoc/index.html?topic=GetVertexColor&lang=CS64)
 		///
 		///	Returns vertex color
 		///	requiredColor is one of the control vertex data bits applied to colors (FORMAT_VERTEX_COLOR...) 
 		///	If vertex format does provide required color, the model default color will be used
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, out UInt32 diffuse, out UInt32 emissive, out UInt32 specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, out UInt32 diffuse, out UInt32 emissive, out UInt32 specular);
 
 		public static void GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, out UInt32 diffuse, out UInt32 emissive, out UInt32 specular)
@@ -24710,10 +24718,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, out UInt32 diffuse, out UInt32 emissive, IntPtr specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, out UInt32 diffuse, out UInt32 emissive, IntPtr specular);
 
 		public static void GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, out UInt32 diffuse, out UInt32 emissive, IntPtr specular)
@@ -24733,10 +24741,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, out UInt32 diffuse, IntPtr emissive, out UInt32 specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, out UInt32 diffuse, IntPtr emissive, out UInt32 specular);
 
 		public static void GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, out UInt32 diffuse, IntPtr emissive, out UInt32 specular)
@@ -24756,10 +24764,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, out UInt32 diffuse, IntPtr emissive, IntPtr specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, out UInt32 diffuse, IntPtr emissive, IntPtr specular);
 
 		public static void GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, out UInt32 diffuse, IntPtr emissive, IntPtr specular)
@@ -24778,10 +24786,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, IntPtr diffuse, out UInt32 emissive, out UInt32 specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, IntPtr diffuse, out UInt32 emissive, out UInt32 specular);
 
 		public static void GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, IntPtr diffuse, out UInt32 emissive, out UInt32 specular)
@@ -24801,10 +24809,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, IntPtr diffuse, out UInt32 emissive, IntPtr specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, IntPtr diffuse, out UInt32 emissive, IntPtr specular);
 
 		public static void GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, IntPtr diffuse, out UInt32 emissive, IntPtr specular)
@@ -24823,10 +24831,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, IntPtr diffuse, IntPtr emissive, out UInt32 specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, IntPtr diffuse, IntPtr emissive, out UInt32 specular);
 
 		public static void GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, IntPtr diffuse, IntPtr emissive, out UInt32 specular)
@@ -24845,10 +24853,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, IntPtr diffuse, IntPtr emissive, IntPtr specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, IntPtr diffuse, IntPtr emissive, IntPtr specular);
 
 		public static void GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, IntPtr diffuse, IntPtr emissive, IntPtr specular)
@@ -24866,10 +24874,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, out UInt32 diffuse, out UInt32 emissive, out UInt32 specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, out UInt32 diffuse, out UInt32 emissive, out UInt32 specular);
 
 		public static void GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, out UInt32 diffuse, out UInt32 emissive, out UInt32 specular)
@@ -24889,10 +24897,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, out UInt32 diffuse, out UInt32 emissive, IntPtr specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, out UInt32 diffuse, out UInt32 emissive, IntPtr specular);
 
 		public static void GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, out UInt32 diffuse, out UInt32 emissive, IntPtr specular)
@@ -24911,10 +24919,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, out UInt32 diffuse, IntPtr emissive, out UInt32 specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, out UInt32 diffuse, IntPtr emissive, out UInt32 specular);
 
 		public static void GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, out UInt32 diffuse, IntPtr emissive, out UInt32 specular)
@@ -24933,10 +24941,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, out UInt32 diffuse, IntPtr emissive, IntPtr specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, out UInt32 diffuse, IntPtr emissive, IntPtr specular);
 
 		public static void GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, out UInt32 diffuse, IntPtr emissive, IntPtr specular)
@@ -24954,10 +24962,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, IntPtr diffuse, out UInt32 emissive, out UInt32 specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, IntPtr diffuse, out UInt32 emissive, out UInt32 specular);
 
 		public static void GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, IntPtr diffuse, out UInt32 emissive, out UInt32 specular)
@@ -24976,10 +24984,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, IntPtr diffuse, out UInt32 emissive, IntPtr specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, IntPtr diffuse, out UInt32 emissive, IntPtr specular);
 
 		public static void GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, IntPtr diffuse, out UInt32 emissive, IntPtr specular)
@@ -24997,10 +25005,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, IntPtr diffuse, IntPtr emissive, out UInt32 specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, IntPtr diffuse, IntPtr emissive, out UInt32 specular);
 
 		public static void GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, IntPtr diffuse, IntPtr emissive, out UInt32 specular)
@@ -25018,10 +25026,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, IntPtr diffuse, IntPtr emissive, IntPtr specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, IntPtr diffuse, IntPtr emissive, IntPtr specular);
 
 		public static void GetVertexColor(Int64 model, ref float vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, IntPtr diffuse, IntPtr emissive, IntPtr specular)
@@ -25038,10 +25046,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, out UInt32 diffuse, out UInt32 emissive, out UInt32 specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, out UInt32 diffuse, out UInt32 emissive, out UInt32 specular);
 
 		public static void GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, out UInt32 diffuse, out UInt32 emissive, out UInt32 specular)
@@ -25062,10 +25070,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, out UInt32 diffuse, out UInt32 emissive, IntPtr specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, out UInt32 diffuse, out UInt32 emissive, IntPtr specular);
 
 		public static void GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, out UInt32 diffuse, out UInt32 emissive, IntPtr specular)
@@ -25085,10 +25093,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, out UInt32 diffuse, IntPtr emissive, out UInt32 specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, out UInt32 diffuse, IntPtr emissive, out UInt32 specular);
 
 		public static void GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, out UInt32 diffuse, IntPtr emissive, out UInt32 specular)
@@ -25108,10 +25116,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, out UInt32 diffuse, IntPtr emissive, IntPtr specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, out UInt32 diffuse, IntPtr emissive, IntPtr specular);
 
 		public static void GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, out UInt32 diffuse, IntPtr emissive, IntPtr specular)
@@ -25130,10 +25138,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, IntPtr diffuse, out UInt32 emissive, out UInt32 specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, IntPtr diffuse, out UInt32 emissive, out UInt32 specular);
 
 		public static void GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, IntPtr diffuse, out UInt32 emissive, out UInt32 specular)
@@ -25153,10 +25161,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, IntPtr diffuse, out UInt32 emissive, IntPtr specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, IntPtr diffuse, out UInt32 emissive, IntPtr specular);
 
 		public static void GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, IntPtr diffuse, out UInt32 emissive, IntPtr specular)
@@ -25175,10 +25183,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, IntPtr diffuse, IntPtr emissive, out UInt32 specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, IntPtr diffuse, IntPtr emissive, out UInt32 specular);
 
 		public static void GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, IntPtr diffuse, IntPtr emissive, out UInt32 specular)
@@ -25197,10 +25205,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, IntPtr diffuse, IntPtr emissive, IntPtr specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, IntPtr diffuse, IntPtr emissive, IntPtr specular);
 
 		public static void GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, out UInt32 ambient, IntPtr diffuse, IntPtr emissive, IntPtr specular)
@@ -25218,10 +25226,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, out UInt32 diffuse, out UInt32 emissive, out UInt32 specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, out UInt32 diffuse, out UInt32 emissive, out UInt32 specular);
 
 		public static void GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, out UInt32 diffuse, out UInt32 emissive, out UInt32 specular)
@@ -25241,10 +25249,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, out UInt32 diffuse, out UInt32 emissive, IntPtr specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, out UInt32 diffuse, out UInt32 emissive, IntPtr specular);
 
 		public static void GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, out UInt32 diffuse, out UInt32 emissive, IntPtr specular)
@@ -25263,10 +25271,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, out UInt32 diffuse, IntPtr emissive, out UInt32 specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, out UInt32 diffuse, IntPtr emissive, out UInt32 specular);
 
 		public static void GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, out UInt32 diffuse, IntPtr emissive, out UInt32 specular)
@@ -25285,10 +25293,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, out UInt32 diffuse, IntPtr emissive, IntPtr specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, out UInt32 diffuse, IntPtr emissive, IntPtr specular);
 
 		public static void GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, out UInt32 diffuse, IntPtr emissive, IntPtr specular)
@@ -25306,10 +25314,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, IntPtr diffuse, out UInt32 emissive, out UInt32 specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, IntPtr diffuse, out UInt32 emissive, out UInt32 specular);
 
 		public static void GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, IntPtr diffuse, out UInt32 emissive, out UInt32 specular)
@@ -25328,10 +25336,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, IntPtr diffuse, out UInt32 emissive, IntPtr specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, IntPtr diffuse, out UInt32 emissive, IntPtr specular);
 
 		public static void GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, IntPtr diffuse, out UInt32 emissive, IntPtr specular)
@@ -25349,10 +25357,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, IntPtr diffuse, IntPtr emissive, out UInt32 specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, IntPtr diffuse, IntPtr emissive, out UInt32 specular);
 
 		public static void GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, IntPtr diffuse, IntPtr emissive, out UInt32 specular)
@@ -25370,10 +25378,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x86_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, IntPtr diffuse, IntPtr emissive, IntPtr specular);
 
-		[DllImport(enginedll, EntryPoint = "GetVertexColor")]
+		[DllImport(libengine, EntryPoint = "GetVertexColor")]
 		public static extern void x64_GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, IntPtr diffuse, IntPtr emissive, IntPtr specular);
 
 		public static void GetVertexColor(Int64 model, ref double vertexBuffer, Int64 vertexIndex, Int64 setting, IntPtr ambient, IntPtr diffuse, IntPtr emissive, IntPtr specular)
@@ -25391,7 +25399,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetVertexColorAmbient                                   (https://rdf.bg/gkdoc/CS64/GetVertexColorAmbient.html)
+		///		GetVertexColorAmbient                                   (https://rdf.bg/gkdoc/index.html?topic=GetVertexColorAmbient&lang=CS64)
 		///
 		///	...
 		/// </summary>
@@ -25410,7 +25418,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetVertexColorDiffuse                                   (https://rdf.bg/gkdoc/CS64/GetVertexColorDiffuse.html)
+		///		GetVertexColorDiffuse                                   (https://rdf.bg/gkdoc/index.html?topic=GetVertexColorDiffuse&lang=CS64)
 		///
 		///	...
 		/// </summary>
@@ -25429,7 +25437,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetVertexColorEmissive                                  (https://rdf.bg/gkdoc/CS64/GetVertexColorEmissive.html)
+		///		GetVertexColorEmissive                                  (https://rdf.bg/gkdoc/index.html?topic=GetVertexColorEmissive&lang=CS64)
 		///
 		///	...
 		/// </summary>
@@ -25448,7 +25456,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetVertexColorSpecular                                  (https://rdf.bg/gkdoc/CS64/GetVertexColorSpecular.html)
+		///		GetVertexColorSpecular                                  (https://rdf.bg/gkdoc/index.html?topic=GetVertexColorSpecular&lang=CS64)
 		///
 		///	...
 		/// </summary>
@@ -25471,14 +25479,14 @@ namespace RDF
 		//
 
 		/// <summary>
-		///		GetConceptualFaceEx                                     (https://rdf.bg/gkdoc/CS64/GetConceptualFaceEx___.html)
+		///		GetConceptualFaceEx                                     (https://rdf.bg/gkdoc/index.html?topic=GetConceptualFaceEx___&lang=CS64)
 		///
 		///	Please rename GetConceptualFaceEx into GetConceptualFace.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -25504,10 +25512,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -25531,10 +25539,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -25558,10 +25566,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -25583,10 +25591,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -25610,10 +25618,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -25635,10 +25643,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -25660,10 +25668,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -25683,10 +25691,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -25710,10 +25718,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -25735,10 +25743,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -25760,10 +25768,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -25783,10 +25791,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -25808,10 +25816,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -25831,10 +25839,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -25854,10 +25862,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, out Int64 startIndexTriangles, out Int64 noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -25875,10 +25883,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -25902,10 +25910,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -25927,10 +25935,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -25952,10 +25960,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -25975,10 +25983,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -26000,10 +26008,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -26023,10 +26031,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -26046,10 +26054,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, out Int64 startIndexLines, out Int64 noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -26067,10 +26075,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -26092,10 +26100,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -26115,10 +26123,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -26138,10 +26146,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, out Int64 startIndexPoints, out Int64 noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -26159,10 +26167,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -26182,10 +26190,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, out Int64 startIndexFacePolygons, out Int64 noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -26203,10 +26211,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, out Int64 startIndexConceptualFacePolygons, out Int64 noIndicesConceptualFacePolygons)
@@ -26224,10 +26232,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x86_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
-		[DllImport(enginedll, EntryPoint = "GetConceptualFaceEx")]
+		[DllImport(libengine, EntryPoint = "GetConceptualFaceEx")]
 		public static extern Int64 x64_GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons);
 
 		public static Int64 GetConceptualFaceEx(Int64 owlInstance, Int64 index, IntPtr startIndexTriangles, IntPtr noIndicesTriangles, IntPtr startIndexLines, IntPtr noIndicesLines, IntPtr startIndexPoints, IntPtr noIndicesPoints, IntPtr startIndexFacePolygons, IntPtr noIndicesFacePolygons, IntPtr startIndexConceptualFacePolygons, IntPtr noIndicesConceptualFacePolygons)
@@ -26244,54 +26252,54 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetTriangles                                            (https://rdf.bg/gkdoc/CS64/GetTriangles___.html)
+		///		GetTriangles                                            (https://rdf.bg/gkdoc/index.html?topic=GetTriangles___&lang=CS64)
 		///
 		///	This call is deprecated as it became trivial and will be removed by end of 2022. The result from CalculateInstance exclusively exists of the relevant triangles when
 		///	SetFormat() is setting bit 8 and unsetting with bit 9, 10, 12 and 13 
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetTriangles")]
+		[DllImport(libengine, EntryPoint = "GetTriangles")]
 		public static extern void GetTriangles(Int64 owlInstance, out Int64 startIndex, out Int64 noTriangles, out Int64 startVertex, out Int64 firstNotUsedVertex);
 
 		/// <summary>
-		///		GetLines                                                (https://rdf.bg/gkdoc/CS64/GetLines___.html)
+		///		GetLines                                                (https://rdf.bg/gkdoc/index.html?topic=GetLines___&lang=CS64)
 		///
 		///	This call is deprecated as it became trivial and will be removed by end of 2022. The result from CalculateInstance exclusively exists of the relevant lines when
 		///	SetFormat() is setting bit 9 and unsetting with bit 8, 10, 12 and 13 
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetLines")]
+		[DllImport(libengine, EntryPoint = "GetLines")]
 		public static extern void GetLines(Int64 owlInstance, out Int64 startIndex, out Int64 noLines, out Int64 startVertex, out Int64 firstNotUsedVertex);
 
 		/// <summary>
-		///		GetPoints                                               (https://rdf.bg/gkdoc/CS64/GetPoints___.html)
+		///		GetPoints                                               (https://rdf.bg/gkdoc/index.html?topic=GetPoints___&lang=CS64)
 		///
 		///	This call is deprecated as it became trivial and will be removed by end of 2022. The result from CalculateInstance exclusively exists of the relevant points when
 		///	SetFormat() is setting bit 10 and unsetting with bit 8, 9, 12 and 13 
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetPoints")]
+		[DllImport(libengine, EntryPoint = "GetPoints")]
 		public static extern void GetPoints(Int64 owlInstance, out Int64 startIndex, out Int64 noPoints, out Int64 startVertex, out Int64 firstNotUsedVertex);
 
 		/// <summary>
-		///		GetPropertyRestrictionsConsolidated                     (https://rdf.bg/gkdoc/CS64/GetPropertyRestrictionsConsolidated___.html)
+		///		GetPropertyRestrictionsConsolidated                     (https://rdf.bg/gkdoc/index.html?topic=GetPropertyRestrictionsConsolidated___&lang=CS64)
 		///
 		///	This call is deprecated and will be removed by end of 2022. Please use the call GetClassPropertyAggregatedCardinalityRestriction instead,
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetPropertyRestrictionsConsolidated")]
+		[DllImport(libengine, EntryPoint = "GetPropertyRestrictionsConsolidated")]
 		public static extern void GetPropertyRestrictionsConsolidated(Int64 owlClass, Int64 rdfProperty, out Int64 minCard, out Int64 maxCard);
 
-		[DllImport(enginedll, EntryPoint = "GetPropertyRestrictionsConsolidated")]
+		[DllImport(libengine, EntryPoint = "GetPropertyRestrictionsConsolidated")]
 		public static extern void GetPropertyRestrictionsConsolidated(Int64 owlClass, Int64 rdfProperty, IntPtr minCard, IntPtr maxCard);
 
 		/// <summary>
-		///		IsGeometryType                                          (https://rdf.bg/gkdoc/CS64/IsGeometryType___.html)
+		///		IsGeometryType                                          (https://rdf.bg/gkdoc/index.html?topic=IsGeometryType___&lang=CS64)
 		///
 		///	This call is deprecated and will be removed by end of 2022. Please use the call GetGeometryClass instead, rename the function name
 		///	and interpret non-zero as true and zero as false.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "IsGeometryType")]
+		[DllImport(libengine, EntryPoint = "IsGeometryType")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x86_IsGeometryType(Int64 owlClass);
 
-		[DllImport(enginedll, EntryPoint = "IsGeometryType")]
+		[DllImport(libengine, EntryPoint = "IsGeometryType")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool x64_IsGeometryType(Int64 owlClass);
 
@@ -26310,14 +26318,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetObjectTypeProperty                                   (https://rdf.bg/gkdoc/CS64/SetObjectTypeProperty___.html)
+		///		SetObjectTypeProperty                                   (https://rdf.bg/gkdoc/index.html?topic=SetObjectTypeProperty___&lang=CS64)
 		///
 		///	This call is deprecated and will be removed by end of 2022. Please use the call SetObjectProperty instead, just rename the function name.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetObjectTypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetObjectTypeProperty")]
 		public static extern Int64 x86_SetObjectTypeProperty(Int64 owlInstance, Int64 owlObjectProperty, ref Int64 values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetObjectTypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetObjectTypeProperty")]
 		public static extern Int64 x64_SetObjectTypeProperty(Int64 owlInstance, Int64 owlObjectProperty, ref Int64 values, Int64 card);
 
 		public static Int64 SetObjectTypeProperty(Int64 owlInstance, Int64 owlObjectProperty, ref Int64 values, Int64 card)
@@ -26335,10 +26343,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetObjectTypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetObjectTypeProperty")]
 		public static extern Int64 x86_SetObjectTypeProperty(Int64 owlInstance, Int64 owlObjectProperty, Int64[] values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetObjectTypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetObjectTypeProperty")]
 		public static extern Int64 x64_SetObjectTypeProperty(Int64 owlInstance, Int64 owlObjectProperty, Int64[] values, Int64 card);
 
 		public static Int64 SetObjectTypeProperty(Int64 owlInstance, Int64 owlObjectProperty, Int64[] values, Int64 card)
@@ -26355,14 +26363,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetObjectTypeProperty                                   (https://rdf.bg/gkdoc/CS64/GetObjectTypeProperty___.html)
+		///		GetObjectTypeProperty                                   (https://rdf.bg/gkdoc/index.html?topic=GetObjectTypeProperty___&lang=CS64)
 		///
 		///	This call is deprecated and will be removed by end of 2022. Please use the call GetObjectProperty instead, just rename the function name.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetObjectTypeProperty")]
+		[DllImport(libengine, EntryPoint = "GetObjectTypeProperty")]
 		public static extern Int64 x86_GetObjectTypeProperty(Int64 owlInstance, Int64 owlObjectProperty, out IntPtr values, out Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "GetObjectTypeProperty")]
+		[DllImport(libengine, EntryPoint = "GetObjectTypeProperty")]
 		public static extern Int64 x64_GetObjectTypeProperty(Int64 owlInstance, Int64 owlObjectProperty, out IntPtr values, out Int64 card);
 
 		public static Int64 GetObjectTypeProperty(Int64 owlInstance, Int64 owlObjectProperty, out IntPtr values, out Int64 card)
@@ -26381,14 +26389,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		SetDataTypeProperty                                     (https://rdf.bg/gkdoc/CS64/SetDataTypeProperty___.html)
+		///		SetDataTypeProperty                                     (https://rdf.bg/gkdoc/index.html?topic=SetDataTypeProperty___&lang=CS64)
 		///
 		///	This call is deprecated and will be removed by end of 2022. Please use the call SetDatatypeProperty instead, just rename the function name.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "SetDataTypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDataTypeProperty")]
 		public static extern Int64 x86_SetDataTypeProperty(Int64 owlInstance, Int64 owlDatatypeProperty, ref byte values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetDataTypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDataTypeProperty")]
 		public static extern Int64 x64_SetDataTypeProperty(Int64 owlInstance, Int64 owlDatatypeProperty, ref byte values, Int64 card);
 
 		public static Int64 SetDataTypeProperty(Int64 owlInstance, Int64 owlDatatypeProperty, ref byte values, Int64 card)
@@ -26406,10 +26414,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetDataTypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDataTypeProperty")]
 		public static extern Int64 x86_SetDataTypeProperty(Int64 owlInstance, Int64 owlDatatypeProperty, byte[] values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetDataTypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDataTypeProperty")]
 		public static extern Int64 x64_SetDataTypeProperty(Int64 owlInstance, Int64 owlDatatypeProperty, byte[] values, Int64 card);
 
 		public static Int64 SetDataTypeProperty(Int64 owlInstance, Int64 owlDatatypeProperty, byte[] values, Int64 card)
@@ -26425,10 +26433,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetDataTypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDataTypeProperty")]
 		public static extern Int64 x86_SetDataTypeProperty(Int64 owlInstance, Int64 owlDatatypeProperty, ref Int64 values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetDataTypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDataTypeProperty")]
 		public static extern Int64 x64_SetDataTypeProperty(Int64 owlInstance, Int64 owlDatatypeProperty, ref Int64 values, Int64 card);
 
 		public static Int64 SetDataTypeProperty(Int64 owlInstance, Int64 owlDatatypeProperty, ref Int64 values, Int64 card)
@@ -26446,10 +26454,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetDataTypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDataTypeProperty")]
 		public static extern Int64 x86_SetDataTypeProperty(Int64 owlInstance, Int64 owlDatatypeProperty, Int64[] values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetDataTypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDataTypeProperty")]
 		public static extern Int64 x64_SetDataTypeProperty(Int64 owlInstance, Int64 owlDatatypeProperty, Int64[] values, Int64 card);
 
 		public static Int64 SetDataTypeProperty(Int64 owlInstance, Int64 owlDatatypeProperty, Int64[] values, Int64 card)
@@ -26465,10 +26473,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetDataTypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDataTypeProperty")]
 		public static extern Int64 x86_SetDataTypeProperty(Int64 owlInstance, Int64 owlDatatypeProperty, ref double values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetDataTypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDataTypeProperty")]
 		public static extern Int64 x64_SetDataTypeProperty(Int64 owlInstance, Int64 owlDatatypeProperty, ref double values, Int64 card);
 
 		public static Int64 SetDataTypeProperty(Int64 owlInstance, Int64 owlDatatypeProperty, ref double values, Int64 card)
@@ -26486,10 +26494,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetDataTypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDataTypeProperty")]
 		public static extern Int64 x86_SetDataTypeProperty(Int64 owlInstance, Int64 owlDatatypeProperty, double[] values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetDataTypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDataTypeProperty")]
 		public static extern Int64 x64_SetDataTypeProperty(Int64 owlInstance, Int64 owlDatatypeProperty, double[] values, Int64 card);
 
 		public static Int64 SetDataTypeProperty(Int64 owlInstance, Int64 owlDatatypeProperty, double[] values, Int64 card)
@@ -26505,10 +26513,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetDataTypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDataTypeProperty")]
 		public static extern Int64 x86_SetDataTypeProperty(Int64 owlInstance, Int64 owlDatatypeProperty, ref string values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetDataTypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDataTypeProperty")]
 		public static extern Int64 x64_SetDataTypeProperty(Int64 owlInstance, Int64 owlDatatypeProperty, ref string values, Int64 card);
 
 		public static Int64 SetDataTypeProperty(Int64 owlInstance, Int64 owlDatatypeProperty, ref string values, Int64 card)
@@ -26526,10 +26534,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "SetDataTypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDataTypeProperty")]
 		public static extern Int64 x86_SetDataTypeProperty(Int64 owlInstance, Int64 owlDatatypeProperty, string[] values, Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "SetDataTypeProperty")]
+		[DllImport(libengine, EntryPoint = "SetDataTypeProperty")]
 		public static extern Int64 x64_SetDataTypeProperty(Int64 owlInstance, Int64 owlDatatypeProperty, string[] values, Int64 card);
 
 		public static Int64 SetDataTypeProperty(Int64 owlInstance, Int64 owlDatatypeProperty, string[] values, Int64 card)
@@ -26546,14 +26554,14 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetDataTypeProperty                                     (https://rdf.bg/gkdoc/CS64/GetDataTypeProperty___.html)
+		///		GetDataTypeProperty                                     (https://rdf.bg/gkdoc/index.html?topic=GetDataTypeProperty___&lang=CS64)
 		///
 		///	This call is deprecated and will be removed by end of 2022. Please use the call GetDatatypeProperty instead, just rename the function name.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetDataTypeProperty")]
+		[DllImport(libengine, EntryPoint = "GetDataTypeProperty")]
 		public static extern Int64 x86_GetDataTypeProperty(Int64 owlInstance, Int64 owlDatatypeProperty, out IntPtr values, out Int64 card);
 
-		[DllImport(enginedll, EntryPoint = "GetDataTypeProperty")]
+		[DllImport(libengine, EntryPoint = "GetDataTypeProperty")]
 		public static extern Int64 x64_GetDataTypeProperty(Int64 owlInstance, Int64 owlDatatypeProperty, out IntPtr values, out Int64 card);
 
 		public static Int64 GetDataTypeProperty(Int64 owlInstance, Int64 owlDatatypeProperty, out IntPtr values, out Int64 card)
@@ -26572,23 +26580,23 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		InstanceCopyCreated                                     (https://rdf.bg/gkdoc/CS64/InstanceCopyCreated___.html)
+		///		InstanceCopyCreated                                     (https://rdf.bg/gkdoc/index.html?topic=InstanceCopyCreated___&lang=CS64)
 		///
 		///	This call is deprecated as the Copy concept is also deprecated and will be removed by end of 2022.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "InstanceCopyCreated")]
+		[DllImport(libengine, EntryPoint = "InstanceCopyCreated")]
 		public static extern void InstanceCopyCreated(Int64 owlInstance);
 
 		/// <summary>
-		///		GetPropertyByNameAndType                                (https://rdf.bg/gkdoc/CS64/GetPropertyByNameAndType___.html)
+		///		GetPropertyByNameAndType                                (https://rdf.bg/gkdoc/index.html?topic=GetPropertyByNameAndType___&lang=CS64)
 		///
 		///	This call is deprecated and will be removed by end of 2022.
 		///	Please use the call GetPropertyByName(Ex)/GetPropertyByNameW(Ex) + GetPropertyType(Ex) instead, just rename the function name.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetPropertyByNameAndType")]
+		[DllImport(libengine, EntryPoint = "GetPropertyByNameAndType")]
 		public static extern Int64 x86_GetPropertyByNameAndType(Int64 model, string name, Int64 rdfPropertyType);
 
-		[DllImport(enginedll, EntryPoint = "GetPropertyByNameAndType")]
+		[DllImport(libengine, EntryPoint = "GetPropertyByNameAndType")]
 		public static extern Int64 x64_GetPropertyByNameAndType(Int64 model, string name, Int64 rdfPropertyType);
 
 		public static Int64 GetPropertyByNameAndType(Int64 model, string name, Int64 rdfPropertyType)
@@ -26604,10 +26612,10 @@ namespace RDF
 			}
 		}
 
-		[DllImport(enginedll, EntryPoint = "GetPropertyByNameAndType")]
+		[DllImport(libengine, EntryPoint = "GetPropertyByNameAndType")]
 		public static extern Int64 x86_GetPropertyByNameAndType(Int64 model, byte[] name, Int64 rdfPropertyType);
 
-		[DllImport(enginedll, EntryPoint = "GetPropertyByNameAndType")]
+		[DllImport(libengine, EntryPoint = "GetPropertyByNameAndType")]
 		public static extern Int64 x64_GetPropertyByNameAndType(Int64 model, byte[] name, Int64 rdfPropertyType);
 
 		public static Int64 GetPropertyByNameAndType(Int64 model, byte[] name, Int64 rdfPropertyType)
@@ -26624,16 +26632,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetParentsByIterator                                    (https://rdf.bg/gkdoc/CS64/GetParentsByIterator___.html)
+		///		GetParentsByIterator                                    (https://rdf.bg/gkdoc/index.html?topic=GetParentsByIterator___&lang=CS64)
 		///
 		///	Returns the next parent of the class or property.
 		///	If input parent is zero, the handle will point to the first relevant parent.
 		///	If all parent are past (or no relevant parent are found), the function will return 0.
 		/// </summary>
-		[DllImport(enginedll, EntryPoint = "GetParentsByIterator")]
+		[DllImport(libengine, EntryPoint = "GetParentsByIterator")]
 		public static extern Int64 x86_GetParentsByIterator(Int64 owlClassOrRdfProperty, Int64 parentOwlClassOrRdfProperty);
 
-		[DllImport(enginedll, EntryPoint = "GetParentsByIterator")]
+		[DllImport(libengine, EntryPoint = "GetParentsByIterator")]
 		public static extern Int64 x64_GetParentsByIterator(Int64 owlClassOrRdfProperty, Int64 parentOwlClassOrRdfProperty);
 
 		public static Int64 GetParentsByIterator(Int64 owlClassOrRdfProperty, Int64 parentOwlClassOrRdfProperty)
