@@ -35,7 +35,7 @@ namespace CSExample
 #if DEBUG
             Console.WriteLine();
             Console.WriteLine("Running Dataset test");
-            SmokeTest_DataSet("W:\\DevArea\\buildingSMART\\BCF-XML\\Test Cases");
+            SmokeTest_DataSet("W:\\buildingSMART\\BCF-XML\\Test Cases");
 #endif
 
             Console.WriteLine("TESTS PASSED");

@@ -94,18 +94,29 @@ static void TestFromDataSet(const char* filepath)
 /// </summary>
 RDFBCF_EXPORT void SmokeTest_DataSet(const char* folder)
 {
-    for (const auto& entry : std::filesystem::directory_iterator(folder)) {
-        if (entry.is_directory()) {
-            if (entry.path().filename() != "unzipped") {
-                SmokeTest_DataSet(entry.path().string().c_str());
+    try {
+        for (const auto& entry : std::filesystem::directory_iterator(folder)) {
+            if (entry.is_directory()) {
+                if (entry.path().filename() != "unzipped") {
+                    SmokeTest_DataSet(entry.path().string().c_str());
+                }
+            }
+            else {
+                auto ext = entry.path().extension();
+                if (ext.string() == ".bcf" || ext.string() == ".bcfzip") {
+                    TestFromDataSet(entry.path().string().c_str());
+                }
             }
         }
-        else {
-            auto ext = entry.path().extension();
-            if (ext.string() == ".bcf" || ext.string() == ".bcfzip") {
-                TestFromDataSet(entry.path().string().c_str());
-            }
-        }
+    }
+    catch (std::exception& ex) {
+        std::cerr << "Exception in " __FUNCTION__ " for folder: " << folder << std::endl;
+        std::cerr << ex.what() << std::endl;
+        exit(13);
+    }
+    catch (...) {
+        std::cerr << "Unknown exception in " __FUNCTION__ " for folder: " << folder << std::endl;
+        exit(13);
     }
 }
 
