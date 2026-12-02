@@ -22,7 +22,11 @@ if .%1.==.xml. goto XML
 if .%1.==.link. goto LINK
 
 REM ------------------ IFC -------------------------------------
+REM IFC engine API is marked EMSCRIPTEN_KEEPALIVE (exported); NoKeepalive.h turns it off so only bcf* functions are exported
+set EMCC_OPTS_BASE=%EMCC_OPTS%
+set EMCC_OPTS=%EMCC_OPTS% -include ../NoKeepalive.h
 call ..\CompileIFCEngine.bat
+set EMCC_OPTS=%EMCC_OPTS_BASE%
 if %errorlevel% neq 0 exit /b %errorlevel%
 
 REM ------------------ kubazip - 1 chunk(s) ----------------------
