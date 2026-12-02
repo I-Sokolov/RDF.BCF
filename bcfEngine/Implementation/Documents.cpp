@@ -55,7 +55,15 @@ void Documents::AfterRead(const std::string&)
 /// </summary>
 bool Documents::Validate(bool fix)
 {
-    return m_Documents.Validate(fix);
+    MarkUsedDocuments();
+
+    bool valid = true;
+    for (auto doc : m_Documents.Items()) {
+        if (doc->used) {
+            valid = doc->Validate(fix) && valid;
+        }
+    }
+    return valid;
 }
 
 /// <summary>
