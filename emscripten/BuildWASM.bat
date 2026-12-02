@@ -63,7 +63,7 @@ REM ------------------ ASSEMBLY LIBRARY ----------------------
 call emar rcs bcfEngine.a Common_0.o GeometryKernel_0.o GeometryKernel_1.o GeometryKernel_2.o GeometryKernel_3.o GeometryKernel_4.o IFC2x3_0.o IFC2x3_1.o IFC2x3_2.o IFC4_0.o IFC4_1.o IFC4_2.o IFC4_3.o Repo_0.o ToolBox_0.o ToolBoxEx_0.o kubazip_0.o XMLParser_0.o bcfengine_0.o
 if %errorlevel% neq 0 exit /b %errorlevel%
 
-call emcc --bind %EMCC_OPTS% bcfEngine.a ../emEngine.cpp -s ALLOW_MEMORY_GROWTH=1 -s GROWABLE_ARRAYBUFFERS=0 -s STACK_SIZE=5242880 -s FORCE_FILESYSTEM=1 -s EXPORTED_RUNTIME_METHODS="['FS']" -s EXPORTED_FUNCTIONS="['_malloc','_free','stringToUTF8','UTF8ToString']" -s ASSERTIONS=2 -s MODULARIZE=1 -s EXPORT_ES6=1 -o ../RDF.BCF.html
+call em++ --bind %EMCC_OPTS% bcfEngine.a ../emEngine.cpp -s ALLOW_MEMORY_GROWTH=1 -s GROWABLE_ARRAYBUFFERS=0 -s STACK_SIZE=5242880 -s FORCE_FILESYSTEM=1 -s EXPORTED_RUNTIME_METHODS="['FS']" -s EXPORTED_FUNCTIONS="['_malloc','_free','stringToUTF8','UTF8ToString']" -s ASSERTIONS=2 -s MODULARIZE=1 -s EXPORT_ES6=1 -o ../RDF.BCF.html
 if %errorlevel% neq 0 exit /b %errorlevel%
 
 popd

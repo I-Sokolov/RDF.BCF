@@ -375,7 +375,7 @@ async function EmptyDocumentFilename()
     let topic = bcf.bcfTopicGetAt(bcfData, 0);
     let docRef = bcf.bcfDocumentReferenceGetAt(topic, 0);
     let path = bcf.bcfDocumentReferenceGetFilePath(docRef);
-    ASSERT(!path);
+    ASSERT(path.length==0);
 
     err = bcf.bcfGetErrors(bcfData, true);
     ASSERT(err.includes("Invalid document name"));
@@ -415,6 +415,8 @@ async function main() {
     await ViewPointWithoutCamera();
 
     await ReadTestCases("W:\\buildingSMART\\BCF-XML\\Test Cases");
+
+    console.log("--- TESTS FINISHED OK! ---");
 }
 
 main().catch(console.error);
