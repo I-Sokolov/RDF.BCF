@@ -996,8 +996,21 @@ namespace CSExample
             }
         }
 
+        static void EmptyDocumentFilename()
+        {
+            using (var bcf = new Project("MyProject"))
+            {
+                bool ok = bcf.FileRead("..\\TestCases\\EmptyDocumentFilename.bcf", false);
+                ASSERT(!ok);
+                var msg = bcf.GetErrors();
+
+            }
+        }
+
         static void Validations()
         {
+            EmptyDocumentFilename();
+
             using (var bcf = new Project("MyTset"))
             {
                 bcf.SetOptions("me", true);
