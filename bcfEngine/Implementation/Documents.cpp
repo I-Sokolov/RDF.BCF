@@ -196,7 +196,7 @@ const char* Documents::Doc::GetFilePath(bool create)
         assert(!m_readFolder.empty());
 
         if (!FileSystem::IsValidFileName(m_Filename.c_str())) {
-            Log_().add(Log::Level::error, "Invalid document", "Invalid file name '%s' of document %s", m_Filename.c_str(), m_Guid.c_str());
+            Log_().add(Log::Level::error, "Invalid document name", "Invalid file name '%s' of document %s", m_Filename.c_str(), m_Guid.c_str());
             return "";
         }
 
@@ -272,7 +272,7 @@ bool Documents::Doc::Validate(bool fix)
         }
 
         if (!FileSystem::IsValidFileName(m_Filename.c_str())) {
-            Log_().add(Log::Level::error, "Invalid document", "Invalid file name '%s' of document %s", m_Filename.c_str(), m_Guid.c_str());
+            Log_().add(Log::Level::error, "Invalid document name", "Invalid file name '%s' of document %s", m_Filename.c_str(), m_Guid.c_str());
             valid = false;
         }
     }

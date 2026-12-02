@@ -1001,15 +1001,41 @@ namespace CSExample
             using (var bcf = new Project("MyProject"))
             {
                 bool ok = bcf.FileRead("..\\TestCases\\EmptyDocumentFilename.bcf", false);
+                ASSERT(ok); 
+                //validation does not occure on file read
+
+                //but on write or request doc
+                ok = bcf.FileWrite("WriteEmptyDoc.bcf", _version);
                 ASSERT(!ok);
                 var msg = bcf.GetErrors();
+                ASSERT(msg.Contains("Invalid document name"));
 
+                //
+                var path = bcf.GetTopics()[0].GetDocumentReferences()[0].FilePath;
+                ASSERT(path.Length == 0);
+
+                msg = bcf.GetErrors();
+                ASSERT(msg.Contains("Invalid document name"));
+            }
+
+            //Test autofix 
+            using (var bcf = new Project("MyProject"))
+            {
+                bool ok = bcf.FileRead("..\\TestCases\\EmptyDocumentFilename.bcf", true);
+                ASSERT(ok);
+
+                ok = bcf.FileWrite("WriteEmptyDocFixed.bcf", _version);
+                ASSERT(ok);
+
+                //
+                var path = bcf.GetTopics()[0].GetDocumentReferences()[0].FilePath;
+                ASSERT(path.EndsWith("_"));
             }
         }
 
         static void Validations()
         {
-            //EmptyDocumentFilename();
+            EmptyDocumentFilename();
 
             using (var bcf = new Project("MyTset"))
             {
