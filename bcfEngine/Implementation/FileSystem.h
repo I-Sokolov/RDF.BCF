@@ -23,6 +23,9 @@ public:
 
     //check file or directory exists
     static bool Exists(const char* path);
+    
+    //check file exist and not a directory
+    static bool FileExists(const char* path, Log& log);
 
     //
     static time_t GetFileModificationTime(const char* path, Log& log);
@@ -41,5 +44,9 @@ public:
 
     //(non-recursive)
     static bool CreateDir(const char* pathName, Log& log);
+
+    //Checks that name is a plain file name (no path, no characters forbidden on Windows/Linux, not reserved).
+    //Returns true if valid. If fixed is not NULL, it receives a valid name (the same name if it is valid).
+    static bool IsValidFileName(const char* name, std::string* fixed = NULL);
 };
 

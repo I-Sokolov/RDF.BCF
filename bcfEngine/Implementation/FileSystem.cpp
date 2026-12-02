@@ -76,7 +76,27 @@ std::string FileSystem::GetFileName(const char* path, Log& log)
 /// </summary>
 bool FileSystem::Exists(const char* path)
 {
-    return std::filesystem::exists(path);
+    try {
+        return std::filesystem::exists(path);
+    }
+    catch (...) {
+        return false;
+    }
+}
+
+/// <summary>
+/// 
+/// </summary>
+bool FileSystem::FileExists(const char* path, Log& log)
+{
+    try {
+        auto status = std::filesystem::status(path);
+        return std::filesystem::is_regular_file(status);
+    }
+    catch (std::exception& expt) {
+        log.add(Log::Level::error, "File system", "Can not check file '%s': %s", path, expt.what());
+        return false;
+    }
 }
 
 /// <summary>
@@ -229,4 +249,55 @@ time_t FileSystem::GetFileModificationTime(const char* path, Log& log)
     }
     log.add(Log::Level::error, "File read", "Can not get modification time for file '%s'", path);
     return 0;
+}
+
+/// <summary>
+/// 
+/// </summary>
+bool FileSystem::IsValidFileName(const char* name, std::string* fixed)
+{
+    std::string src(name ? name : "");   //copy: fixed may alias name
+    std::string res(src);
+
+    // forbidden characters (the strictest set, Windows) and control characters
+    for (auto& ch : res) {
+        if (strchr("<>:\"/\\|?*", ch) || (unsigned char)ch < 0x20) {
+            ch = '_';
+        }
+    }
+
+    // leading spaces, trailing spaces and dots
+    auto begin = res.find_first_not_of(' ');
+    auto end = res.find_last_not_of(" .");
+    res = (begin == std::string::npos || end == std::string::npos || end < begin) ? "" : res.substr(begin, end - begin + 1);
+
+    // empty, "." and ".." are not file names
+    if (res.empty() || res == "." || res == "..") {
+        res = "_";
+    }
+
+    // reserved Windows device names, with or without extension
+    {
+        auto base = res.substr(0, res.find('.'));
+        while (!base.empty() && base.back() == ' ') {
+            base.pop_back();
+        }
+        for (auto& ch : base) {
+            ch = (char)toupper((unsigned char)ch);
+        }
+
+        bool reserved = (base == "CON" || base == "PRN" || base == "AUX" || base == "NUL");
+        if (!reserved && base.length() == 4 && (base.compare(0, 3, "COM") == 0 || base.compare(0, 3, "LPT") == 0)) {
+            reserved = base[3] >= '1' && base[3] <= '9';
+        }
+        if (reserved) {
+            res.insert(res.begin(), '_');
+        }
+    }
+
+    if (fixed) {
+        fixed->assign(res);
+    }
+
+    return res == src;
 }

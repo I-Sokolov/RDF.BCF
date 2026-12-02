@@ -14,7 +14,7 @@ set errorlevel=0
 REM ------------------ COMPILER OPTIONS ----------------------
 set BCF_SRC=../../bcfEngine/
 
-set EMCC_OPTS=-Wno-deprecated-declarations -I%BCF_SRC% -I%BCF_SRC%ifcEngine/include/ -DNDEBUG -DMAPPING_CIS2_DISABLED -DMAPPING_AP242_DISABLED -DEMBEDDED_SCHEMAS -O2
+set EMCC_OPTS=-Wno-deprecated-declarations -I%BCF_SRC% -I%BCF_SRC%ifcEngine/include/ -DNDEBUG -DMAPPING_CIS2_DISABLED -DMAPPING_AP242_DISABLED -DEMBEDDED_SCHEMAS -O2 -fwasm-exceptions
 
 REM ==================================================================================================
 if .%1.==.bcf. goto BCF
