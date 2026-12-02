@@ -150,6 +150,7 @@ struct BCFViewPoint
 
     BCF_PROPERTY_RO(const char*, Guid);
     BCF_PROPERTY_RW(const char*, Snapshot);
+    virtual bool HasVisibilityDefinition() = 0;
     BCF_PROPERTY_RW(bool, DefaultVisibility);
     BCF_PROPERTY_RW(bool, SpaceVisible);
     BCF_PROPERTY_RW(bool, SpaceBoundariesVisible);

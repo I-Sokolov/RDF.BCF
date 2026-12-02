@@ -386,6 +386,10 @@ namespace RDF.BCF
 
         public static string ViewPointGetSnapshot(IntPtr viewPoint) { return PtrToString(ViewPointGetSnapshot_(viewPoint)); }
 
+        [DllImport(DLL, EntryPoint = "bcfViewPointHasVisibilityDefinition")]
+        [return: MarshalAs(UnmanagedType.U1)]
+        public static extern bool ViewPointHasVisibilityDefinition(IntPtr viewPoint);
+
         [DllImport(DLL, EntryPoint = "bcfViewPointGetDefaultVisibility")]
         [return: MarshalAs(UnmanagedType.U1)]
         public static extern bool ViewPointGetDefaultVisibility(IntPtr viewPoint);

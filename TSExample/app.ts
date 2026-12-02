@@ -402,11 +402,51 @@ async function EmptyDocumentFilename()
 
 //
 //
+async function ViewPointWithoutVisibility()
+{
+    console.log("Viewpoint without Visibility must be distinguishable and must not get Visibility on write.");
+
+    const Module = await LoadBCFModule();
+    const bcf = new BCFModuleWrapper(Module);
+
+    let bcfData = bcf.bcfProjectCreate("MyProject");
+    bcf.bcfSetOptions(bcfData, "user@company.org", true);
+
+    const topic = bcf.bcfTopicAdd(bcfData, "Type", "Title", "New");
+    let vp = bcf.bcfViewPointAdd(topic);
+    ASSERT(!bcf.bcfViewPointHasVisibilityDefinition(vp));
+
+    const filePath = "TestNoVisibility.bcf";
+    let ok = bcf.bcfFileWrite(bcfData, filePath, 21);
+    ASSERT(ok, bcf.bcfGetErrors(bcfData, true));
+    bcf.bcfProjectDelete(bcfData);
+
+    bcfData = bcf.bcfProjectCreate("MyProject");
+
+    ok = bcf.bcfFileRead(bcfData, filePath);
+    bcf.bcfSetOptions(bcfData, "user@company.org", true);
+
+    ASSERT(ok, bcf.bcfGetErrors(bcfData, true));
+    vp = bcf.bcfViewPointGetAt(bcf.bcfTopicGetAt(bcfData, 0), 0);
+    ASSERT(!bcf.bcfViewPointHasVisibilityDefinition(vp));
+    ASSERT(!bcf.bcfViewPointGetDefaultVisibility(vp));
+
+    ok = bcf.bcfViewPointSetDefaultVisibility(vp, false);
+    ASSERT(ok);
+    ASSERT(bcf.bcfViewPointHasVisibilityDefinition(vp));
+
+    bcf.bcfProjectDelete(bcfData);
+}
+
+//
+//
 async function main() {
 
     await TopicWithoutTypeAndStatus();
 
     await EmptyDocumentFilename();
+
+    await ViewPointWithoutVisibility();
 
     await ExampleRawBCF();
 

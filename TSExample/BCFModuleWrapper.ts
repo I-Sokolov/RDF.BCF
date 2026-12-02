@@ -658,6 +658,10 @@ export class BCFModuleWrapper {
         );
     }
 
+    bcfViewPointHasVisibilityDefinition(viewPointPtr: number): boolean {
+        return this.module._bcfViewPointHasVisibilityDefinition(viewPointPtr);
+    }
+
     bcfViewPointGetDefaultVisibility(
         viewPointPtr: number
     ): boolean {

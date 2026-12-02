@@ -61,7 +61,7 @@ extern void SmokeTest_ValidateXSD(const char* xsdName, const char* xmlFilePath, 
     CloseHandle(pi.hThread);
 
     if (exitCode != 0) {
-        std::cerr << "XML file mismatch schema " << xmlFilePath << std::endl;
+        std::cerr << "XML file mismatch schema " << xmlFilePath << ", schema " << xsdFilePath << std::endl;
         exit(13);
     }
 }

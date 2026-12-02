@@ -21,6 +21,7 @@ public:
     //BCFViewPoint
     virtual const char* GetGuid() override { return m_Guid.c_str(); }
     virtual const char* GetSnapshot() override { return m_Snapshot.c_str(); }
+    virtual bool        HasVisibilityDefinition() override { return m_hasVisibility; }
     virtual bool        GetDefaultVisibility() override { return GetPropertyBool(m_DefaultVisibility); }
     virtual bool        GetSpaceVisible() override { return GetPropertyBool(m_SpacesVisible); }
     virtual bool        GetSpaceBoundariesVisible() override { return GetPropertyBool(m_SpaceBoundariesVisible); }
@@ -35,10 +36,10 @@ public:
     virtual double      GetAspectRatio() override { return atof(m_AspectRatio.c_str()); }
 
     virtual bool        SetSnapshot(const char* val) override { VALIDATE(Snapshot, FilePath); return SetPropertyString(val, m_Snapshot); }
-    virtual bool        SetDefaultVisibility(bool val) override { return SetPropertyBool(val, m_DefaultVisibility); }
-    virtual bool        SetSpaceVisible(bool val) override { return SetPropertyBool(val, m_SpacesVisible); }
-    virtual bool        SetSpaceBoundariesVisible(bool val) override { return SetPropertyBool(val, m_SpaceBoundariesVisible); }
-    virtual bool        SetOpeningsVisible(bool val) override { return SetPropertyBool(val, m_OpeningsVisible); }
+    virtual bool        SetDefaultVisibility(bool val) override { m_hasVisibility = true; return SetPropertyBool(val, m_DefaultVisibility); }
+    virtual bool        SetSpaceVisible(bool val) override { m_hasViewSetupHints = true; return SetPropertyBool(val, m_SpacesVisible); }
+    virtual bool        SetSpaceBoundariesVisible(bool val) override { m_hasViewSetupHints = true; return SetPropertyBool(val, m_SpaceBoundariesVisible); }
+    virtual bool        SetOpeningsVisible(bool val) override { m_hasViewSetupHints = true; return SetPropertyBool(val, m_OpeningsVisible); }
 
     virtual bool        SetCameraType(BCFCamera val);
     virtual bool        SetCameraViewPoint(BCFPoint* pt) override { EnsureCameraTypeSet(BCFCameraPerspective); return m_CameraViewPoint.SetPoint(pt); }
@@ -103,6 +104,9 @@ private:
 
     void WriteViewSetupHints(_xml_writer& writer, const std::string& folder);
 
+    bool NeedVisibilityElem();
+    bool NeedComponentsElem();
+
     void EnsureCameraTypeSet(BCFCamera useIfUnset) { if (m_cameraType == BCFCameraNotSet) m_cameraType = useIfUnset; }
 
 private:
@@ -116,6 +120,10 @@ private:
 
     ListOfComponents            m_Selection;
     
+    //Visibility information is optional: it is written only if it was read or set
+    bool                        m_hasVisibility = false;
+    bool                        m_hasViewSetupHints = false;
+
     std::string                 m_DefaultVisibility;
     std::string                 m_SpacesVisible;
     std::string                 m_SpaceBoundariesVisible;

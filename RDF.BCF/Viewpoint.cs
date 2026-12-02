@@ -20,6 +20,12 @@ namespace RDF.BCF
         public string Snapshot { get { return Interop.ViewPointGetSnapshot(m_handle); } set { Interop.ViewPointSetSnapshot(m_handle, value); } }
 
         /// <summary>
+        /// True if the viewpoint has visibility information (loaded from file or set by API).
+        /// When false, DefaultVisibility returns false, but it means "not specified", and no Visibility is written.
+        /// </summary>
+        public bool HasVisibilityDefinition { get { return Interop.ViewPointHasVisibilityDefinition(m_handle); } }
+
+        /// <summary>
         /// Defaults to false
         /// When true, all components should be visible unless listed in the exceptions
         /// When false all components should be invisible unless listed in the exceptions

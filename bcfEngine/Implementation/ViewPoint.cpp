@@ -190,7 +190,10 @@ void ViewPoint::WriteRootContent(_xml_writer& writer, const std::string& folder)
 {
     Attributes attr;
 
-    WRITE_ELEM(Components);
+    if (NeedComponentsElem()) {
+        WRITE_ELEM(Components);
+    }
+
     if (m_cameraType == BCFCameraPerspective) {
         WRITE_ELEM(PerspectiveCamera);
     }
@@ -207,7 +210,8 @@ void ViewPoint::WriteRootContent(_xml_writer& writer, const std::string& folder)
 /// </summary>
 void  ViewPoint::Read_Components(_xml::_element& elem, const std::string& folder)
 {
-    CHILDREN_START
+    CHILDREN_START_EX(true)
+
         CHILD_GET_LIST(Selection, Component)
         CHILD_GET_LIST(Coloring, Color)
         CHILD_READ(Visibility)
@@ -222,17 +226,41 @@ void  ViewPoint::Read_Components(_xml::_element& elem, const std::string& folder
 /// </summary>
 void  ViewPoint::Write_Components(_xml_writer& writer, const std::string& folder)
 {
-    if (Project_().GetVersion() < BCFVer_3_0) {
+    if (Project_().GetVersion() < BCFVer_3_0 && m_hasViewSetupHints) {
         WriteViewSetupHints(writer, folder);
     }
 
     WRITE_LIST_EX(Selection, Component);
 
-    Attributes attr;
-    ATTR_ADD(DefaultVisibility);
-    WRITE_ELEM(Visibility);
+    if (Project_().GetVersion() < BCFVer_3_0 || NeedVisibilityElem()) { // Visibility is required in Components by 2.x schema
+        Attributes attr;
+        ATTR_ADD(DefaultVisibility);
+        WRITE_ELEM(Visibility);
+    }
 
     WRITE_LIST_EX(Coloring, Color);
+}
+
+/// <summary>
+/// Visibility is optional, write it only if it was read, set, or has exceptions
+/// In 3.0 ViewSetupHints is nested in Visibility
+/// </summary>
+bool ViewPoint::NeedVisibilityElem()
+{
+    return m_hasVisibility
+        || !m_Exceptions.Items().empty()
+        || (m_hasViewSetupHints && Project_().GetVersion() >= BCFVer_3_0);
+}
+
+/// <summary>
+/// 
+/// </summary>
+bool ViewPoint::NeedComponentsElem()
+{
+    return !m_Selection.Items().empty()
+        || !m_Coloring.Items().empty()
+        || m_hasViewSetupHints
+        || NeedVisibilityElem();
 }
 
 /// <summary>
@@ -240,6 +268,8 @@ void  ViewPoint::Write_Components(_xml_writer& writer, const std::string& folder
 /// </summary>
 void  ViewPoint::Read_Visibility(_xml::_element& elem, const std::string& folder)
 {
+    m_hasVisibility = true;
+
     ATTRS_START
         ATTR_GET(DefaultVisibility)
     ATTRS_END(UnknownNames::NotAllowed)
@@ -268,7 +298,7 @@ void ViewPoint::WriteViewSetupHints(_xml_writer& writer, const std::string& fold
 /// </summary>
 void ViewPoint::Write_Visibility(_xml_writer& writer, const std::string& folder)
 {
-    if (Project_().GetVersion() >= BCFVer_3_0) {
+    if (Project_().GetVersion() >= BCFVer_3_0 && m_hasViewSetupHints) {
         WriteViewSetupHints(writer, folder);
     }
 
@@ -280,6 +310,8 @@ void ViewPoint::Write_Visibility(_xml_writer& writer, const std::string& folder)
 /// </summary>
 void  ViewPoint::Read_ViewSetupHints(_xml::_element& elem, const std::string& folder)
 {
+    m_hasViewSetupHints = true;
+
     ATTRS_START
         ATTR_GET(SpacesVisible)
         ATTR_GET(SpaceBoundariesVisible)
