@@ -348,15 +348,71 @@ async function TopicWithoutTypeAndStatus()
 
 //
 //
+async function EmptyDocumentFilename()
+{
+    console.log("BCF 3.0 document with empty Filename: must not abort.");
+
+    const Module = await LoadBCFModule();
+    const bcf = new BCFModuleWrapper(Module);
+
+    const testFile = "EmptyDocumentFilename.bcf";
+    await LoadFileToEMS(Module, "../TestCases/EmptyDocumentFilename.bcf", testFile);
+
+    //
+    let bcfData = bcf.bcfProjectCreate("MyProject");
+    ASSERT(bcfData !== 0, "Failed to create BCF project");
+
+    let ok = bcf.bcfFileRead(bcfData, testFile, false);
+    ASSERT(ok, "Failed to read BCF file");
+    // validation does not occur on file read
+
+    // but on write or on request of the document
+    ok = bcf.bcfFileWrite(bcfData, "WriteEmptyDoc.bcf", 30);
+    ASSERT(!ok);
+    let err = bcf.bcfGetErrors(bcfData, true);
+    ASSERT(err.includes("Invalid document name"));
+
+    let topic = bcf.bcfTopicGetAt(bcfData, 0);
+    let docRef = bcf.bcfDocumentReferenceGetAt(topic, 0);
+    let path = bcf.bcfDocumentReferenceGetFilePath(docRef);
+    ASSERT(!path);
+
+    err = bcf.bcfGetErrors(bcfData, true);
+    ASSERT(err.includes("Invalid document name"));
+
+    bcf.bcfProjectDelete(bcfData);
+
+    // Test autofix
+    bcfData = bcf.bcfProjectCreate("MyProject");
+    ASSERT(bcfData !== 0, "Failed to create BCF project");
+
+    ok = bcf.bcfFileRead(bcfData, testFile, true);
+    ASSERT(ok, "Failed to read BCF file with autofix");
+
+    ok = bcf.bcfFileWrite(bcfData, "WriteEmptyDocFixed.bcf", 30);
+    ASSERT(ok, "Write after autofix failed: " + bcf.bcfGetErrors(bcfData, true));
+
+    topic = bcf.bcfTopicGetAt(bcfData, 0);
+    docRef = bcf.bcfDocumentReferenceGetAt(topic, 0);
+    path = bcf.bcfDocumentReferenceGetFilePath(docRef);
+    ASSERT(path.endsWith("_"));
+
+    bcf.bcfProjectDelete(bcfData);
+}
+
+//
+//
 async function main() {
+
+    await TopicWithoutTypeAndStatus();
+
+    await EmptyDocumentFilename();
 
     await ExampleRawBCF();
 
     await TopicWithSnapshot();
 
     await ViewPointWithoutCamera();
-
-    await TopicWithoutTypeAndStatus();
 
     await ReadTestCases("W:\\buildingSMART\\BCF-XML\\Test Cases");
 }
