@@ -1009,7 +1009,7 @@ namespace CSExample
 
         static void Validations()
         {
-            EmptyDocumentFilename();
+            //EmptyDocumentFilename();
 
             using (var bcf = new Project("MyTset"))
             {

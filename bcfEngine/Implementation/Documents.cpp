@@ -150,7 +150,7 @@ const char* Documents::GetFilePath(const char* guid)
         return doc->GetFilePath(true);
     }
     else {
-        Log_().add(Log::Level::error, "Invalid document guid %s", guid);
+        Log_().add(Log::Level::error, "Invalid document guid", "%s", guid);
         return "";
     }
 }
@@ -195,6 +195,11 @@ const char* Documents::Doc::GetFilePath(bool create)
     if (create && m_filePath.empty()) {
         assert(!m_readFolder.empty());
 
+        if (!FileSystem::IsValidFileName(m_Filename.c_str())) {
+            Log_().add(Log::Level::error, "Invalid document", "Invalid file name '%s' of document %s", m_Filename.c_str(), m_Guid.c_str());
+            return "";
+        }
+
         std::string src_path;
         GetReadWritePath(src_path, false);
 
@@ -210,7 +215,10 @@ const char* Documents::Doc::GetFilePath(bool create)
             return "";
         }
 
-        FileSystem::AddPath(dst_path, m_Filename.c_str());
+        std::string validatedName;
+        FileSystem::IsValidFileName(m_Filename.c_str(), &validatedName);
+
+        FileSystem::AddPath(dst_path, validatedName.c_str());
 
         if (!FileSystem::MoveFile(src_path.c_str(), dst_path.c_str(), Log_())) {
             return "";
@@ -246,10 +254,30 @@ void Documents::Doc::PrepareToWrite(const std::string& folder)
 /// <summary>
 /// 
 /// </summary>
-bool Documents::Doc::Validate(bool)
+bool Documents::Doc::Validate(bool fix)
 {
-    //here we can remove invalid link but need to remove references
-    return true;
+    bool valid = true;
+
+    if (!m_filePath.empty()) {   
+        //added from a local file, name is taken from the file system
+        //should we do validation here?
+    }
+    else {
+        //added from a file in the BCF package, name is taken from the documents.xml
+
+        //Filename is NonEmptyOrBlankString in BCF 3.0
+        //but this implementation is strict and requires valid file name
+        if (fix) {
+            FileSystem::IsValidFileName(m_Filename.c_str(), &m_Filename);
+        }
+
+        if (!FileSystem::IsValidFileName(m_Filename.c_str())) {
+            Log_().add(Log::Level::error, "Invalid document", "Invalid file name '%s' of document %s", m_Filename.c_str(), m_Guid.c_str());
+            valid = false;
+        }
+    }
+
+    return valid;
 }
 
 
@@ -258,7 +286,7 @@ bool Documents::Doc::Validate(bool)
 /// </summary>
 const char* Documents::Add(const char* filePath)
 {
-    if (!filePath || !FileSystem::Exists(filePath)) {
+    if (!filePath || !FileSystem::FileExists(filePath, Log_())) {
         Log_().add(Log::Level::error, "File does not exist", "%s", filePath ? filePath : "<null>");
         return "";
     }
