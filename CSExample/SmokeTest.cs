@@ -907,12 +907,12 @@ namespace CSExample
                 {
                     ASSERT(vp.CameraType == Interop.BCFCamera.Perspective);
                     ASSERT(vp.FieldOfView == i * 3.5 + 45);
-                    ASSERT(vp.ViewToWorldScale == (read ? 0 : i * 3));
+                    ASSERT(read ? double.IsNaN (vp.ViewToWorldScale) : (vp.ViewToWorldScale == i * 3));
                 }
                 else
                 {
                     ASSERT(vp.CameraType == Interop.BCFCamera.Orthogonal);
-                    ASSERT(vp.FieldOfView == (read ? 0 : i * 3.5 + 45));
+                    ASSERT(read ? double.IsNaN (vp.FieldOfView) : (vp.FieldOfView == i * 3.5 + 45));
                     ASSERT(vp.ViewToWorldScale == i * 3);
                 }
                 ASSERT(EQ(vp.GetCameraViewPoint(), new Interop.BCFPoint(i, i + .1, i + .2 )));
@@ -1033,9 +1033,99 @@ namespace CSExample
             }
         }
 
+        static void CheckPoint(Interop.BCFPoint pt, double x, double y, double z)
+        {
+            ASSERT(double.IsNaN(x) ? double.IsNaN(pt.X) : pt.X == x);
+            ASSERT(double.IsNaN(y) ? double.IsNaN(pt.Y) : pt.Y == y);
+            ASSERT(double.IsNaN(z) ? double.IsNaN(pt.Z) : pt.Z == z);
+        }
+
+        static void CheckValue(double val, double expected)
+        {
+            ASSERT(double.IsNaN(expected) ? double.IsNaN(val) : val == expected);
+        }
+
+        static void TestCameraValuesNaN()
+        {
+            const double NaN = double.NaN;
+
+            //missing values are NaN
+            using (var bcf = new Project("MyProject"))
+            {
+                bool ok = bcf.FileRead("..\\TestCases\\CameraValuesNaN.bcf", false);
+                ASSERT(ok);
+
+                var comments = bcf.GetTopics()[0].GetComments();
+                ASSERT(comments.Count == 2);
+
+                var persp = comments[0].ViewPoint;
+                ASSERT(persp != null);
+                ASSERT(persp.CameraType == Interop.BCFCamera.Perspective);
+                CheckPoint(persp.GetCameraViewPoint(), NaN, 24.2818, -30.6977);
+                CheckPoint(persp.GetCameraDirection(), -0.117764, NaN, 0.763199);
+                CheckPoint(persp.GetCameraUpVector(), 0.42561, 0.662089, NaN);
+                CheckValue(persp.FieldOfView, NaN);
+                CheckValue(persp.ViewToWorldScale, NaN);
+                CheckValue(persp.AspectRatio, NaN);
+
+                var ortho = comments[1].ViewPoint;
+                ASSERT(ortho != null);
+                ASSERT(ortho.CameraType == Interop.BCFCamera.Orthogonal);
+                CheckPoint(ortho.GetCameraViewPoint(), -21.7765, 33.8978, NaN);
+                CheckPoint(ortho.GetCameraDirection(), NaN, -0.836042, -0.31919);
+                CheckPoint(ortho.GetCameraUpVector(), 0.262611, NaN, -0.846388);
+                CheckValue(ortho.FieldOfView, NaN);
+                CheckValue(ortho.ViewToWorldScale, NaN);
+                CheckValue(ortho.AspectRatio, NaN);
+
+                ok = bcf.FileWrite("WriteCameraValuesNotFixed.bcf", _version);
+                ASSERT(!ok);
+
+                var msg = bcf.GetErrors();
+                ASSERT(msg != null);
+                ASSERT(msg.Contains("Missed property or wrong value"));
+                ASSERT(msg.Contains("CameraViewPoint"));
+                ASSERT(msg.Contains("CameraDirection"));
+                ASSERT(msg.Contains("CameraUpVector"));
+                ASSERT(msg.Contains("AspectRatio"));
+                ASSERT(msg.Contains("ViewToWorldScale"));
+            }
+
+            //fix replaces missing values with defaults
+            using (var bcf = new Project("MyProject"))
+            {
+                bool ok = bcf.FileRead("..\\TestCases\\CameraValuesNaN.bcf", true);
+                ASSERT(ok);
+
+                var comments = bcf.GetTopics()[0].GetComments();
+                ASSERT(comments.Count == 2);
+
+                var persp = comments[0].ViewPoint;
+                ASSERT(persp != null);
+                CheckPoint(persp.GetCameraViewPoint(), 0, 0, 0);
+                CheckPoint(persp.GetCameraDirection(), 1, 0, 0);
+                CheckPoint(persp.GetCameraUpVector(), 0, 0, 1);
+                CheckValue(persp.FieldOfView, 60);
+                CheckValue(persp.AspectRatio, 1);
+
+                var ortho = comments[1].ViewPoint;
+                ASSERT(ortho != null);
+                CheckPoint(ortho.GetCameraViewPoint(), 0, 0, 0);
+                CheckPoint(ortho.GetCameraDirection(), 1, 0, 0);
+                CheckPoint(ortho.GetCameraUpVector(), 0, 0, 1);
+                CheckValue(ortho.ViewToWorldScale, 1);
+                CheckValue(ortho.AspectRatio, 1);
+
+                ok = bcf.FileWrite("WriteCameraValuesFixed.bcf", _version);
+                ASSERT(ok);
+            }
+        }
+
         static void Validations()
         {
             EmptyDocumentFilename();
+
+            TestCameraValuesNaN();
 
             using (var bcf = new Project("MyTset"))
             {

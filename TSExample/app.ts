@@ -440,6 +440,104 @@ async function ViewPointWithoutVisibility()
 
 //
 //
+function CheckValue(val: number, expected: number)
+{
+    ASSERT(Number.isNaN(expected) ? Number.isNaN(val) : val === expected, "Unexpected value " + val + ", expected " + expected);
+}
+
+function CheckPoint(pt: { x: number, y: number, z: number } | undefined, x: number, y: number, z: number)
+{
+    ASSERT(pt !== undefined, "Point is not available");
+    CheckValue(pt!.x, x);
+    CheckValue(pt!.y, y);
+    CheckValue(pt!.z, z);
+}
+
+//
+//
+async function TestCameraValuesNaN()
+{
+    console.log("Missing camera values are NaN; autofix replaces them with defaults.");
+
+    const Module = await LoadBCFModule();
+    const bcf = new BCFModuleWrapper(Module);
+
+    const testFile = "CameraValuesNaN.bcf";
+    await LoadFileToEMS(Module, "../TestCases/CameraValuesNaN.bcf", testFile);
+
+    const NaN_ = Number.NaN;
+
+    // missing values are NaN
+    let bcfData = bcf.bcfProjectCreate("MyProject");
+    ASSERT(bcfData !== 0, "Failed to create BCF project");
+
+    let ok = bcf.bcfFileRead(bcfData, testFile, false);
+    ASSERT(ok, "Failed to read BCF file: " + bcf.bcfGetErrors(bcfData, true));
+
+    let topic = bcf.bcfTopicGetAt(bcfData, 0);
+    let persp = bcf.bcfCommentGetViewPoint(bcf.bcfCommentGetAt(topic, 0));
+    let ortho = bcf.bcfCommentGetViewPoint(bcf.bcfCommentGetAt(topic, 1));
+    ASSERT(persp !== 0 && ortho !== 0);
+
+    ASSERT(bcf.bcfViewPointGetCameraType(persp) === 0);
+    CheckPoint(bcf.bcfViewPointGetCameraViewPoint(persp), NaN_, 24.2818, -30.6977);
+    CheckPoint(bcf.bcfViewPointGetCameraDirection(persp), -0.117764, NaN_, 0.763199);
+    CheckPoint(bcf.bcfViewPointGetCameraUpVector(persp), 0.42561, 0.662089, NaN_);
+    CheckValue(bcf.bcfViewPointGetFieldOfView(persp), NaN_);
+    CheckValue(bcf.bcfViewPointGetViewToWorldScale(persp), NaN_);
+    CheckValue(bcf.bcfViewPointGetAspectRatio(persp), NaN_);
+
+    ASSERT(bcf.bcfViewPointGetCameraType(ortho) === 1);
+    CheckPoint(bcf.bcfViewPointGetCameraViewPoint(ortho), -21.7765, 33.8978, NaN_);
+    CheckPoint(bcf.bcfViewPointGetCameraDirection(ortho), NaN_, -0.836042, -0.31919);
+    CheckPoint(bcf.bcfViewPointGetCameraUpVector(ortho), 0.262611, NaN_, -0.846388);
+    CheckValue(bcf.bcfViewPointGetFieldOfView(ortho), NaN_);
+    CheckValue(bcf.bcfViewPointGetViewToWorldScale(ortho), NaN_);
+    CheckValue(bcf.bcfViewPointGetAspectRatio(ortho), NaN_);
+
+    ok = bcf.bcfFileWrite(bcfData, "WriteCameraValuesNotFixed.bcf", 30);
+    ASSERT(!ok);
+
+    const msg = bcf.bcfGetErrors(bcfData, true);
+    ASSERT(msg.includes("Missed property or wrong value"));
+    ASSERT(msg.includes("CameraViewPoint"));
+    ASSERT(msg.includes("CameraDirection"));
+    ASSERT(msg.includes("CameraUpVector"));
+    ASSERT(msg.includes("AspectRatio"));
+    ASSERT(msg.includes("ViewToWorldScale"));
+
+    bcf.bcfProjectDelete(bcfData);
+
+    // autofix replaces missing values with defaults
+    bcfData = bcf.bcfProjectCreate("MyProject");
+    ok = bcf.bcfFileRead(bcfData, testFile, true);
+    ASSERT(ok, "Failed to read BCF file with autofix: " + bcf.bcfGetErrors(bcfData, true));
+
+    topic = bcf.bcfTopicGetAt(bcfData, 0);
+    persp = bcf.bcfCommentGetViewPoint(bcf.bcfCommentGetAt(topic, 0));
+    ortho = bcf.bcfCommentGetViewPoint(bcf.bcfCommentGetAt(topic, 1));
+    ASSERT(persp !== 0 && ortho !== 0);
+
+    CheckPoint(bcf.bcfViewPointGetCameraViewPoint(persp), 0, 0, 0);
+    CheckPoint(bcf.bcfViewPointGetCameraDirection(persp), 1, 0, 0);
+    CheckPoint(bcf.bcfViewPointGetCameraUpVector(persp), 0, 0, 1);
+    CheckValue(bcf.bcfViewPointGetFieldOfView(persp), 60);
+    CheckValue(bcf.bcfViewPointGetAspectRatio(persp), 1);
+
+    CheckPoint(bcf.bcfViewPointGetCameraViewPoint(ortho), 0, 0, 0);
+    CheckPoint(bcf.bcfViewPointGetCameraDirection(ortho), 1, 0, 0);
+    CheckPoint(bcf.bcfViewPointGetCameraUpVector(ortho), 0, 0, 1);
+    CheckValue(bcf.bcfViewPointGetViewToWorldScale(ortho), 1);
+    CheckValue(bcf.bcfViewPointGetAspectRatio(ortho), 1);
+
+    ok = bcf.bcfFileWrite(bcfData, "WriteCameraValuesFixed.bcf", 30);
+    ASSERT(ok, "Write after autofix failed: " + bcf.bcfGetErrors(bcfData, true));
+
+    bcf.bcfProjectDelete(bcfData);
+}
+
+//
+//
 async function main() {
 
     await TopicWithoutTypeAndStatus();
@@ -447,6 +545,8 @@ async function main() {
     await EmptyDocumentFilename();
 
     await ViewPointWithoutVisibility();
+
+    await TestCameraValuesNaN();
 
     await ExampleRawBCF();
 

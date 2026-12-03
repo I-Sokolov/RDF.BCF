@@ -28,12 +28,12 @@ public:
     virtual bool        GetOpeningsVisible() override { return GetPropertyBool(m_OpeningsVisible); }
 
     virtual BCFCamera   GetCameraType() override { return m_cameraType; }
-    virtual bool        GetCameraViewPoint(BCFPoint& pt) override { return m_CameraViewPoint.GetPoint(pt); }
-    virtual bool        GetCameraDirection(BCFPoint& pt) override { return m_CameraDirection.GetPoint(pt); }
-    virtual bool        GetCameraUpVector(BCFPoint& pt) override { return m_CameraUpVector.GetPoint(pt); }
-    virtual double      GetViewToWorldScale() override { return atof(m_ViewToWorldScale.c_str()); }
-    virtual double      GetFieldOfView() override { return atof(m_FieldOfView.c_str()); }
-    virtual double      GetAspectRatio() override { return atof(m_AspectRatio.c_str()); }
+    virtual bool        GetCameraViewPoint(BCFPoint& pt) override { return m_CameraViewPoint.GetPoint(pt, true); }
+    virtual bool        GetCameraDirection(BCFPoint& pt) override { return m_CameraDirection.GetPoint(pt, true); }
+    virtual bool        GetCameraUpVector(BCFPoint& pt) override { return m_CameraUpVector.GetPoint(pt, true); }
+    virtual double      GetViewToWorldScale() override { return GetPropertyReal(m_ViewToWorldScale, true); }
+    virtual double      GetFieldOfView() override { return GetPropertyReal(m_FieldOfView, true); }
+    virtual double      GetAspectRatio() override { return GetPropertyReal(m_AspectRatio, true); }
 
     virtual bool        SetSnapshot(const char* val) override { VALIDATE(Snapshot, FilePath); return SetPropertyString(val, m_Snapshot); }
     virtual bool        SetDefaultVisibility(bool val) override { m_hasVisibility = true; return SetPropertyBool(val, m_DefaultVisibility); }
@@ -108,6 +108,8 @@ private:
     bool NeedComponentsElem();
 
     void EnsureCameraTypeSet(BCFCamera useIfUnset) { if (m_cameraType == BCFCameraNotSet) m_cameraType = useIfUnset; }
+
+
 
 private:
     Topic&                      m_topic;

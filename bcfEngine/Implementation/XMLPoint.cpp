@@ -44,10 +44,10 @@ void XMLPoint::Write(_xml_writer& writer, const std::string& folder, const char*
 /// <summary>
 /// 
 /// </summary>
-bool XMLPoint::GetPoint(BCFPoint& bcfpt)
+bool XMLPoint::GetPoint(BCFPoint& bcfpt, bool nanIfMissing)
 {
     for (int i = 0; i < 3; i++) {
-        bcfpt.xyz[i] = atof(m_XYZ[i].c_str());
+        bcfpt.xyz[i] = GetPropertyReal(m_XYZ[i].c_str(), nanIfMissing);
     }
 
     return true;

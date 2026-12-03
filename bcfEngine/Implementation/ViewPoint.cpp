@@ -68,14 +68,14 @@ bool ViewPoint::Validate(bool fix)
             m_CameraDirection.SetPoint(1, 0, 0);
         if (!m_CameraUpVector.IsSet())
             m_CameraUpVector.SetPoint(0, 0, 1);
-        if (GetAspectRatio() < EPS)
+        if (!(GetAspectRatio() >= EPS)) //may be NaN
             SetAspectRatio(1);
         if (GetCameraType() == BCFCameraPerspective) {
-            if (GetFieldOfView() < EPS || GetFieldOfView() > 180 - EPS)
-                SetFieldOfView(90);
+            if (!(GetFieldOfView() >= EPS && GetFieldOfView() <= 180 - EPS)) //may be NaN
+                SetFieldOfView(60); //valid for both BCF 2.1 (20..70) and 3.0 (0..180)
         }
         else {
-            if (GetViewToWorldScale() < EPS)
+            if (!(GetViewToWorldScale() >= EPS)) //may be NaN
                 SetViewToWorldScale(1);
         }
     }
@@ -104,7 +104,7 @@ bool ViewPoint::Validate(bool fix)
             REQUIRED(FieldOfView, GetFieldOfView() > 0 && GetFieldOfView() < 180);
         }
         else if (cameraType == BCFCameraOrthogonal) {
-            REQUIRED(ViewToWorldScale, GetViewToWorldScale() != 0);
+            REQUIRED(ViewToWorldScale, GetViewToWorldScale() == GetViewToWorldScale() && GetViewToWorldScale() != 0);
         }
     }
     else {

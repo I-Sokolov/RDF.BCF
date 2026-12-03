@@ -34,6 +34,7 @@ protected:
 
     bool SetPropertyInt(int val, std::string& prop);
 
+    double GetPropertyReal (const std::string& prop, bool nanIfMissing) { return (nanIfMissing && prop.empty()) ? std::numeric_limits<double>::quiet_NaN() : atof(prop.c_str()); }
     bool SetPropertyReal(double val, std::string& prop);
 
 #ifdef _WINDOWS
