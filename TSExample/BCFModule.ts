@@ -87,6 +87,7 @@ interface BCFModule extends EmscriptenModule {
 
     _bcfViewPointGetGuid(viewPointPtr: number): number;
     _bcfViewPointGetSnapshot(viewPointPtr: number): number;
+    _bcfViewPointHasVisibilityDefinition(viewPointPtr: number): boolean;
     _bcfViewPointGetDefaultVisibility(viewPointPtr: number): boolean;
     _bcfViewPointGetSpaceVisible(viewPointPtr: number): boolean;
     _bcfViewPointGetSpaceBoundariesVisible(viewPointPtr: number): boolean;

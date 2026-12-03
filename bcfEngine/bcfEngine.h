@@ -153,6 +153,7 @@ extern "C" {
     /// </summary>
     RDFBCF_EXPORT const char* bcfViewPointGetGuid(BCFViewPoint* viewPoint);
     RDFBCF_EXPORT const char* bcfViewPointGetSnapshot(BCFViewPoint* viewPoint);
+    RDFBCF_EXPORT bool        bcfViewPointHasVisibilityDefinition(BCFViewPoint* viewPoint);
     RDFBCF_EXPORT bool        bcfViewPointGetDefaultVisibility(BCFViewPoint* viewPoint);
     RDFBCF_EXPORT bool        bcfViewPointGetSpaceVisible(BCFViewPoint* viewPoint);
     RDFBCF_EXPORT bool        bcfViewPointGetSpaceBoundariesVisible(BCFViewPoint* viewPoint);

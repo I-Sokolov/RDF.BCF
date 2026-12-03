@@ -405,6 +405,14 @@ RDFBCF_EXPORT_IMPL(BCFViewPoint*, bcfViewPointAdd) (BCFTopic* topic, const char*
 /// </summary>
 OBJ_GET_ATTR (Str,  ViewPoint, Guid)
 OBJ_GET_ATTR (Str,  ViewPoint, Snapshot)
+RDFBCF_EXPORT_IMPL(tBool, bcfViewPointHasVisibilityDefinition) (BCFViewPoint* obj)
+{
+    if (obj) {
+        TYPE_CHECK(obj, ViewPoint, 0)
+        return obj->HasVisibilityDefinition();
+    }
+    return 0;
+}
 OBJ_GET_ATTR (Bool, ViewPoint, DefaultVisibility)
 OBJ_GET_ATTR (Bool, ViewPoint, SpaceVisible)
 OBJ_GET_ATTR (Bool, ViewPoint, SpaceBoundariesVisible)

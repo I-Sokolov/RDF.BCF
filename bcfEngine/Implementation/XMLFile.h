@@ -170,10 +170,12 @@ static inline bool IsEmpty(_xml::_element* elem)
 /// <summary>
 /// 
 /// </summary>
-#define CHILDREN_START                      \
-    for (auto child : elem.children()) {    \
-        if (!IsEmpty(child)) {              \
+#define CHILDREN_START_EX(allowEmpty)        \
+    for (auto child : elem.children()) {     \
+        if (allowEmpty || !IsEmpty(child)) { \
             auto&  tag= child->getName();   
+
+#define CHILDREN_START CHILDREN_START_EX(false)
 
 #define CHILD_GET_CONTENT_STR(name, str)             \
             if (tag == #name) {                      \

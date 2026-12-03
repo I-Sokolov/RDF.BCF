@@ -64,6 +64,7 @@ bool Topic::Validate(bool fix)
             m_Guid.AssignNew();
         }
 
+        // optional in BCF 2.x, required in BCF 3.0
         if (m_TopicType.empty()) {
             GetProject().GetExtensions().AddElement(BCFTopicTypes, NOT_SET);
             m_TopicType.assign(NOT_SET);
@@ -91,8 +92,11 @@ bool Topic::Validate(bool fix)
     //
     bool valid = true;
 
-    REQUIRED_PROP(TopicType);
-    REQUIRED_PROP(TopicStatus);
+    const bool requireTypeStatus = Project_().GetVersion() >= BCFVer_3_0;
+    if (requireTypeStatus) {
+        REQUIRED_PROP(TopicType);
+        REQUIRED_PROP(TopicStatus);
+    }
     REQUIRED_PROP(Title);
 
     valid = m_Files.Validate(fix) && valid;

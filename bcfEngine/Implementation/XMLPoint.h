@@ -13,7 +13,7 @@ public:
 
     bool IsSet() { return !m_X.empty() && !m_Y.empty() && !m_Z.empty(); }
 
-    bool GetPoint(BCFPoint& bcfpt);
+    bool GetPoint(BCFPoint& bcfpt, bool nanIfMissing = false);
     bool SetPoint(const BCFPoint* bcfpt);
     void SetPoint(double x, double y, double z);
 

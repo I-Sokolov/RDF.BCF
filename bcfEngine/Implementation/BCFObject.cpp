@@ -6,18 +6,24 @@
 #include "XMLPoint.h"
 #include "FileSystem.h"
 
+#ifdef _DEBUG
 std::set<BCFObject*> BCFObject::gAllocatedObjects;
+#endif
 
 BCFObject::BCFObject(Project& project, ListOfBCFObjects* parentList) 
     : m_project(project)
     , m_parentList(parentList) 
 { 
+#ifdef _DEBUG
     gAllocatedObjects.insert(this);
+#endif
 }
 
 BCFObject::~BCFObject() 
 { 
+#ifdef _DEBUG
     gAllocatedObjects.erase(this);
+#endif
 }
 
 /// <summary>
